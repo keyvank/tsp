@@ -1174,20 +1174,15 @@ Digital data transfer samuel morse early 19th
 
 ## Information
 
-Our world is continuos (At least it seems to be) but our computer can only work with discrete data.
+Our world is continuous (At least it seems to be) but our computer can only work with discrete data.
 
 - The number of pixels our cameras can capture in a fixed area is limited
-- The frames we capture per second in a video-camera is limited
-- The audio samples we capture in a microphone is limited
-- ...
+- The number of frames we capture per second in a video-camera is limited
+- The number of audio samples we capture per second with a microphone is limited
 
-These limitations cause interesting phenomena: have you ever seen video recording of helicopter rotor blades? Or anything that spins very fast? In some of those recording you may see the blades spinning very slowly, or not spinning at all, or even spinning in reverse! This happens due to the fact that we are limited in the number of frames we're capturing per second. Suppose it takes 10 milliseconds for our camera to take a new frame, and it also takes exactly 10 milliseconds for the spinning object to do a full spin. When the camera takes the new frame, the spinner has already made a full rotation and is back in its original position, so it looks as if it has not spinned at all. Now, slightly increase the rotation speed of the spinner, the spinner will start moving, but very slowly. Decrease the rotation speed and now it looks as if it's spinning in reverse!
+These limitations cause interesting phenomena: have you ever seen a video recording of helicopter rotor blades? Or anything that spins very fast? In some of those recordings you may see the blades spinning very slowly, or not spinning at all, or even spinning in reverse! This happens due to the fact that we are limited in the number of frames we're capturing per second. Suppose it takes 10 milliseconds for our camera to take a new frame, and it also takes exactly 10 milliseconds for the spinning object to do a full spin. When the camera takes the new frame, the spinner has already made a full rotation and is back in its original position, so it looks as if it has not spun at all. Now, slightly increase the rotation speed of the spinner, the spinner will start moving, but very slowly. Decrease the rotation speed and now it looks as if it's spinning in reverse!
 
-It's interesting to know that human eyes do not have "frame-rates". They don't work like video-cameras. Whatever you perceive with your eye stays in your brain for a very short period of time, even if you move your eyes and look at something else, the previous thing you were looking at is still there, but it is just fader. It turns out that pictures take around 1/16 seconds to completely fade away from your eyes, even if you stop looking at them, which somehow means, what you see is the ***average picture*** of what you were looking at in the previous 1/16 seconds. Thus if you look at a spinning blade directly through your eyes, you will see something blurry, instead of perceiving it as if it's not rotating, like a video camera.
-
-Another kind of aliasing effect happens when you try to take a picture of something with a lot of alternations, like a net!
-
------
+It's interesting to know that human eyes don't have a fixed "frame-rate" like video-cameras. If you look at a spinning blade directly through your eyes in daylight, you will probably see something blurry. A camera may give you a blurry picture too, if the blade moves a lot while you're taking a single picture. Let's assume we can take each picture instantaneously and have made a little mark on one of the blades so that we can recognize it in all the pictures.
 
 If your video-camera is able to capture 60 frames per second, you can't tell if the blade is spinning at:
 
@@ -1201,25 +1196,42 @@ If you don't believe this, here is a proof:
 
 - We know that the camera captures a new frame every \\(\frac{1}{60}\\) seconds.
 - Let's assume the blade spins at speed 15 RPS. Thus the blade does a complete rotation every \\(\frac{1}{15}=\frac{4}{60}\\) seconds. This means that, when a frame is taken, the blade has gone \\(\frac{1}{4}\\) rotation.
-- Let's assume the blade spins at speed 45 RPS. Thus the blade does a complete rotation every \\(\frac{1}{45}=\frac{\frac{4}{3}}{60}\\) seconds. This means that, when a frame is taken, the blade has gone \\(\frac{3}{4}\\) rotation. This also looks like as if the blade has rotated in reverse for \\(\frac{1}{4}\\) rotation!
+- Let's assume the blade spins at a speed of 45 RPS in reverse. Thus the blade does a complete rotation every \\(\frac{1}{45}=\frac{\frac{4}{3}}{60}\\) seconds. This means that, when a frame is taken, the blade has gone \\(\frac{3}{4}\\) of a rotation in reverse. Now look at the little mark. Isn't it exactly where it would be if the blade had gone \\(\frac{1}{4}\\) of a rotation forward?!
 
-This is definitely some kind of data-loss! Unless you are completely sure that the blade does not rotate in reverse, or you are sure that it does not spin faster than 30 RPS. Extracting a general rule out of this: ***If you are sure that the blade you are capturing a video of spins no faster than \\(n\\) RPS, then, in order to accurately tell the speed and direction of the spin speed through video, your video camera has to capture at least as fast as \\(2n\\) frames per second.***. Formally speaking, the sampling rate (Here, the samples are frames) should be at least twice of the maximum frequency. This is known as the ***Nyquist rate*** and is one of the most fundamental facts of a beautiful category of science known as Information Theory.
+This is definitely some kind of data-loss! Now try 30 RPS. Half a rotation to the left looks exactly like half a rotation to the right! Extracting a general rule out of this: ***If you are sure that the blade spins no faster than \\(n\\) RPS, then, in order to tell both the speed and direction of the spin, your video camera has to capture more than \\(2n\\) frames per second.*** Twice the maximum frequency is known as the ***Nyquist rate***. Remember what happened to the sine wave we sampled too slowly?
 
-
-
------
-
+Another kind of aliasing effect happens when you try to take a picture of something with a lot of alternations, like a net! Imagine the distance between two consecutive threads in the picture is exactly one pixel. If the first pixel happens to be looking through a hole in the net, guess what all other pixels will be looking at!
 
 ***Zeno's paradox***
 
-Zeno's paradoxes are a series of arguments made by greek philosopher Zeno, which tries to illustrate the problematic concept of ***Infinite divisibilty*** in space and time. All of these paradoxes are actually trying to tell us the same thing (If we are not being strict)
+Zeno's paradoxes are a series of arguments made by the Greek philosopher Zeno, some of which try to illustrate the problematic concept of ***infinite divisibility*** in space and time.
 
 Here is one of those paradoxes which you may have heard of before:
 
-Suppose Atalanta wishes to walk a path. Before she can reach to the destination, she must get half-way there, and before reaching to that point she must go \\(\frac{1}{4}\\) of the way, and before that \\(\frac{1}{8}\\) of the way, and so on. Seems like, she has to perform an infinite number of tasks in order to move, which Zeno believes is impossible
+Suppose Atalanta wishes to walk a path. Before she can reach the destination, she must get half-way there, and before reaching that point she must go \\(\frac{1}{4}\\) of the way, and before that \\(\frac{1}{8}\\) of the way, and so on. Seems like she has to perform an infinite number of tasks in order to move, which Zeno believes is impossible!
 
------
+Fortunately, it doesn't take Atalanta an equal amount of time to walk all those distances! Assuming that she walks at a constant speed and the whole thing takes her a second, walking half of the path will take her half a second, a quarter of it will take her a quarter of a second and etc. We can keep dividing that one second as much as we want, without making it any longer.
 
-Humans love to store and copy. If you can copy or store something, you can transfer it. You can write your thoughts on a letter and then give it to your lover to read
+Now, imagine I have recorded a second of absolute silence using the `put` function we wrote earlier. How much data do I have? \\(44100 \times 2 = 88200\\) bytes. How about a second of random noise? Again, 88200 bytes!
 
-Humans dream: being able to share their past experience to the present and future. To the people that are not near them. To people in the future even after they physically die, because life has evolved in a way to keep you alive as long as possible, sometimes the conceptual version of you, and not the physical you. That’s probably why people proudly compromise their lives for something they believe in, because it will make them eternal. Life is strange.
+But if I want you to reproduce the first file on your computer, all I have to tell you is: write 88200 zeros! What should I tell you in order for you to reproduce the second file? (I want the ***exact same noise***, don't just generate another one for me!)
+
+### A very lucky rock!
+
+A hard, solid piece of rock is a creature that perhaps doesn't experience any of the human feelings. A rock doesn't fall in love, or become happy or sad. A rock will experience no pain, doesn't need to breathe and eat to survive, you might think that a rock has a wonderful life (And in some ways, it has).
+
+A rock's luckiness perhaps partly comes back to the fact that it has a fairly simple structure. Imagine a crystal in that rock. If you knew how a few of its atoms were arranged, you could guess the locations of a lot of other atoms too! A human being on the other hand has a much more complicated structure. While a rock has a wonderful life, its life is very boring (From the viewpoint of an observer), a human life on the other hand, despite having sadness, pain and suffering, is much more interesting and worth living. Perhaps nature's goal has never been to build a long-lasting life, without any happiness and pain like a rock, but to build a life that maximizes ***interestingness***.
+
+You might now already know that I'm going to talk about one of the most interesting laws of physics, the second law of thermodynamics. Sadi Carnot, the French engineer, was of the first people to study how much of the heat you give to an engine it can convert to mechanical work. Unfortunately, an engine that keeps repeating the same cycle can't convert 100% of the heat it receives into work. It has to give some of it away.
+
+The same law can be expressed in other ways too. E.g. you can't build a refrigerator that takes heat out of a cold area and puts it in a hotter area, without doing some work. In fact, the back of your refrigerator gives out even more heat than what it takes from inside of it. (Now, what happens if you try to cool down your room by leaving the door of your refrigerator open?!)
+
+What does any of this have to do with my rock? Imagine I tell you the temperature, volume and pressure of the air inside your room. Have I told you where each of the molecules of the air is and in which direction it's moving? Obviously not! There are an insane number of ways you can arrange the molecules and their velocities and still have the exact same readings on your measuring devices. A measure of how many such possibilities we have is called ***entropy***. In terms of entropy, the second law says that the total entropy of an isolated system doesn't decrease.
+
+Interestingly, we have a very similar concept in information theory. Let's get back to our sound files. Assuming that I already told you the first file contains silence, how many possibilities do you have for the value of its 1234th sample? Only one! What if I told you that I tossed a fair coin independently for every single bit of the second file? Now you have \\(2^{16}\\) equally probable values for that sample, and I will have to give you 16 bits of information to tell you which one I got.
+
+It's funny that the most boring sound we generated in this chapter, the random noise, has the highest possible entropy per sample! By information here we don't necessarily mean something that is of any use to a human.
+
+Humans love to store and copy. If you can copy or store something, you can transfer it. You can write your thoughts in a letter and then give it to your lover to read. Or you can put a needle on a rotating piece of metal and let someone hear your voice a hundred years later!
+
+It's a human dream, being able to share our past experiences with people in the present and future. With the people that are not near us. With people in the future even after we physically die, because life has evolved in a way to keep you alive as long as possible, sometimes the conceptual version of you, and not the physical you. That’s probably why people proudly compromise their lives for something they believe in, because it will make them eternal. Life is strange.
