@@ -1,18 +1,19 @@
-.PHONY: html pdf
-
-CHAPTERS := $(notdir $(sort $(wildcard src/[0-9]-*.md)))
-
-html:
-	mdbook build --dest-dir docs
+.PHONY: pdf html figures check
 
 pdf:
-	mkdir -p build
-	cp -r src/assets build/
-	cp $(addprefix src/,$(CHAPTERS)) build/
-	python3 mathjax_conv.py $(addprefix build/,$(CHAPTERS))
-	cd build && pandoc --toc --toc-depth=2 --top-level-division=chapter \
-		--from=markdown+tex_math_double_backslash-tex_math_dollars \
-		--pdf-engine=xelatex --highlight-style=monochrome \
-		-V documentclass=report -V papersize=a4 -V geometry:margin=25mm \
-		--output=main.pdf $(CHAPTERS)
-	pdfunite cover.pdf build/main.pdf tsp.pdf
+	typst compile --font-path fonts --ignore-system-fonts src/main.typ tsp.pdf
+
+html:
+	python3 tools/web.py
+
+figures:
+	python3 tools/jacket.py
+	python3 tools/compute_figures.py
+	python3 tools/hear_figures.py
+	python3 tools/see_figures.py
+	python3 tools/think_figures.py
+	python3 tools/trust_figures.py
+	python3 tools/fly_figures.py
+
+check: pdf html
+	python3 tools/audit.py

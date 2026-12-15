@@ -4,7 +4,8 @@ import os
 from math import sin, pi
 
 from plates import Plate, plot, INK, GRAY, LINE, ICE, SAND, RED, TEAL, WHITE
-from render_boxes import listings, manufacturing
+from manuscript import listings
+from render_boxes import manufacturing
 
 
 def circuits():

@@ -1,127 +1,128 @@
-"""Rebuild the diagrams for Trust! with Pillow and DejaVu Sans."""
+"""Reproduce the geometry and examples in Trust!."""
 from math import sqrt
-from pathlib import Path
 import random
 import re
-
-from PIL import Image, ImageDraw, ImageFont
-
-
-SRC = Path(__file__).resolve().parents[1] / "src"
-
-
-def label(pen, xy, text, size=62):
-    font = ImageFont.truetype("DejaVuSans.ttf", size)
-    pen.text(xy, text, font=font, anchor="mm", fill=0)
+from PIL import Image, ImageDraw
+from manuscript import chapter
+from plates import Plate, WHITE, LINE, ICE, INK, TEAL, RED, SAND, GRAY
 
 
 def elliptic():
-    page = Image.new("L", (1800, 1530), 255)
-    pen = ImageDraw.Draw(page)
+    p = Plate(566, 416)
 
     def pos(x, y):
-        return (750 + x * 325, 765 - y * 138)
+        return (224+x*98,208-y*34)
 
-    pen.line((40, 765, 1740, 765), fill=130, width=5)
-    pen.line((750, 45, 750, 1480), fill=130, width=5)
-    pen.polygon([(1740, 745), (1780, 765), (1740, 785)], fill=130)
-    pen.polygon([(730, 50), (770, 50), (750, 10)], fill=130)
-    label(pen, (1710, 833), "x")
-    label(pen, (826, 50), "y")
-    # Take smaller steps near the vertical tangent.
-    xs = [-7**(1 / 3) + 5.3 * (i / 3000)**2 for i in range(3001)]
+    p.arrow((12,208),(551,208), GRAY, width=1.5)
+    p.arrow((224,403),(224,15), GRAY, width=1.5)
+    p.text(539,231,"x")
+    p.text(249,26,"y")
+    xs = [-7**(1/3)+4.78*(i/500)**2 for i in range(501)]
     for sign in (-1, 1):
-        curve = [pos(x, sign * sqrt(max(0, x**3 + 7))) for x in xs]
-        pen.line(curve, fill=0, width=10)
+        p.line(*[pos(x,sign*sqrt(max(0,x**3+7))) for x in xs],color=TEAL)
     x1 = -1.76
-    slope = (sqrt(x1**3 + 7) - sqrt(7)) / x1
+    slope = (sqrt(x1**3+7)-sqrt(7))/x1
+    x3 = slope**2-x1
 
     def y(x):
-        return x * slope + sqrt(7)
+        return x*slope+sqrt(7)
 
-    x3 = slope**2 - x1
-    pen.line((pos(-2.2, y(-2.2)), pos(3.1, y(3.1))), fill=60, width=6)
-    for i in range(0, 40, 2):
-        pen.line([pos(x3, y(x3) * (1 - j / 20)) for j in (i, i + 1)],
-                 fill=0, width=6)
-    for x, v, text, dx, dy in [
-        (x1, y(x1), "P₁", 87, 67), (0, y(0), "P₂", -58, -94),
-        (x3, y(x3), "P₃", 76, 93), (x3, -y(x3), "P₁ + P₂", -215, 83),
-    ]:
-        u, w = pos(x, v)
-        pen.ellipse((u-19, w-19, u+19, w+19), fill=0)
-        label(pen, (u+dx, w+dy), text, 71)
-    page.save(SRC / "assets/elliptic.png")
+    p.line(pos(-2.1,y(-2.1)),pos(3.1,y(3.1)),color=RED)
+    p.line(pos(x3,y(x3)),pos(x3,-y(x3)),dash="6 6",color=GRAY,width=2)
+    for x,v,text,dx,dy in [
+            (x1,y(x1),"P₁",26,18), (0,y(0),"P₂",-21,-25),
+            (x3,y(x3),"P₃",25,20), (x3,-y(x3),"P₁ + P₂",-67,18)]:
+        u,w = pos(x,v)
+        p.dot(u,w,6)
+        p.text(u+dx,w+dy,text,22)
+    p.save("elliptic")
 
 
 def merkle():
-    page = Image.new("L", (2000, 1210), 255)
-    pen = ImageDraw.Draw(page)
-    for level, names in enumerate([["Root"], ["parent(a, b)", "parent(c, d)"],
-                                   list("abcd"), ["17", "91", "42", "301"]]):
-        y = 130 + level * 320
-        step = 2000 // len(names)
-        for i, name in enumerate(names):
-            x = step * i + step // 2
-            width = 242 if level == 1 else 170
-            shade = 214 if (level, name) in [(1, "parent(a, b)"), (2, "d")] else 255
-            pen.rectangle((x-width, y-86, x+width, y+86),
-                          fill=shade, outline=0, width=6)
-            label(pen, (x, y), name, 64)
+    p = Plate(684, 376)
+    for level, names in enumerate([["Root"],["parent(a, b)","parent(c, d)"],
+                                   list("abcd"),["17","91","42","301"]]):
+        y = 41+98*level
+        step = 684/len(names)
+        for i,name in enumerate(names):
+            x = step*(i+.5)
+            w = 88 if level==1 else 48
+            shade = SAND if name in ["parent(a, b)","d"] else ICE
+            p.rect(x-w,y-25,2*w,50,shade, "none",radius=5)
+            p.text(x,y,name,21)
             if level:
-                direction = 1 - 2 * (i % 2)
-                target = x if level == 3 else x + direction * (step/2 - 90)
-                length = ((target-x)**2 + 148**2)**0.5
-                dx, dy = (target-x) / length, -148 / length
-                a, b = target - 36*dx, y - 234 - 36*dy
-                pen.line([(x, y-86), (a, b)], fill=0, width=6)
-                pen.polygon([(target, y-234), (a+16*dy, b-16*dx),
-                             (a-16*dy, b+16*dx)], fill=0)
-    page.save(SRC / "assets/merkle.png")
+                target = x if level==3 else x+(1-2*(i%2))*(step/2-26)
+                p.arrow((x,y-29),(target,y-69),INK,width=2)
+    p.save("merkle")
 
 
 def xor_picture():
-    text = (SRC / "5-trust.md").read_text(encoding="utf-8")
-    code = re.search(r"def xor\(a, b\):.*?(?=\n\n)", text, re.S)[0]
     ns = {}
-    exec(code, ns)
+    exec(re.search(r"def xor\(a, b\):.*?(?=\n\n)",chapter(5),re.S)[0],ns)
     xor = ns["xor"]
-    rng = random.Random(42)  # reproducible illustration, not a secret key
-    key = bytes(255 * rng.randrange(2) for _ in range(72*72))
-    a = Image.new("L", (72, 72), 255)
+    rng = random.Random(42)
+    key = bytes(255*rng.randrange(2) for _ in range(72*72))
+    a = Image.new("L",(72,72),255)
     b = a.copy()
     face = ImageDraw.Draw(a)
-    face.ellipse((6, 6, 65, 65), outline=0, width=2)
-    face.ellipse((23, 23, 26, 28), fill=0)
-    face.ellipse((46, 23, 49, 28), fill=0)
-    face.arc((17, 26, 54, 53), 15, 165, fill=0, width=2)
+    face.ellipse((6,6,65,65),outline=0,width=2)
+    face.ellipse((23,23,26,28),fill=0)
+    face.ellipse((46,23,49,28),fill=0)
+    face.arc((17,26,54,53),15,165,fill=0,width=2)
     body = ImageDraw.Draw(b)
-    body.ellipse((27, 8, 45, 26), outline=0, width=2)
-    body.line([(36, 26), (36, 48), (22, 65)], fill=0, width=2)
-    body.line([(36, 48), (50, 65)], fill=0, width=2)
-    body.line([(19, 26), (36, 36), (53, 26)], fill=0, width=2)
-    m1, m2 = a.tobytes(), b.tobytes()
-    c1, c2 = xor(m1, key), xor(m2, key)
-    page = Image.new("L", (1890, 1530), 255)
-    pen = ImageDraw.Draw(page)
-    for col, items in enumerate([
-        [("m₁", m1), ("k", key), ("M₁", c1)],
-        [("m₂", m2), ("k", key), ("M₂", c2)],
-        [("", None), ("", None), ("M₁ ⊕ M₂", xor(c1, c2))],
-    ]):
-        for row, (name, data) in enumerate(items):
+    body.ellipse((27,8,45,26),outline=0,width=2)
+    body.line([(36,26),(36,48),(22,65)],fill=0,width=2)
+    body.line([(36,48),(50,65)],fill=0,width=2)
+    body.line([(19,26),(36,36),(53,26)],fill=0,width=2)
+    m1,m2 = a.tobytes(),b.tobytes()
+    c1,c2 = xor(m1,key),xor(m2,key)
+    assert xor(c1,c2) == xor(m1,m2)
+    p = Plate(684,586)
+    for col,(first,second,third) in enumerate([(m1,key,c1),(m2,key,c2),(None,None,xor(c1,c2))]):
+        for row, data in enumerate([first,second,third]):
             if data is None:
                 continue
-            x, y = 40 + 640*col, 20 + 500*row
-            patch = Image.frombytes("L", (72, 72), data)
-            page.paste(patch.resize((432, 432), Image.Resampling.NEAREST), (x+50, y))
-            label(pen, (x+266, y+466), name)
-    label(pen, (627, 1240), "⊕", 96)
-    label(pen, (1267, 1240), "=", 96)
-    page.save(SRC / "assets/cipheraddition.png")
+            x,y = 40+230*col,10+194*row
+            p.rect(x,y,144,144,WHITE,LINE,1)
+            # Adjacent black pixels form one horizontal run.
+            runs = [f"M{x+2*m.start()} {y+2*j}h{2*len(m[0])}v2h-{2*len(m[0])}Z"
+                    for j in range(72) for m in re.finditer(b"\0+",data[j*72:(j+1)*72])]
+            p.path("".join(runs), "none", fill=INK if row!=1 else TEAL)
+            name = [["m₁","k","M₁"],["m₂","k","M₂"],["","","M₁ XOR M₂"]][col][row]
+            p.text(x+72,y+164,name)
+    p.text(228,470,"XOR",19,RED)
+    p.text(458,470,"=",26,RED)
+    p.save("cipheraddition")
+
+
+def locks():
+    p = Plate(446, 232)
+    p.poly((24,68),(85,15),(421,15),(360,68),fill=ICE)
+    p.poly((360,68),(421,15),(421,159),(360,212),fill=LINE)
+    p.rect(24,68,336,144)
+    p.line((24,114),(360,114),(421,61))
+    for x,t,color in [(119,"A",TEAL),(264,"B",RED)]:
+        p.path(f"M{x-20} 133v-21a20 20 0 0 1 40 0v21",color,width=6)
+        p.rect(x-37,125,74,60,color,"none",radius=6)
+        p.text(x,155,t,23,WHITE)
+    p.save("lock")
+    p = Plate(856, 206)
+    p.line((428,12),(428,190),color=LINE,dash="6 6")
+    for i, labels in enumerate([["Browser"],["Client"],["Server"],["Website"]]):
+        x = 68+i*240
+        p.rect(x-62,78,124,56,ICE if i<2 else SAND,"none",radius=6)
+        p.text(x,106,labels[0])
+        if i<3:
+            p.arrow((x+65,106),(x+175,106),INK,tip=9)
+            p.arrow((x+175,106),(x+65,106),INK,tip=9)
+            p.text(x+120,79,["SOCKS5","Protocol","TCP"][i],18,GRAY)
+    p.text(200,167,"Limited world",20,TEAL)
+    p.text(656,167,"Free world",20,RED)
+    p.save("proxy")
 
 
 if __name__ == "__main__":
     elliptic()
     merkle()
     xor_picture()
+    locks()

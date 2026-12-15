@@ -3,16 +3,9 @@ import ast
 import io
 import math
 from pathlib import Path
-import re
 import tempfile
 
-
-SRC = Path(__file__).resolve().parents[1] / "src"
-
-
-def listings(chapter):
-    source, = SRC.glob(f"{chapter}-*.md")
-    return re.findall(r"^```python=\n(.*?)^```", source.read_text(), re.M | re.S)
+from manuscript import SRC, listings
 
 
 def renderer():

@@ -9,6 +9,7 @@ from math import hypot, sin, cos, pi
 from pathlib import Path
 
 from fontTools.pens.svgPathPen import SVGPathPen
+from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 
 
@@ -30,6 +31,10 @@ def face(mono):
 def letter(ch, mono):
     glyphs, cmap, _ = face(mono)
     pen = SVGPathPen(glyphs)
+    if ch == "ᵢ":
+        glyph = glyphs[cmap[ord("i")]]
+        glyph.draw(TransformPen(pen, (.75,0,0,.75,0,-140)))
+        return int(glyph.width*.75), pen.getCommands()
     glyph = glyphs[cmap[ord(ch)]]
     glyph.draw(pen)
     return glyph.width, pen.getCommands()
@@ -152,7 +157,7 @@ class Plate:
         self.line((x, y+32), (x, y+50))
 
 
-def plot(name, traces, ticks, end, unit="Time (s)", height=218):
+def plot(name, traces, ticks, end, unit="Time (s)", height=218, start=0, samples=()):
     """Make aligned plots: each panel has its own vertical scale and key."""
     w, head = 760, 48
     dy = height + head + 14
@@ -161,13 +166,13 @@ def plot(name, traces, ticks, end, unit="Time (s)", height=218):
         top = head + i*dy
 
         def X(v):
-            return 65 + v / end * (w - 92)
+            return 65 + (v-start) / (end-start) * (w - 92)
 
         def Y(v):
             return top + height * (ys[-1] - v) / (ys[-1] - ys[0])
 
         for y in ys:
-            plate.line((X(0), Y(y)), (X(end), Y(y)), width=1.6,
+            plate.line((X(start), Y(y)), (X(end), Y(y)), width=1.6,
                        color=GRAY if y == 0 else LINE)
             plate.text(51, Y(y), f"{y:g}".replace("-", "−"), 19, align="end")
         for x in ticks:
@@ -181,7 +186,9 @@ def plot(name, traces, ticks, end, unit="Time (s)", height=218):
             plate.text(key+49, top-26, label, 21, align="start")
             key += 81 + sum(letter(ch, False)[0] for ch in label)*21/1000
             values = list(series)
-            plate.line(*[(X(end*j/(len(values)-1)), Y(v))
+            plate.line(*[(X(start+(end-start)*j/(len(values)-1)), Y(v))
                          for j, v in enumerate(values) if v is not None], **style)
+        for x, y in samples:
+            plate.dot(X(x), Y(y), 5, INK, WHITE, 1)
     plate.text(w/2, plate.height - 17, unit, 20, GRAY)
     plate.save(name)

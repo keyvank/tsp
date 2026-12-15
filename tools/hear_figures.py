@@ -1,98 +1,70 @@
-"""Rebuild the Hear! plots from the examples. Requires Matplotlib."""
+"""Hear! — the plotted samples come from the synthesizer in the book."""
+from math import sin, cos, tau
 
-import re
-from pathlib import Path
-from unittest.mock import patch
-
-import matplotlib
-
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-from matplotlib.patches import Circle, Rectangle
-
-
-SRC = Path(__file__).resolve().parents[1] / "src"
-BLOCKS = re.findall(r"^```python=\n(.*?)^```",
-                    (SRC / "2-hear.md").read_text(), re.M | re.S)
-plt.rcParams.update({
-    "font.size": 11,
-    "axes.prop_cycle": matplotlib.cycler(color=["#1d577b", "#292929"]),
-    "axes.spines.top": False,
-    "axes.spines.right": False,
-    "axes.grid": True,
-    "grid.color": "#dedede",
-    "grid.linewidth": 0.6,
-})
-
-
-def example(start, scope):
-    code = next(b for b in BLOCKS if b.startswith(start))
-    exec(code, scope)
-
-
-def save(name):
-    plt.savefig(SRC / "assets" / (name + ".png"), dpi=360,
-                bbox_inches="tight", pad_inches=0.07)
-    plt.close()
-
-
-def wave(name, sampler):
-    t = [i / 2400 for i in range(2401)]
-    fig, ax = plt.subplots(figsize=(4.3, 2.2))
-    ax.plot(t, [sampler(u) for u in t])
-    ax.set(xlabel="Time (s)", xlim=(0, 1))
-    save(name)
+from manuscript import listings
+from plates import Plate, plot, INK, TEAL, RED, WHITE, LINE, ICE, GRAY, SAND
 
 
 def sounds():
     scope = {"sample_rate": 44100}
-    for osc in ["Sine", "Square", "Sawtooth", "Triangle"]:
-        example("import math\n\ndef " + osc if osc in ("Sine", "Square")
-                else "def " + osc, scope)
-        name = "triangular" if osc == "Triangle" else osc.lower()
-        wave(name + "wave", scope[osc](3))
-    wave("sine", scope["Sine"](5))
-    example("def Adsr", scope)
-    envelope = scope["Adsr"](lambda t: 1, 0.1, 0.3, 0.5, 0.1, 1.0, 0.5)
-    wave("adsr", envelope)
+    blocks = listings(2)
 
-    example("def siren", scope)
+    def example(start):
+        source = next(b for b in blocks if b.startswith(start))
+        exec(source.split("import matplotlib")[0], scope)
+
+    def wave(name, sampler, title, low=-1):
+        samples = [sampler(i/2400) for i in range(2401)]
+        ticks = [0,.5,1] if low == 0 else [-1,0,1]
+        plot(name, [(ticks, [(title, samples, TEAL, "")])], [i/5 for i in range(6)], 1,
+             height=175)
+
+    for osc in ["Sine", "Square", "Sawtooth", "Triangle"]:
+        example(("import math\n\n" if osc in ("Sine", "Square") else "") + "def " + osc)
+        name = "triangular" if osc == "Triangle" else osc.lower()
+        wave(name + "wave", scope[osc](3), osc+" · 3 Hz", 0 if osc == "Triangle" else -1)
+    wave("sine", scope["Sine"](5), "Sine · 5 Hz")
+    example("def Adsr")
+    wave("adsr", scope["Adsr"](lambda t: 1, .1, .3, .5, .1, 1, .5), "Amplitude", 0)
+    example("def siren")
     rate = scope["sample_rate"]
-    t, naive, integrated = [], [], []
+    naive, integrated = [], []
     cycles = 0
-    for n in range(rate * scope["length"] + 1):
-        u = n / rate
+    for n in range(rate*scope["length"]+1):
+        u = n/rate
         hz = scope["siren"](u)
         if n % 441 == 0:
-            t.append(u)
-            naive.append(u * hz)
+            naive.append(u*hz)
             integrated.append(cycles)
-        cycles += hz / rate
-    fig, ax = plt.subplots(figsize=(6, 3))
-    ax.plot(t, integrated, label="Adding up cycles")
-    ax.plot(t, naive, "--", label="Time × current frequency")
-    ax.set(xlabel="Time (s)", ylabel="Cycles", xlim=(0, 8), ylim=(0, 7400))
-    ax.legend(frameon=False)
-    save("fm")
-
-    example("import cmath", scope)
-    plt.figure(figsize=(6.3, 2.8))
-    with patch.object(plt, "show"):
-        example("def sine(freq, t)", scope)
-    plt.xticks(range(0, 16001, 4000))
-    save("fft")
-
-    t = [i / 8192 for i in range(8193)]
-    samples = [i / 8 for i in range(9)]
-    fig, ax = plt.subplots(figsize=(6, 2.6))
-    ax.plot(t, [scope["sine"](6, u) for u in t], label="6 Hz")
-    ax.plot(t, [-scope["sine"](2, u) for u in t], "--", label="2 Hz")
-    ax.scatter(samples, [scope["sine"](6, u) for u in samples],
-               color="black", s=27, zorder=3)
-    ax.set(xlabel="Time (s)", xlim=(-0.01, 1.01), ylim=(-1.12, 1.12))
-    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1), ncol=2,
-              frameon=False)
-    save("nyquist")
+        cycles += hz/rate
+    plot("fm", [(range(0,8001,2000), [
+        ("Adding up cycles",integrated,TEAL,""),
+        ("Time × current frequency",naive,RED,"9 6")])],range(9),8)
+    example("import cmath")
+    example("def sine(freq, t)")
+    # Draw only the nonzero peaks, retaining the actual FFT bin positions.
+    peaks = [(i,v) for i,v in enumerate(scope["freqs"]) if v > .00001]
+    assert len(peaks) == 5
+    p = Plate(780, 342)
+    for v in range(0,9,2):
+        y = 282-29*v
+        p.line((55,y),(745,y),color=LINE,width=1.5)
+        p.text(30,y,v,19)
+    for x in range(0,16001,4000):
+        p.text(55+x/24,305,x,19)
+    for f, v in peaks:
+        x = 55+f/24
+        p.line((x,282),(x,282-v*29),color=TEAL,width=4)
+        p.dot(x,282-v*29,5,TEAL)
+    p.text(55,18,"Amplitude",align="start")
+    p.text(400,330,"Frequency (Hz)",19,GRAY)
+    p.save("fft")
+    sine = scope["sine"]
+    t = [j/2048 for j in range(2049)]
+    plot("nyquist", [([-1,0,1], [
+        ("6 Hz",[sine(6,u) for u in t],TEAL,""),
+        ("2 Hz",[-sine(2,u) for u in t],RED,"9 6")])],
+         [i/4 for i in range(5)],1,samples=[(i/8,sine(6,i/8)) for i in range(9)])
 
 
 def morse():
@@ -103,26 +75,88 @@ def morse():
         ".----", "..---", "...--", "....-", ".....", "-....", "--...",
         "---..", "----.", "-----",
     ]
-    fig, ax = plt.subplots(figsize=(6.3, 4.7))
-    ax.set_aspect("equal")
-    ax.set_xlim(0, 78)
-    ax.set_ylim(-4, 53)
-    ax.axis("off")
+    p = Plate(750, 470)
     for i, (letter, code) in enumerate(zip(
             "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890", codes, strict=True)):
-        x, y = 26 * (i // 12) + 1, 51 - 4.2 * (i % 12)
-        ax.text(x, y, letter, ha="center", va="center", fontsize=12)
-        x += 2.6
+        x, y = 250*(i//12)+25, 25+38*(i%12)
+        p.text(x,y,letter,22,TEAL,mono=True)
+        x += 32
         for symbol in code:
             if symbol == ".":
-                ax.add_patch(Circle((x + 0.5, y), 0.5, color="black"))
-                x += 2
+                p.dot(x+5,y,5)
+                x += 20
             else:
-                ax.add_patch(Rectangle((x, y - 0.5), 3, 1, color="black"))
-                x += 4
-    save("morse")
+                p.rect(x,y-5,30,10,INK,"none",radius=3)
+                x += 40
+    p.save("morse")
+
+    p = Plate(780, 305)
+    for j in range(11):
+        x = 122+63*j
+        p.line((x,21),(x,247),color=LINE,width=1.3,dash="4 5")
+    for row,(label,bits,color) in enumerate([
+        ("Clock","0101010101",GRAY),("Enable","0011110011",TEAL),("Data","0011000000",RED)
+    ]):
+        y = 68+89*row
+        p.text(59,y-24,label,color=color)
+        p.line(*[(122+63*(j+v),y-int(bit)*48)
+                 for j,bit in enumerate(bits) for v in (0,1)],color=color,width=3)
+    for i,label in enumerate(["Idle","1","0","Idle","0"]):
+        p.text(185+126*i,280,label,22)
+    p.save("modulation")
+
+
+def coil(p,x,y):
+    p.line(*[(x+i*.45+8*cos(tau*i/20), y+25*sin(tau*i/20)) for i in range(241)],
+           color=TEAL,width=2)
+    for u in [x+8,x+116]:
+        p.line((u,y),(u,y+59))
+
+
+def transducers():
+    p = Plate(780, 238)
+    for i, label in enumerate(["−3 V","0 V","+3 V"]):
+        x = 28+i*260
+        coil(p,x,94)
+        p.ground(x+116,153)
+        p.text(x+8,177,label,19)
+        a = x+177+19*(i-1)
+        p.line((x+177,15),(a,44),(a,150),(x+177,192),color=INK,width=3)
+        p.rect(a-10,44,20,106,SAND,INK)
+        if i!=1:
+            p.arrow((x+177,213),(x+177+39*(i-1),213),RED)
+            p.text(x-3,48,"N" if i==0 else "S",18)
+            p.text(x+110,48,"S" if i==0 else "N",18)
+        p.text(a,96,"N",15)
+    p.save("speaker")
+
+    p = Plate(760, 213)
+    coil(p,119,82)
+    coil(p,517,82)
+    for x, label in [(85,"Voice"),(675,"Sound")]:
+        p.rect(x-8,20,16,128,SAND,INK)
+        p.text(x,186,label)
+        for i in [0,1,2]:
+            u = (1 if x==85 else -1)
+            p.path(f"M{x-u*(31+13*i)} {59-i*7}q{u*23} {25+i*7} 0 {50+i*14}",RED)
+    p.line((235,141),(316,141))
+    p.line((451,141),(525,141))
+    for x in [127,633]:
+        p.ground(x,141)
+    p.rect(316,113,135,56,ICE)
+    p.text(383,141,"Amplifier")
+    p.save("telephone")
+
+    p = Plate(760,180)
+    for i,(name,shade) in enumerate(zip("CDEFGAB",[
+            "#ad3325","#cf5723","#eba523","#1a8071","#005c85","#504596","#862f65"])):
+        x = 67+i*104
+        p.dot(x,64,43,shade)
+        p.text(x,141,name,25)
+    p.save("pallete")
 
 
 if __name__ == "__main__":
     sounds()
     morse()
+    transducers()

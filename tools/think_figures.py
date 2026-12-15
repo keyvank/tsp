@@ -1,19 +1,13 @@
-"""Train the network in Think! and draw both heads. Pillow and DejaVu Sans."""
-from pathlib import Path
-import re
-
-from PIL import Image, ImageDraw, ImageFont
-
-
-SRC = Path(__file__).resolve().parents[1] / "src"
+"""Train the network in Think! and draw both heads."""
+from manuscript import listings
+from plates import Plate, WHITE, INK, TEAL, RED, ICE, LINE
+from jacket import mix
 
 
 def train():
     """Run the chapter in order, inserting the # ... methods in Tensor."""
-    source = (SRC / "4-think.md").read_text(encoding="utf-8")
-    snippets = re.findall(r"^```python=\n(.*?)^```", source, re.M | re.S)
     namespace = {}
-    for block in snippets:
+    for block in listings(4):
         if block.startswith("class Tensor:\n    # ..."):
             tensor = namespace["Tensor"]
             exec(block, namespace)
@@ -34,30 +28,49 @@ def heads(model, sentence):
 
 
 def draw(weights, words):
-    image = Image.new("L", (2400, 1150), "white")
-    pen = ImageDraw.Draw(image)
-    font = ImageFont.truetype("DejaVuSans.ttf", 50)
-    bold = ImageFont.truetype("DejaVuSans-Bold.ttf", 56)
+    p = Plate(960, 418)
     for h, matrix in enumerate(weights):
-        x = h * 1200 + 175
-        pen.text((x + 495, 60), f"Head {h + 1}", fill=0, font=bold, anchor="mm")
+        x = h * 480 + 73
+        p.text(x+195, 21, f"Head {h+1}",24,TEAL)
         for i, word in enumerate(words):
-            pen.text((x + i*165 + 82, 180), word, fill=0, font=font, anchor="mm")
-            pen.text((x - 24, 305 + i*150), word, fill=0, font=font, anchor="rm")
+            p.text(x+i*65+32,63,word,20)
+            p.text(x-12,112+i*54,word,20,align="end")
             for j in range(len(words)):
-                a, b = x + j*165, 230 + i*150
-                p = matrix[i][j]
-                shade = round((1 - p) * 255)
-                pen.rectangle((a, b, a + 165, b + 150), fill=shade,
-                              outline=0, width=2)
+                a,b = x+j*65,85+i*54
+                v = matrix[i][j]
+                p.rect(a,b,65,54,mix(WHITE,TEAL,v),LINE,1)
                 if j <= i:
-                    pen.text((a + 82, b + 75), f"{p:.2f}", font=font,
-                             anchor="mm", fill=0 if shade > 120 else 255)
+                    p.text(a+32,b+27,f"{v:.2f}",19,WHITE if v>.71 else INK,mono=True)
                 else:
-                    assert p == 0
-    image.save(SRC / "assets" / "attention.png")
+                    assert v == 0
+    p.save("attention")
+
+
+def gates():
+    p = Plate(535,215)
+    p.dot(285,91,76,ICE,TEAL)
+    for j,x in enumerate(["x₀","x₁"]):
+        y = 41+j*100
+        p.text(51,y,x,25)
+        p.arrow((82,y),(211,81+j*20),INK)
+    p.text(285,91,"Σ xᵢ ≥ θ",25)
+    p.arrow((361,91),(509,91))
+    p.text(147,193,"OR   ·   θ = 1",21,TEAL)
+    p.text(375,193,"AND   ·   θ = 2",21,RED)
+    p.save("gpgate")
+    p = Plate(600,288)
+    p.dot(363,144,99,ICE,TEAL)
+    p.text(363,144,"σ(Σ wᵢ xᵢ + b)",23)
+    for i, idx in enumerate("₀₁₂₃₄"):
+        y = 32+i*56
+        p.text(40,y,"x"+idx,23)
+        p.arrow((73,y),(264,144+(i-2)*12),INK)
+        p.text(95,y+(2-i)*6-15,"w"+idx,19,RED)
+    p.arrow((462,144),(576,144))
+    p.save("neuron")
 
 
 if __name__ == "__main__":
+    gates()
     sentence = "we run fast and I sing"
     draw(heads(train(), sentence), sentence.split())

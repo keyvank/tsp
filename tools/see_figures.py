@@ -1,31 +1,26 @@
-"""Render See! from the Markdown examples. Requires Pillow and DejaVu Sans."""
+"""Render See! from its own Python examples."""
 import argparse
 import contextlib
+import math
 from math import cos, radians, sin
 from pathlib import Path
 import re
 import tempfile
 
-from PIL import Image, ImageDraw, ImageFont
-
-
-SRC = Path(__file__).resolve().parents[1] / "src"
-
-
-def snippets(name):
-    source = (SRC / name).read_text(encoding="utf-8")
-    return re.findall(r"^```python=\n(.*?)^```", source, re.S | re.M)
+from PIL import Image
+from manuscript import SRC, chapter, listings
+from plates import Plate, WHITE, LINE, ICE, INK, TEAL, RED, SAND, GRAY, plot
 
 
 def assemble():
     """Append methods where a listing reopens a class with '# ...'."""
     namespace = {}
-    for block in snippets("2-hear.md"):
+    for block in listings(2):
         if block.startswith("import cmath"):
             exec(block, namespace)
         if block.startswith("def ifft("):
             exec(block.split("\n\n\nres =")[0], namespace)
-    for block in snippets("3-see.md"):
+    for block in listings(3):
         if block.startswith("for i in range(20):"):
             continue  # The FFmpeg frames are not illustrations.
         extension = re.search(r"^class (\w+)(?:\(\w+\))?:\n    # \.\.\.\n",
@@ -47,50 +42,126 @@ def assemble():
         yield block, namespace
 
 
+def print_samples(block, env):
+    """Re-sample continuous scenes at print resolution with the same functions.
+
+    The filtered pixels, line drawings and intentionally small test images
+    are discrete results, so those stay exactly as the examples wrote them.
+    """
+    render, save = env.get("render"), env.get("save_ppm")
+    for name in ("waves", "mandelbrot", "gradient", "checker", "reflection", "soft"):
+        if f'"{name}.ppm"' in block:
+            w, h = {"gradient": (1600,240), "soft": (960,720)}.get(name, (1200,900))
+            if name == "soft":
+                env["random"].seed(42)
+            save(render(env["color_of"], w, h), name+".ppm")
+    if '"textured.ppm"' in block:
+        rows = env["rasterize"](env["cube"],env["matrix"],env["textured"],1200,900)
+        save(rows, "textured.ppm")
+
+
 def diagrams():
-    """Make monochrome geometry sketches at four times the printed size."""
-    for kind in ("barycentric", "lambertian"):
-        page = Image.new("RGB", (1920, 1000), "white")
-        pen = ImageDraw.Draw(page)
-        font = ImageFont.truetype("DejaVuSans.ttf", 78)
+    # Capture the segments from the same functions, not a tracing of the PNG.
+    # Single-pixel edges in the two fractals were too faint on paper.
+    blocks = listings(3)
+    scope = dict(math=math, save_ppm=lambda *_: None)
+    for prefix in ("class Color:", "class Vec2D:", "black = Color"):
+        block = next(b for b in blocks if b.startswith(prefix))
+        exec(block.split("\nrows = paper")[0], scope)
+    for prefix, name, width, height, stroke in [
+            ("black = Color", "lines", 600, 600, 2.4),
+            ("def middle(", "sierpinski", 960, 840, 1.8),
+            ("def point(z)", "koch", 960, 960, 3.2)]:
+        page = Plate(width, height)
 
-        def line(*points):
-            pen.line(points, fill="black", width=7, joint="curve")
+        def segment(rows, a, b):
+            page.line((a.x, a.y), (b.x, b.y), width=stroke, color=INK)
 
-        def text(x, y, value):
-            pen.text((x, y), value, anchor="mm", fill="black", font=font)
+        scope["draw_line"] = segment
+        code = next(b for b in blocks if b.startswith(prefix))
+        if name == "lines":
+            code = code[code.index("rows = paper"):]
+        exec(code, scope)
+        page.save(name)
 
-        if kind == "barycentric":
-            a, b, c, p = (930, 110), (120, 860), (1770, 860), (1010, 610)
-            for corner, other, shade, label in [
-                (b, c, 235, "u"), (c, a, 195, "v"), (a, b, 255, "w")
-            ]:
-                pen.polygon([corner, other, p], fill=(shade,) * 3)
-                x, y = zip(corner, other, p)
-                text(sum(x) / 3, sum(y) / 3, label)
-            line(a, b, c, a)
-            for corner in [a, b, c]:
-                line(corner, p)
-            text(930, 52, "A")
-            text(80, 915, "B")
-            text(1820, 915, "C")
-            text(1010, 675, "P")
-        else:
-            line((100, 800), (1820, 800))
-            pen.ellipse((230, 60, 350, 180), outline="black", width=8)
-            for angle in range(0, 360, 45):
-                dx, dy = cos(radians(angle)), sin(radians(angle))
-                line((290 + 78 * dx, 120 + 78 * dy),
-                     (290 + 107 * dx, 120 + 107 * dy))
-            for x, label in [(545, "Brighter"), (1460, "Darker")]:
-                line((x, 800), (x, 310))
-                line((x - 20, 350), (x, 310), (x + 20, 350))
-                text(x + 54, 410, "n")
-                for i in range(0, 90, 3):
-                    line(*[(x + (290 - x) * j / 100, 800 - 6.8 * j)
-                           for j in (i, i + 1.5)])
-                text(x, 900, label)
-        page.save(SRC / "assets" / f"{kind}.png")
+    p = Plate(520, 325)
+    a, b, c, point = (251, 45), (34, 282), (486, 282), (277, 207)
+    for left, right, shade, label in [
+            (b, c, ICE, "u"), (c, a, SAND, "v"), (a, b, WHITE, "w")]:
+        p.poly(left, right, point, fill=shade)
+        xs, ys = zip(left, right, point)
+        p.text(sum(xs)/3, sum(ys)/3, label, 23)
+    for (x,y), label, dy in [(a,"A",-25), (b,"B",23), (c,"C",23), (point,"P",23)]:
+        p.dot(x, y, 5, TEAL)
+        p.text(x, y+dy, label, 21, TEAL)
+    p.save("barycentric")
+
+    p = Plate(600, 310)
+    p.line((20, 256), (580, 256))
+    for x, label in [(165, "Brighter"), (505, "Darker")]:
+        p.arrow((x, 256), (x, 85))
+        p.text(x+20, 112, "n", color=TEAL)
+        p.line((x, 256), (80, 50), dash="6 6", color=RED)
+        p.text(x, 285, label)
+    p.dot(80, 50, 20, SAND, RED)
+    for angle in range(0, 360, 45):
+        dx, dy = cos(radians(angle)), sin(radians(angle))
+        p.line((80+26*dx, 50+26*dy), (80+36*dx, 50+36*dy), color=RED)
+    p.save("lambertian")
+
+    p = Plate(500, 324)
+    p.arrow((35, 162), (468, 162), GRAY, width=1.6)
+    p.arrow((250, 300), (250, 21), GRAY, width=1.6)
+    for i, t in enumerate(["1","i","−1","−i"]):
+        x, y = cos(radians(i*90)), -sin(radians(i*90))
+        p.dot(250+119*x, 162+119*y, 6, TEAL)
+        p.text(250+139*x-21, 162+120*y+20*x, t, 22)
+        p.path(f"M{250+97*x} {162+97*y}a97 97 0 0 0 {97*(y-x)} {-97*(x+y)}",
+               RED, width=1.7)
+        p.arrow((250+97*y+20*x,162-97*x+20*y),(250+97*y,162-97*x),RED)
+    p.save("imagrotate")
+
+    p = Plate(590, 325)
+    p.dot(128, 150, 88, ICE, TEAL)
+    p.text(125, 151, "Object")
+    for x, y in [(41, 301), (128, 238), (203, 196), (216, 147), (239, 18)]:
+        p.arrow((537, 261), (x,y), RED if x in (41,239) else INK,
+                dash="4 6" if x in (41,239) else "")
+    p.line((374, 299), (424, 124), width=5, color=TEAL)
+    p.text(468, 116, "Image", color=TEAL)
+    p.dot(537, 261, 10, INK)
+    p.text(538, 298, "Eye")
+    p.save("rtc")
+
+    p = Plate(570, 360)
+    def pos(x, y):
+        return (68+42*x+11*y, 290-38*y)
+    for i in range(7):
+        p.line(pos(0,i), pos(6,i), color=LINE, width=2)
+        p.line(pos(i,0), pos(i,6), color=LINE, width=2)
+    p.arrow(pos(0,0), pos(6,0))
+    p.arrow(pos(0,0), pos(0,6))
+    p.text(197, 316, "R", color=TEAL)
+    p.text(72, 179, "U", color=TEAL)
+    p.text(50, 314, "LD")
+    p.dot(*pos(.5,.5), 6, RED)
+    p.text(143, 251, "Pixel", 18, RED)
+    p.arrow((484,301), pos(3,3), INK)
+    p.dot(484,301,7)
+    p.text(518, 301, "E")
+    p.text(198, 162, "C")
+    p.arrow(pos(3,3), (227, 26), GRAY, dash="5 6")
+    p.text(275, 29, "Up")
+    p.arrow(pos(3,3), (451,176), GRAY, dash="5 6")
+    p.text(504, 176, "EC × Up", 19)
+    p.save("eye")
+
+    # Stockman & Sharpe 2° fundamentals, every fifth row. See tools/data.
+    data = (Path(__file__).parent / "data/cones.csv").read_text().splitlines()[1:]
+    nm, l, m, s = zip(*(map(float,row.split(",")) for row in data))
+    plot("trichromacy", [([0, .25, .5, .75, 1], [
+        ("S", s, "#315aa2", "3 5"), ("M", m, TEAL, "8 5"), ("L", l, RED, "")])],
+         range(400, 731, 50), nm[-1], "Wavelength (nm)", start=nm[0])
 
 
 def main():
@@ -98,11 +169,14 @@ def main():
     parser.add_argument("--only", nargs="+", help="PPM stems to save as PNG")
     args = parser.parse_args()
     diagrams()
+    if args.only == ["diagrams"]:
+        return
     with tempfile.TemporaryDirectory() as working_dir:
         with contextlib.chdir(working_dir):
-            for block, _ in assemble():
+            for block, env in assemble():
                 if block.startswith("def color_of") and "Always return red" in block:
                     assert Path("output.ppm").stat().st_size == 1440015
+                print_samples(block, env)
             pair = Image.new("RGB", (1610, 600), "white")
             for x, name in [(0, "skewed"), (810, "sphere")]:
                 with Image.open(name + ".ppm") as im:
@@ -122,7 +196,7 @@ def main():
                 )
                 if args.only and stem not in args.only:
                     continue
-                if f"assets/{stem}.png" in (SRC / "3-see.md").read_text():
+                if f'"{stem}.png"' in chapter(3):
                     with Image.open(path) as im:
                         print(stem, im.size)
                         im.save(SRC / "assets" / f"{stem}.png")
