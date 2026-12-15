@@ -13,6 +13,7 @@ These are the places that need your own words or confirmation. The line numbers 
 ## Before print
 
 - [ ] **Support.** The Ethereum address in the preface (0:45, ending `ff45`) differs from the one in the root README (49–50, ending `8675`). Please confirm that the printed address and `keyvank.eth` are the intended pair. The Discord invitation is in the README.
+- [ ] **Hear!, “Storing melodies” (2:616, 671–672).** The three ringtone strings `StarWars`, `GoodBad` and `Gadget` came from the manuscript. Can you identify their sources and confirm publication rights? The new `Test` example also works on its own.
 - [ ] **Dated testimony.** The February 2024 Sora entry describes the research preview. The later entry's “always” about hedonic adaptation is stronger than the research supports. See [source notes](sources.md). Check the timeline in “When they cut your voice” (5:931) against your own diary. These are personal recollections.
 
 ## Decisions received
