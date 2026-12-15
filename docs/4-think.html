@@ -1,5 +1,5 @@
 <!DOCTYPE HTML>
-<html lang="en" class="light" dir="ltr">
+<html lang="en" class="light sidebar-visible" dir="ltr">
     <head>
         <!-- Book generated using mdBook -->
         <meta charset="UTF-8">
@@ -7,7 +7,7 @@
 
 
         <!-- Custom HTML head -->
-        
+
         <meta name="description" content="">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#ffffff">
@@ -24,28 +24,43 @@
         <link rel="stylesheet" href="fonts/fonts.css">
 
         <!-- Highlight.js Stylesheets -->
-        <link rel="stylesheet" href="highlight.css">
-        <link rel="stylesheet" href="tomorrow-night.css">
-        <link rel="stylesheet" href="ayu-highlight.css">
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
 
         <!-- Custom theme stylesheets -->
 
         <!-- MathJax -->
         <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
-    </head>
-    <body class="sidebar-visible no-js">
-    <div id="body-container">
-        <!-- Provide site root to javascript -->
-        <script>
-            var path_to_root = "";
-            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "navy" : "light";
-        </script>
 
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
         <!-- Work around some values being stored in localStorage wrapped in quotes -->
         <script>
             try {
-                var theme = localStorage.getItem('mdbook-theme');
-                var sidebar = localStorage.getItem('mdbook-sidebar');
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
 
                 if (theme.startsWith('"') && theme.endsWith('"')) {
                     localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
@@ -59,70 +74,51 @@
 
         <!-- Set the theme before any content is loaded, prevents flash -->
         <script>
-            var theme;
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
             try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
             if (theme === null || theme === undefined) { theme = default_theme; }
-            var html = document.querySelector('html');
+            const html = document.documentElement;
             html.classList.remove('light')
             html.classList.add(theme);
-            var body = document.querySelector('body');
-            body.classList.remove('no-js')
-            body.classList.add('js');
+            html.classList.add("js");
         </script>
 
         <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
 
         <!-- Hide / unhide sidebar before it is displayed -->
         <script>
-            var body = document.querySelector('body');
-            var sidebar = null;
-            var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
             if (document.body.clientWidth >= 1080) {
                 try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
                 sidebar = sidebar || 'visible';
             } else {
                 sidebar = 'hidden';
+                sidebar_toggle.checked = false;
             }
-            sidebar_toggle.checked = sidebar === 'visible';
-            body.classList.remove('sidebar-visible');
-            body.classList.add("sidebar-" + sidebar);
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
         </script>
 
         <nav id="sidebar" class="sidebar" aria-label="Table of contents">
-            <div class="sidebar-scrollbox">
-                <ol class="chapter"><li class="chapter-item expanded affix "><a href="0-preface.html">Intro</a></li><li class="chapter-item expanded "><a href="1-compute.html"><strong aria-hidden="true">1.</strong> Compute!</a></li><li class="chapter-item expanded "><a href="2-hear.html"><strong aria-hidden="true">2.</strong> Hear!</a></li><li class="chapter-item expanded "><a href="3-see.html"><strong aria-hidden="true">3.</strong> See!</a></li><li class="chapter-item expanded "><a href="4-think.html" class="active"><strong aria-hidden="true">4.</strong> Think!</a></li><li class="chapter-item expanded "><a href="5-trust.html"><strong aria-hidden="true">5.</strong> Trust!</a></li><li class="chapter-item expanded "><a href="6-fly.html"><strong aria-hidden="true">6.</strong> Fly!</a></li><li class="chapter-item expanded "><a href="7-unorganized.html"><strong aria-hidden="true">7.</strong> Unorganized</a></li><li class="chapter-item expanded "><a href="8-appendix-a.html"><strong aria-hidden="true">8.</strong> Appendix A</a></li></ol>
-            </div>
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
             <div id="sidebar-resize-handle" class="sidebar-resize-handle">
                 <div class="sidebar-resize-indicator"></div>
             </div>
         </nav>
 
-        <!-- Track and set sidebar scroll position -->
-        <script>
-            var sidebarScrollbox = document.querySelector('#sidebar .sidebar-scrollbox');
-            sidebarScrollbox.addEventListener('click', function(e) {
-                if (e.target.tagName === 'A') {
-                    sessionStorage.setItem('sidebar-scroll', sidebarScrollbox.scrollTop);
-                }
-            }, { passive: true });
-            var sidebarScrollTop = sessionStorage.getItem('sidebar-scroll');
-            sessionStorage.removeItem('sidebar-scroll');
-            if (sidebarScrollTop) {
-                // preserve sidebar scroll position when navigating via links within sidebar
-                sidebarScrollbox.scrollTop = sidebarScrollTop;
-            } else {
-                // scroll sidebar to current active section when navigating via "next/previous chapter" buttons
-                var activeSection = document.querySelector('#sidebar .active');
-                if (activeSection) {
-                    activeSection.scrollIntoView({ block: 'center' });
-                }
-            }
-        </script>
-
         <div id="page-wrapper" class="page-wrapper">
 
             <div class="page">
-                                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar-hover-placeholder"></div>
                 <div id="menu-bar" class="menu-bar sticky">
                     <div class="left-buttons">
                         <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
@@ -132,13 +128,14 @@
                             <i class="fa fa-paint-brush"></i>
                         </button>
                         <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
                             <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
                             <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
                             <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
                             <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
                             <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
                         </ul>
-                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
                             <i class="fa fa-search"></i>
                         </button>
                     </div>
@@ -155,7 +152,12 @@
 
                 <div id="search-wrapper" class="hidden">
                     <form id="searchbar-outer" class="searchbar-outer">
-                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
                     </form>
                     <div id="searchresults-outer" class="searchresults-outer hidden">
                         <div id="searchresults-header" class="searchresults-header"></div>
@@ -189,7 +191,7 @@
 <hr />
 <p>The struggles in building artificial creatures has a long story, but the very first recorded design of a humanoid robot was done in around 1495 by the famous italian polymath, Leonardo Da Vinci.</p>
 <p>If you are here to learn about artificial intelligence algorithms, I’m afraid to say you are in the wrong place. We are mostly going to learn about biological inspired algorithms for reaching AGI, because I believe nature has the answers for most of the questions already.</p>
-<p>Long story short, interesting things can emerge as a result of many things gathering together, making “complex” system. People have written many books in this matter, in order to amaze you by the fact that intelligence can evolve by connecting many simple things to each other, but here I assume that you are already amazed and want to know how to actually build those stuff? </p>
+<p>Long story short, interesting things can emerge as a result of many things gathering together, making “complex” system. People have written many books in this matter, in order to amaze you by the fact that intelligence can evolve by connecting many simple things to each other, but here I assume that you are already amazed and want to know how to actually build those stuff?</p>
 <p>I would like to remind you the first chapter, where we claimed that interesting things can happen when cause and effect chains of the same type are connected together. That's also the building block of a computer, a lot of logic gates connect together to cause desired behaviors. Interestingly, a human/biological brain is also similar to a logical circuits and digital computers in some ways. A lot of smaller units called neurons are connected together, leading to behaviors we typically call intelligence. There is a huge difference between a digital circuit and a biological brain though. A biological brain is made through the process of evolution, while a digital computer is carefully designed and made by a human, baked on pieces of silicone. When you design a digital computer, you exactly know what you want from it. You want it to make your life easier by running calculations and algorithms that take thousands of years when done by hand. When you do know what you exactly want from something, you can organize it into pieces, where each piece does one and only one independent thing very well, and then connect the solutions of subproblems together, solving the original problem. In case of a digital computer, the subproblems are:</p>
 <ul>
 <li>Storing data -&gt; FlipFlop circuits</li>
@@ -208,13 +210,19 @@
 <h2 id="tunable-gates"><a class="header" href="#tunable-gates">Tunable gates</a></h2>
 <p>In order to have a solid and symmetric brain, which is able to learn without losing its uniform shape, we'll need cause/effect gates that are general purpose and can change their behavior.</p>
 <p>We can model and-gate as a continuous function on floating point values! We can design a function such that returns 0 by default and approaches 1 only when both its input value are close to 1.</p>
-<p><img src="assets/gpgate.png" alt="A general-purpose gate which can switch its behavior to AND and OR based on a parameter" /></p>
+<figure style="text-align: center">
+<img src="assets/gpgate.png" alt="A general-purpose gate which can switch its behavior to AND and OR based on a parameter">
+<figcaption>A general-purpose gate which can switch its behavior to AND and OR based on a parameter</figcaption>
+</figure>
 <p>Why modelling a gate as a floating point function is beneficial for us? Because we can take derivative of a continuous function!</p>
-<p><img src="assets/neuron.png" alt="A more advanced and tunable general purpose gate, a neuron" /></p>
+<figure style="text-align: center">
+<img src="assets/neuron.png" alt="A more advanced and tunable general purpose gate, a neuron">
+<figcaption>A more advanced and tunable general purpose gate, a neuron</figcaption>
+</figure>
 <p>Once upon a time, two nobel prize winners were studying brain cells 1873</p>
 <h2 id="myserious-black-boxes"><a class="header" href="#myserious-black-boxes">Myserious black boxes</a></h2>
 <p>Neural networks seem to be blackboxes that can learn anything. It has been proven that they can see, understand or even reason about stuff. Neural Network are known to be <em>universal function approximators</em>. Given some samples of inputs/outputs of a function, neural networks may learn that function and try to predict correct outputs, given <em><strong>new inputs</strong></em>, inputs they have never seen before.</p>
-<p>Before feeding a neural network your input data, you have to convert it into numbers. You can encode them anyway you want, and then feed them to a neural network (Which will give you some other numbers), and you may again iterpret the numbers anyway you want, and you can make the network &quot;learn&quot; the way you encode/decode data and try to predict correct outputs given inputs.</p>
+<p>Before feeding a neural network your input data, you have to convert it into numbers. You can encode them anyway you want, and then feed them to a neural network (Which will give you some other numbers), and you may again iterpret the numbers anyway you want, and you can make the network "learn" the way you encode/decode data and try to predict correct outputs given inputs.</p>
 <p>Some example encodings:</p>
 <ul>
 <li>Given the location, area and age of a house, predict its price</li>
@@ -232,11 +240,11 @@
 <p>And just like the way we design an encoding for the inputs, we may also design a decoding algorithm for our output. After that, the neural network itself will find a mapping between input/output data based on the way we encode/decode our data.</p>
 <p>Now, one of the most important challenges in designing neural networks that actually work, is to find a good encode/decode strategy for our data. If you encode/decode your data poorly, the network may never learn the function, no matter how big or powerful it is. For example, in case of location, it's much easier for a neural network to learn the location of a house given a longitude/latitude!</p>
 <h2 id="a-learning-algorithm-made-by-humans"><a class="header" href="#a-learning-algorithm-made-by-humans">A learning algorithm made by humans</a></h2>
-<p>Before getting into the details of backpropagation algorithm, let's discuss the mathematical foundations of it first. If you have made it this far in this book without skipping any chapters, you are already familiar with &quot;derivatives&quot;, the code idea Newton used to invent his own perception of Physics and motion. Derivative of a function is basically a new function that gives you out the rate of change of the original function on any given point.</p>
+<p>Before getting into the details of backpropagation algorithm, let's discuss the mathematical foundations of it first. If you have made it this far in this book without skipping any chapters, you are already familiar with "derivatives", the code idea Newton used to invent his own perception of Physics and motion. Derivative of a function is basically a new function that gives you out the rate of change of the original function on any given point.</p>
 <p>The formal definition of derivative is something like this:</p>
 <p>\(\lim_{\epsilon \to 0}\frac{f(x+\epsilon)-f(x)}{\epsilon}\)</p>
-<p>The &quot;limit&quot; part of the definition means that \(\epsilon\) must be a very small value. Based on this definition, we can numerically estimate the derivative of any function using this piece of Python:</p>
-<pre><code class="language-python=">def f(x):
+<p>The "limit" part of the definition means that \(\epsilon\) must be a very small value. Based on this definition, we can numerically estimate the derivative of any function using this piece of Python:</p>
+<pre><code class="language-python">def f(x):
     return x * x
 
 def deriv(f):
@@ -256,7 +264,7 @@ print(f_prime(5))
 <p>Now, let's imagine we have a set of different primitive functions (Functions that we know their derivatives)</p>
 <p>\(\frac{df(g(x))}{dx} = \frac{df(g(x))}{dg(x)} \times \frac{dg(x)}{dx}\)</p>
 <p>\(fog(x) = f'(g(x)) * g'(x)\)</p>
-<pre><code class="language-python=">def f(x):
+<pre><code class="language-python">def f(x):
     return x * x
 
 def g(x):
@@ -274,22 +282,22 @@ print(g_prime(5) * f_prime(g(5)))
 </code></pre>
 <h2 id="derivative-of-the-tunable-gate"><a class="header" href="#derivative-of-the-tunable-gate">Derivative of the tunable gate</a></h2>
 <p>Remember our design of a tunable gate? We can formulate it using a math function:</p>
-<pre><code class="language-python=">def f(x, y, b):
+<pre><code class="language-python">def f(x, y, b):
     if x + y &gt; b:
         return 1
     else:
         return 0
 </code></pre>
-<pre><code class="language-python=">def sigmoid(x):
+<pre><code class="language-python">def sigmoid(x):
     return 1 / (1 + math.exp(-x))
 </code></pre>
-<pre><code class="language-python=">def f(x, y, b):
+<pre><code class="language-python">def f(x, y, b):
     return sigmoid(x + y - b)
 </code></pre>
 <h2 id="worlds-tiniest-gradient-engine"><a class="header" href="#worlds-tiniest-gradient-engine">World's tiniest gradient engine!</a></h2>
 <p>I would like to dedicate a section explaining Andrej Karpathy's Micrograd, an ultra-simple gradient engine he designed from scratch which is theoritically enough for training any kind of neural network. His engine is nothing more than a single class named <code>Value</code>, which not only stores a value, but also keeps track of <em><strong>how</strong></em> that value is calculated (The operation and the operands). Here is the full code:</p>
-<pre><code class="language-python=">class Value:
-    &quot;&quot;&quot; stores a single scalar value and its gradient &quot;&quot;&quot;
+<pre><code class="language-python">class Value:
+    """ stores a single scalar value and its gradient """
 
     def __init__(self, data, _children=(), _op=''):
         self.data = data
@@ -322,7 +330,7 @@ print(g_prime(5) * f_prime(g(5)))
         return out
 
     def __pow__(self, other):
-        assert isinstance(other, (int, float)), &quot;only supporting int/float powers for now&quot;
+        assert isinstance(other, (int, float)), "only supporting int/float powers for now"
         out = Value(self.data**other, (self,), f'**{other}')
 
         def _backward():
@@ -380,15 +388,15 @@ print(g_prime(5) * f_prime(g(5)))
         return other * self**-1
 
     def __repr__(self):
-        return f&quot;Value(data={self.data}, grad={self.grad})&quot;
+        return f"Value(data={self.data}, grad={self.grad})"
 </code></pre>
 <p>Typically, when you have two variables <code>a</code> and <code>b</code> and you add them together in a third variable <code>c</code>, the only thing stored in <code>c</code> is the result of addition of <code>a</code> and <code>b</code>:</p>
-<pre><code class="language-python=">a = 5
+<pre><code class="language-python">a = 5
 b = 6
 c = a + b
 </code></pre>
 <p>But, let's imagine a world where all values are stored within a <code>Wrapper</code> class, something like this:</p>
-<pre><code class="language-python=">a = Wrapper(5)
+<pre><code class="language-python">a = Wrapper(5)
 b = Wrapper(6)
 c = a + b
 </code></pre>
@@ -406,7 +414,7 @@ c = a + b
 <li>1x2x3x1 <code>[[[[1], [2], [3]], [[4], [5], [6]]]]</code></li>
 </ul>
 <p>See? The data is always the same. It's just the way we interpret it that makes different shapes possible. Given on that, we can implement a tensor as a Python class, holding a list of values as its <code>data</code>, and a tuple of numbers as its shape:</p>
-<pre><code class="language-python=">def shape_size(shape):
+<pre><code class="language-python">def shape_size(shape):
     res = 1
     for d in shape:
         res *= d
@@ -422,7 +430,7 @@ class Tensor:
 </code></pre>
 <p>We can also make sure that the data and the shape are compatible by checking if <code>data</code> has same number of values as the size of the shape. (You can calculate the size of a shape by multiplying all of its dimension, as we  did in <code>shape_size</code> function)</p>
 <p>Let's first add some static methods allowing us to generate tensors with constant values:</p>
-<pre><code class="language-python=">class Tensor:
+<pre><code class="language-python">class Tensor:
     # ...
 
     @staticmethod
@@ -438,7 +446,7 @@ class Tensor:
         return Tensor.const(shape, 1)
 </code></pre>
 <p>It's also very helpful to print a tensor according to its shape. We do this by first converting the tensor into a regular Python nested-list, and then simply converting it to string:</p>
-<pre><code class="language-python=">class Tensor:
+<pre><code class="language-python">class Tensor:
     # ...
 
     def sub_tensors(self):
@@ -496,7 +504,7 @@ class Tensor:
 <p>Our implementation of a tensor is ready, our next big step is now to implement a gradient engine. Don’t get scared by its name, a gradient engine is just a tool you can use to keep track of derivatives of you tensors, with respect to the last computation you perform on your tensors (Which typically shows you how far are the outputs of your network compared to the desired outputs)</p>
 <p>Whenever you perform an operation on two tensors, you will get a new tensor. The gradients of tensors a and b is equal with the derivative of the output tensor with respect to each input tensor.</p>
 <p>In a production scale neural-network libraries, such as Pytorch and Tensorflow, the building of computation graphs is done automatically. You can go ahead and add tensors and multiply them together using ordinary Python operators (<code>+/-/*</code>). This requires us to implement the magic functions of operators (E.g <code>__add__</code>) in a way such that the resulting tensor keeps track of it parent tensors and is able to change their gradient values when needed. For example, when performing <code>c = a + b</code>, the gradient values of <code>a</code> and <code>b</code> are both influenced by <code>c</code>, so we have to keep track of these relations somewhere. This is done automatically in fancy neural-net libraries. Here we aren't going to make our implementation complicated and prefer to keep our code simple, tolerating some unfriendliness in tensor operations syntax. In our implementation, we assume there is a abstract class named <code>Operator</code>, which all tensor operations inherit from.</p>
-<pre><code class="language-python=">from abc import ABC, abstractmethod 
+<pre><code class="language-python">from abc import ABC, abstractmethod 
 
 
 class Operator(ABC):
@@ -513,7 +521,7 @@ class Operator(ABC):
 </code></pre>
 <p>The <code>run</code> function performs the operation on inputs, and then gives us an output tensor. The <code>grad</code> function otherhand, calculates the gradients of <code>inps</code>, given <code>inps</code> and the gradient of the output tensor according to the network's error (<code>out_grad</code>).</p>
 <p>Let's take a look at the implementation of the <code>Add</code> operation:</p>
-<pre><code class="language-python=">class Add(Operator):
+<pre><code class="language-python">class Add(Operator):
     def __init__(self):
         pass
 
@@ -540,12 +548,28 @@ class Operator(ABC):
 <p>In case of scalar values, the gradient check is something like this:</p>
 <p>[TODO]</p>
 <h2 id="language"><a class="header" href="#language">Language</a></h2>
-<p>Large Language Models are perhaps the most important invention of our decade (2020s). LLMs are impressive but they are still using a technology we have known and using for decades, so how we didn't have them before? There are 2 important</p>
+<p>Large Language Models are perhaps the most important invention of our decade (2020s). LLMs are impressive but they are still using a technology we have known and used for decades, so how come we didn't have them before? There are two important things to consider:</p>
 <ol>
-<li>We didn't know a perfect encoding/decoding strategy for text data</li>
-<li>We didn't put enough hardware for training language models</li>
+<li>How do we encode a piece of text, and what do we ask the network to do with it?</li>
+<li>How much data and hardware can we afford to use for training the network?</li>
 </ol>
+<p>Let's forget about the second problem for now. We haven't even been able to teach our tunable gate to do all the things the gates of the first chapter could do!</p>
 <h2 id="gate-layers"><a class="header" href="#gate-layers">Gate layers</a></h2>
+<h3 id="the-non-trivial-gate-xor"><a class="header" href="#the-non-trivial-gate-xor">The non-trivial gate, XOR</a></h3>
+<p>Remember how we were able to switch the behavior of our gate from AND to OR by simply changing a number? Go ahead and try to find a number that makes it an XOR gate!</p>
+<p>We would like the gate to turn on when we give it a 1 and a 0, but interestingly, giving it another 1 should turn it off! Even if we give the inputs different weights, we are still in trouble. In order for the output to change from 0 to 1 when we change the first input from 0 to 1, the weight of the first input should be positive (Assuming that the second input is 0). Now put a 1 on the second input and do the same experiment. This time the weight of the very same input should be negative!</p>
+<p>Well, how did we solve this problem in the first chapter? We didn't insist on building an XOR gate out of a single transistor! We can have a gate which tells us if <em><strong>at least one</strong></em> of the inputs is 1, and another gate which tells us if <em><strong>both</strong></em> of them are 1. Subtract the output of the second one from the first one and see what you get!</p>
+<pre><code class="language-python">def gate(x, y, w1, w2, b):
+    return int(w1 * x + w2 * y + b &gt; 0)
+
+
+for x in [0, 1]:
+    for y in [0, 1]:
+        a = gate(x, y, 1, 1, -0.5)
+        b = gate(x, y, 1, 1, -1.5)
+        print(x, y, gate(a, b, 1, -1, -0.5))
+</code></pre>
+<p>The two gates calculating <code>a</code> and <code>b</code> don't need to wait for each other in order to do their calculations. We can put them beside each other in a single <em><strong>layer</strong></em>. The last gate on the other hand has to wait for both of them, so we put it in the next layer. Now the interesting question is, how can we let the computer figure out all those numbers we put in the code by hand?</p>
 <h2 id="computation-graphs"><a class="header" href="#computation-graphs">Computation graphs</a></h2>
 <h2 id="different-layers"><a class="header" href="#different-layers">Different layers</a></h2>
 <p><strong>Embedding</strong></p>
@@ -566,17 +590,78 @@ class Operator(ABC):
 <p>Now the questions is, how can these sentences be feeded to a neural-network which can only perform numerical operations? How do we convert them into numbers?</p>
 <p>A very naive encoding for this scenario is one-hot encoding.</p>
 <h2 id="one-but-hot"><a class="header" href="#one-but-hot">One, but hot!</a></h2>
-<p>Sometimes, instead of a quantity, you would like to feed a selection among options to a neural-network (E.g a neural network that predicts the longevity of a human given his information. You can clearly see that some of the properties of a human can be quantified, like his/her age, weight and height, but some simply can't). As an example, the gender of a person is not a quantity. In such situations, you can simply assign different numbers to different options and pass those numbers to the network. You can for example assign the number 0.25 for the option <code>man</code>, and number <code>0.5</code> for the option <code>woman</code>. </p>
+<p>Sometimes, instead of a quantity, you would like to feed a selection among options to a neural-network (E.g a neural network that predicts the longevity of a human given his information. You can clearly see that some of the properties of a human can be quantified, like his/her age, weight and height, but some simply can't). As an example, the gender of a person is not a quantity. In such situations, you can simply assign different numbers to different options and pass those numbers to the network. You can for example assign the number 0.25 for the option <code>man</code>, and number <code>0.5</code> for the option <code>woman</code>.</p>
 <p>But is this the best way we can encode things to be fed to a network? You will soon figure out that your model will have a very hard time understanding what these numbers mean. That's also the case with real humans. Imagine I tell you property X of person A is <code>0.25</code> while for person B is <code>0.5</code>. You will probably try to interpret those numbers as a quantizable property of a human, but there really isn't a meaningful mapping between a human's gender and his gender. Neural networks are biologically inspired structures, so if it's hard for us to interpret numbers as options, there is a high chance that neural networks can't do it well too.</p>
 <p>There is a better way for feeding these kind of information to a neural network, instead of mapping the property to a single number and pass that number through a single neuron to our network, we can have one neuron per option, each specifying the presence of that option in the sample data. In case of our example, assuming we have 2 different genders, we will have two inputs, each input specifying man<em><strong>ness</strong></em> and woma<em><strong>ness</strong></em> of the data sample.</p>
 <p>It's one-hot! One of the inputs is hot (1) and the others are cold (0). It turns our that, networks trained this way perform much better than when the option is encoded as a random, unmeaningfull number. There is also another benefit training a network like this: Imagine a data sample where the man-ness and woman-ness properties are both <code>0.5</code>. The network will be able to make some sense of it!</p>
 <p>Ok, getting back to our example of a language-model, we can use one-hot encodings to encode each word of our sentence as a number. Assuming our model is able to predict the next word of a 10-word sentence, where each word is an option among 20 possible options, our model should accept \(10 \times 20\) numbers as input. That's already a big number. The English language alone has approximately 170k words (According to Oxford English Dictionary), probably without considering many of the slangs and internet words! Imagine having to feed 170k numbers for every word you have in a sentence! This is obviously impractical.</p>
 <p>Although one-hot encoding works perfectly when the options are limited, it doesn't work in cases where we have millions of options (E.g a word in a language model). So we have to come up with a different solution.</p>
 <p>Let's get back to our dummy solution, where we assigned a number to each word. Let's modify this method a bit: instead of mapping a word to a single number, let's map them to multiple numbers, but in a smart way! Each of the numbers assigned to the words will have a certain meaning. The 1st dimension could specify if the word is a verb or a name, the 2nd dimension could specify if it has a positive or a negative feeling, the 3rd can specify if it's about moving or staying still and so on. This is known as a word-embedding. A mapping between words to \(k\) dimensional numbers. Feeding a a neural networks this way saves a lot of neurons for us. We'll only have to pass \(k\) numbers per each word!</p>
-<p>Our language model was getting 10 words as an input and could predict the next word as an output. Imagine we train it and works very well. What will happen if we want to predict the next word of a 3 word sentence? For sure we can’t just put those 3 word on the first three input gates of our network and expect the output to be the fourth word. It is trained to only spit out the 11th word. In fact, the input/ouputs of language models are not like that. A language model of n inputs typically has also n outputs. And each output assumes the input has a certain length:</p>
+<p>Our language model was getting 10 words as an input and could predict the next word as an output. Imagine we train it and it works very well. What will happen if we want to predict the next word of a 3-word sentence? For sure we can’t just put those 3 words on the first three input gates of our network and expect the output to be the fourth word. It is trained to only spit out the 11th word. A GPT-style language model of n inputs has n outputs too. And each output assumes the input has a certain length:</p>
+<pre><code>Input:   we    run   fast  and   I     sing
+Output:  run   fast  and   I     sing  song
+</code></pre>
+<p>Isn't this cheating? We are asking the network to tell us what comes after <code>we</code>, and we have already told it that it's <code>run</code>! We will have to make sure that the gate responsible for predicting <code>run</code> can't see anything but <code>we</code>, the one predicting <code>fast</code> can only see <code>we</code> and <code>run</code>, and etc.</p>
 <h2 id="all-you-need-is-attention"><a class="header" href="#all-you-need-is-attention">All you need is attention!</a></h2>
-<p>If you have heard of GPT style language models (The most famous one being ChatGPT) the letters GPT stand for Generatice Pretrained Transformer. Here I’m going to talk about a revolutionary neural-network architecture named Transformer, which was first introduced by X scientists in a paper titled: “All you need is attention”</p>
-<p>Attention mechanism which has gave us humans the hope that someday we might have AGI, is nothing but a combination of neural-network layers, which happens to be very effective in learning and generating language data.</p>
+<p>If you have heard of GPT style language models (The most famous one being ChatGPT), the letters GPT stand for Generative Pre-trained Transformer. Here I’m going to talk about a revolutionary neural-network architecture named Transformer, which was introduced in 2017 by Ashish Vaswani and seven other researchers in a paper titled “Attention Is All You Need”.</p>
+<p>The attention mechanism which has given us humans the hope that someday we might have AGI, is nothing but a combination of neural-network layers, which happens to be very effective in learning and generating language data.</p>
+<p>In order to make things simpler, let's just assume that our model accepts a fixed number of tokens as input and gives out the next predicted token as output. Just like how we built an XOR gate, we can take the most naive approach and build a multi-layer perceptron. But there is something really very inconvenient about this approach when trying to build something like a chatbot. Let me explain it to you with an example. Imagine the sentence you are going to process and predict its next word is something like this:</p>
+<p><em><strong>"I'm called Keyvan, so my name is"</strong></em></p>
+<p>The word "Keyvan" is a great example of a word that we most probably have not reserved an independent token for. If you take a large piece of English text and sort the words appearing in it by number of occurrences, "Keyvan" is probably not in the first 1000. Let's assume our tokenizer decomposes the word Keyvan into "Key", "v" and "an".</p>
+<p>Now, based on this, it's obvious that the next token that should appear after <em><strong>"I'm called Keyvan, so my name is"</strong></em> should be "Key". But, think about it, is a multi-layer perceptron really able to efficiently learn to predict something like that? This is what the neural network has to do:</p>
+<ol>
+<li>Ignore the fact that the word "Key" has a meaning on its own.</li>
+<li>Find the token/tokens that are related to the name of the person.</li>
+<li>Copy those tokens one by one, and keep track of tokens it has already copied.</li>
+</ol>
+<p>Now put a simple "Hello!" at the beginning of the sentence. See the problem? The gate which was receiving "Key" isn't even receiving "Key" anymore!</p>
+<p>The solution? Well, you can again try to get inspiration from how your own brain really works. When you try to recall the name of someone, your brain will start looking for very specific parts of your memory, your brain will stop caring about every other piece of your memory and will try to replicate the only parts of your knowledge that matter. In terms of a neural network that predicts the next word of a sentence, sometimes all you need is a look-up in the sentence and in that case, the neural network should be able to <strong>dynamically</strong> figure out the words that matter the most when predicting the next word.</p>
+<p>Imagine you are in a room, full of people talking, and you want to ask a question from a friend. Remember the party we were at in the second chapter? This time, unfortunately, you don't know which one of those people is your friend! Let's say you have never seen him in person and all you know is that his name is Keyvan.</p>
+<p>You shout "Keyvan!" and someone says "Yes?" Now here is a silly question. Which one of these two things did you want to hear? "Keyvan" or "Yes?" You already knew the first one, you generated that sound yourself! You used it to select the person whose voice you wanted to hear.</p>
+<h3 id="a-non-trivial-way-to-search"><a class="header" href="#a-non-trivial-way-to-search">A non-trivial way to search</a></h3>
+<p>The Transformer model tries to emulate some kind of database within a neural network, but before trying to play with neurons, let's discuss the non-neural-network version of it:</p>
+<pre><code class="language-python">import math
+
+database = [
+    ([0.52, 0.78, 0.69], [0.29, 0.51, 0.17]),
+    ([0.45, 0.54, 0.12], [0.63, 0.49, 0.91]),
+    ([0.14, 0.59, 0.53], [0.52, 0.46, 0.25]),
+    ([0.79, 0.96, 0.91], [0.32, 0.32, 0.17]),
+    ([0.01, 0.73, 0.69], [0.68, 0.73, 0.75]),
+]
+
+keys = [k for k, _ in database]
+values = [v for _, v in database]
+
+
+def closeness(a, b):
+    eps = 1e-5
+    ret = 0
+    for x, y in zip(a, b):
+        ret += (x - y) ** 2
+    return 1 / math.sqrt(ret + eps)
+
+
+def softmax(inp):
+    max_x = max(inp)
+    e_x = [math.exp(x - max_x) for x in inp]
+    sum_e_x = sum(e_x)
+    return [x / sum_e_x for x in e_x]
+
+
+to_find = [0.79, 0.96, 0.91]
+dists = softmax([closeness(k, to_find) for k in keys])
+
+res = [0, 0, 0]
+for k, v in zip(dists, values):
+    for i in range(3):
+        res[i] += k * v[i]
+
+print(res)
+</code></pre>
+<p>The result is <code>[0.32, 0.32, 0.17]</code>. Nothing extraordinary, right? Now change <code>to_find</code> to <code>[0.7, 0.8, 0.8]</code>. What would a regular Python dictionary do if you used tuples as keys and asked it for <code>database[(0.7, 0.8, 0.8)]</code>? It would nag that there is no such key in the dictionary! Our database on the other hand will give you a little bit of <em><strong>every</strong></em> value it has, mostly the ones whose keys resemble what you asked for. Try printing <code>dists</code> too.</p>
+<p>The difference between this creative way of searching and a regular search is very similar to the difference between a neuron and a logic gate. One of them is differentiable, and the other is not!</p>
+<p>In the terminology of the Transformer paper, <code>to_find</code> is the <em><strong>query</strong></em>, and the keys and values are called, well, <em><strong>keys</strong></em> and <em><strong>values</strong></em>! The interesting thing about self-attention is that all three of them are calculated from the very same sentence. Instead of the <code>closeness</code> function I made up here, we'll use a dot-product to see how much a key resembles a query.</p>
 <h2 id="gpt"><a class="header" href="#gpt">GPT</a></h2>
 <p>GPT is a successfull neural network architecture for language models. It uses the ideas discussed in the Transformer paper. These are the neural network layers used in a GPT:</p>
 <p>Assuming the models accepts a sentence of maximum N tokens:</p>
@@ -590,17 +675,17 @@ class Operator(ABC):
 <li>Each head accepts a <code>[num_tokens, embedding_degree]</code> tensor.</li>
 <li>The head is normalized with a LayerNorm function and the result is another <code>[num_tokens, embedding_degree]</code> tensor.</li>
 <li>The k, q and v vectors are calculated by multiplying the input tensor with three different <code>[embedding_degree, head_size]</code> for that layer. The results are three <code>[num_tokens, head_size]</code> tensors.</li>
-<li>k (<code>[num_tokens, head_size]</code>) is multiplied with q^-1 (<code>[head_size, num_tokens]</code>) giving out a <code>[num_tokens, num_tokens]</code> tensor, telling us how related each word is with other words.</li>
-<li>The upper-triangle of the matrix is zeroed out, so that the tokens cannot cheat.</li>
-<li>A softmax layer is applied to convert the importance-matrix into a probability distribution. Now we have a <code>[num_tokens, num_tokens]</code> vector where sum of each row is 0.</li>
-<li>The result is then multiplied with the v vector, allowing the most important tokens to send their &quot;message&quot; to the next attention layers. The output is a <code>[num_tokens, head_size]</code> tensor.</li>
+<li>Each query is dotted with all of the keys. We can do the whole thing by multiplying q (<code>[num_tokens, head_size]</code>) with the transpose of k (<code>[head_size, num_tokens]</code>) and dividing the result by the square root of <code>head_size</code>. We get a <code>[num_tokens, num_tokens]</code> tensor, telling us how related each word is to the other words.</li>
+<li>We put minus infinity in all the entries above the diagonal, so that the tokens cannot cheat.</li>
+<li>A softmax layer is applied to convert each row of the importance-matrix into a probability distribution. Now we have a <code>[num_tokens, num_tokens]</code> matrix where the sum of each row is 1.</li>
+<li>The result is then multiplied with the v vector, allowing the most important tokens to send their "message" to the next attention layers. The output is a <code>[num_tokens, head_size]</code> tensor.</li>
 </ol>
 </li>
 <li>Multiple attention-heads with different parameters are applied giving us <code>num_heads</code> number of <code>[num_tokens, head_size]</code> tensors. By putting them besides each other, we'll get a <code>[num_tokens, embedding_degree]</code> tensor.</li>
 <li>The <code>[num_tokens, embedding_degree]</code> tensor is projected into another <code>[num_tokens, embedding_degree]</code> tensor through a linear layer.</li>
 <li>The output is added with the previous layer, resulting with another <code>[num_tokens, embedding_degree]</code> tensor, to kind of give the next layer the opportunity to access the original data and attentioned data at the same time.</li>
 <li>The output is normalized. Let's call the result <code>add_atten_norm</code>.</li>
-<li>The output is mapped to a <code>[num_tokens, 4*embedding_degree]</code> and again mapped to <code>[num_tokens, embedding_degree]</code> through 2 linear layers (This is the somehow the place where &quot;thinking&quot; processes happens).</li>
+<li>The output is mapped to a <code>[num_tokens, 4*embedding_degree]</code> and again mapped to <code>[num_tokens, embedding_degree]</code> through 2 linear layers (This is the somehow the place where "thinking" processes happens).</li>
 <li>The output is added to <code>add_atten_norm</code>, normalized again, and then passed to the next layer.</li>
 </ol>
 </li>
@@ -631,6 +716,7 @@ class Operator(ABC):
 <p>\(Y_i = \frac{e^{X_i}}{e^{X_0}+e^{X_1}+\dots+e^{X_{k-1}}}\)</p>
 <p>In a softmax layer, each output element depends on the output of all neurons in the previous layer, therefore, the derivative of a softmax layer, is a matrix, so we have to calculate its Jacobian!</p>
 <p><strong>Mask</strong></p>
+<p>Remember our cheating language model? How come we put minus infinity in part of a matrix in order to prevent it from cheating? Why not simply put zeros there? Well, try substituting a zero for \(X_i\) in the numerator of our softmax formula. \(e^0=1\)! We want the probability of paying attention to a future word to be <em><strong>zero</strong></em>, so we need a number whose exponential is zero. That's why we used minus infinity.</p>
 <p><strong>CrossEntropy</strong></p>
 <p>CrossEntropy is a strategy for calculating the error of a neural network, where. A CrossEntropy layer accepts a probability distribution as its input, therefore a cross-entropy layer comes after a Softmax layer. In a cross-entropy layer, error is minimized when the output probability of the desired output is 1 and all other outputs are zero. In this scheme, we expect the error of the network to be maximized when the output of the desired neuron is 0, and to be minimized when the output of that neuron is 1. Such behavior can be obtained with a function like \(\frac{1}{x}\) or \(-log(x)\)!</p>
 <p>A cross-entropy layer accepts a probability distribution (A bunch of floating point numbers) as input, and produces a single floating point number, representing the error of the network, as its output. The error is defined as:</p>
@@ -641,46 +727,56 @@ class Operator(ABC):
 <li>Given a 2D array of pixels, decide if there is a cat, dog, or a human in the picture (An image classifier)</li>
 <li>Given an array of words, decide what word is the next word (A language-model)</li>
 </ul>
-<h2 id="language-1"><a class="header" href="#language-1">Language</a></h2>
-<h2 id="vision"><a class="header" href="#vision">Vision</a></h2>
-<hr />
 <h2 id="our-path-towards-artificial-general-intelligence"><a class="header" href="#our-path-towards-artificial-general-intelligence">Our path towards Artificial General Intelligence</a></h2>
-<p>Here we are going to talk about a philosophical approach of building consciousness in computers.</p>
-<p>So we have been doing years and years of research on things so called Artificial Intelligence and Machine Learning, but what I'm talking about here is Artificial General Intelligence, something more than a multilayer regression model used for classifying and prediction.
-Perhaps the reason we have had a giant progress in development of Machine Learning models is all about money. These things are useful in the world we live in, we can build self-driving cars, smart recommender systems and ...
-We can't just build a business out of a human-level intelligent system. (Edit: When I wrote this paragraph, LLMs were not as sophisticated as they are today! Things are very different now)</p>
-<h2 id="learning-is-not-enough-genetic-matters"><a class="header" href="#learning-is-not-enough-genetic-matters">Learning is not enough, genetic matters</a></h2>
-<p>You can try teaching Kant Philosophy or General Theory of Relativity to your dog, but I bet it would be disappointing. The mere ability to learn is not enough, the way a brain is wired matters, and that only changes through what we call evolution.</p>
+<p>Here we are going to talk about a philosophical approach to building consciousness in computers.</p>
+<p>So we have been doing years and years of research on things called Artificial Intelligence and Machine Learning, but what I'm talking about here is Artificial General Intelligence, something more than a multilayer regression model used for classification and prediction.</p>
+<p>Perhaps the reason we have made so much progress in the development of Machine Learning models is all about money. These things are useful in the world we live in, we can build self-driving cars, smart recommender systems and etc.</p>
+<p>We can't just build a business out of a human-level intelligent system. (Edit: When I wrote this paragraph, LLMs were not as sophisticated as they are today! Things are very different now)</p>
+<h2 id="learning-is-not-enough-genetics-matters"><a class="header" href="#learning-is-not-enough-genetics-matters">Learning is not enough, genetics matters</a></h2>
+<p>You can try teaching Kant's philosophy or the General Theory of Relativity to your dog, but I bet it would be disappointing. The mere ability to learn is not enough, the way a brain is wired matters too.</p>
+<p>Remember the amount of effort we put into designing a neural network that could predict a single word? Now, while training that network, did we ever give it the opportunity to decide how many layers it wanted to have? Or if it wanted to have an attention mechanism at all? We were the ones who decided all that stuff, and <em><strong>then</strong></em> we allowed the network to learn!</p>
+<p>Who did the first part of the job for us humans? A great deal of it was done through what we call evolution.</p>
 <h2 id="biological-simulation-isnt-the-right-path"><a class="header" href="#biological-simulation-isnt-the-right-path">Biological simulation isn't the right path</a></h2>
-<p>Although researching on biological side of things could be helpful, but doing it excessively could </p>
+<p>Although research on the biological side of things could be helpful, doing it excessively could get us busy solving a lot of problems that we ourselves don't even have!</p>
+<p>E.g. remember the amount of effort nature has put into converting the light coming from a scene into electrical impulses that can be understood by our brain? Now imagine we want to put a creature inside the 3D scene we rendered in the previous chapter. We have already calculated the RGB values of the pixels that creature is supposed to see. Do we really need to build an eye for him to look at our monitor?!</p>
 <h2 id="we-are-so-close-to-agi"><a class="header" href="#we-are-so-close-to-agi">We are so close to AGI!</a></h2>
-<p>You can hear people saying that our computers can't even simulate the brain of a bee.
-Humans are smart, nature is dumb, the only thing that is making nature superior than us in engineering self-aware creatures is its vast ability to experiment different random things. Nature can create amazing stuff, but nature is not good at optimizing things. Think of it this way: </p>
+<p>You can hear people saying that our computers can't even simulate the brain of a bee. Well, how accurately do you want to simulate the bee?</p>
+<p>Humans are smart, nature is dumb, the thing that makes nature superior to us in engineering self-aware creatures is its vast ability to experiment with different random things. Nature can create amazing stuff, but it doesn't have to optimize things for our computers. Think of it this way:</p>
+<p>How many computations did we have to do in the first chapter in order to add two 8-bit numbers together? We were going through a list of transistors, asking every single one of them if it wanted to change the voltage of some wire, and we had to do the whole thing over and over until none of them wanted to do so. Now how many additions can you perform with your computer in the time it took us to simulate a single addition?</p>
+<p>The problem is, in case of the adder, we knew what the shortcut version of that whole circuit was. In case of the bee, we are still looking for it! So, how close are we really? I'm not sure if we can even measure that distance.</p>
 <h2 id="the-environment"><a class="header" href="#the-environment">The Environment</a></h2>
-<p>You want your lovely artificial creature to learn and do amazing things by himself? The first step is to give him the opportunity to do so! How can you expect a chatbot to magically understand the concept of self-awareness without giving it the chance to explore the world and distinguish himself with others?
-Humans are impressive and amazing, but the environment that was complex (yet not overly complicated) and creative enough that gave organisms the opportunity to evolve to the level of human mind is just brilliant. It's not about how to build a brain, but more about how to build an appropriate <strong>environment</strong> where a brain can evolve.</p>
+<p>You want your lovely artificial creature to learn and do amazing things by himself? The first step is to give him the opportunity to do so! How can you expect a chatbot to magically understand the concept of self-awareness without giving it the chance to explore the world and distinguish itself from others?</p>
+<p>Humans are impressive and amazing, but the environment that was complex (yet not overly complicated) and creative enough to give organisms the opportunity to evolve to the level of the human mind is just brilliant. It's not about how to build a brain, but more about how to build an appropriate <strong>environment</strong> where a brain can evolve.</p>
 <h2 id="lets-act-like-a-god"><a class="header" href="#lets-act-like-a-god">Let's act like a God</a></h2>
-<p>The very first thing we need for creation of a self-aware creature, is a <em><strong>goal</strong></em>. Simplest form of a goal is <em><strong>survival</strong></em>, which simply means, to exist. In order to make existence a goal, we need to put concepts and things which harms the existence of that creature. We can make the creature dependent on some concept and intentionally take it away from him. Let's call that concept:</p>
-<p><em>Look, but don't touch. Touch, but don't taste. Taste, but don't swallow...</em></p>
+<p>The very first thing we need for the creation of our creature is a <em><strong>goal</strong></em>. The simplest form of a goal is <em><strong>survival</strong></em>, which simply means, to exist. In order to make existence a goal, we need to put things in our world which can harm the existence of that creature. We can make the creature dependent on something and intentionally take it away from him.</p>
+<p><em>Look, but don't touch. Touch, but don't taste. Taste, but don't swallow...</em> (To paraphrase a line from the movie The Devil's Advocate)</p>
+<p>Let's say we add an integer variable named <code>energy</code> to each of our creatures, and decrement it in every iteration of our simulation. When it reaches zero, we simply remove the creature from our list. Now, let's put some extra pixels on the screen, and whenever a creature reaches one of those pixels, remove the pixel and increment the <code>energy</code> of that creature by, let's say, 100.</p>
+<p>Did you notice that we just invented <em><strong>food</strong></em>? What I find interesting is that we didn't tell the creature that those pixels were food. In fact, we didn't even tell him that he should go towards them. You and I know that there is an <code>if</code> somewhere in our code that relates the position of a pixel to the lifetime of a Python object, but how on earth is that Python object going to figure it out?!</p>
 <h2 id="we-cant-afford-infinite-randomness"><a class="header" href="#we-cant-afford-infinite-randomness">We can't afford infinite randomness</a></h2>
-<p>The infinite monkey theorem states that a single monkey randomly hitting the keys of a keyboard for an infinite amount of time can write any given text, even complete works of Shakespear. But our computer resources, as opposed to the atoms in our universe, is limited. So we can't build intelligence by bruteforcing simulated atoms in a simulated world!</p>
-<h2 id="death-genes-weapon-for-survival"><a class="header" href="#death-genes-weapon-for-survival">Death, gene's weapon for survival</a></h2>
-<p>There is no reason for a cell, organism or creature to get old and die, as soon as in some part of its code, it is programmed to restore itself by consuming the materials around him (aka food). But most of the animals die (There are some exceptions, some kind of Marjan in Japan never dies by aging), why that happens?
-Paradoxically, the death phenomenon can be an important reason why human-level intelligence exists!
-Only the genes who die after sometime, will survive.
-The population will boom in an unexpected way and that could lead to the extinction of that specy.</p>
-<p>Charles Darwin was always wondering why depression exists.</p>
+<p>The infinite monkey theorem states that a single monkey randomly hitting the keys of a keyboard for an infinite amount of time will almost surely type any given finite text, even the complete works of Shakespeare. But our computer resources are limited. So we can't build intelligence by brute-forcing simulated atoms in a simulated world!</p>
+<p>Well, we don't have to. Let's give our creature a couple of eyes (Even a single pixel per eye will do for now!), a couple of legs and a bunch of tunable gates connecting his eyes to his legs. We can start by randomly connecting them together. Perhaps one of our creatures will go round and round in a small circle for his entire life. Another one may just keep going forward. The second one has a good chance of accidentally finding something to eat.</p>
+<p>Now, as soon as the second one has enough energy for two creatures, let's make a copy of him, give half of his energy to the copy and slightly change one of the connections of the copy. See the difference? We didn't throw away all the work that had accidentally resulted in a creature capable of walking on a straight line, in order to experiment with a creature that can turn to the left!</p>
+<h2 id="death-a-genes-weapon-for-survival"><a class="header" href="#death-a-genes-weapon-for-survival">Death, a gene's weapon for survival</a></h2>
+<p>There is no reason for our imaginary creature to get old and die as long as it is programmed to restore itself by consuming the materials around it (aka food). In fact we haven't even defined a variable for keeping track of his age. So why bother removing the poor guy from our list at all? Why not just let him stay there, even when he runs out of energy?</p>
+<p>Try it! If we keep creating copies of the creatures and never remove any of them, after some time, most of the CPU time of our simulator may be spent on simulating creatures that have never been able to find a single piece of food in their entire life!</p>
+<p>There is also something strange about the death of our second creature. If you look at the list of creatures after his death, you may find out that almost all of them have inherited the few connections that made him walk on a straight line. The creature is gone, but that little piece of information is now more alive than ever! (I'm not claiming that this explains why we humans get old and die.)</p>
 <h2 id="consciousness-is-a-loop"><a class="header" href="#consciousness-is-a-loop">Consciousness is a loop</a></h2>
-<p>There are several evidences supporting the idea, that consciousness is the result of a loop in our nervous system, created during the evolution. Simple creatures do not have it, and the loop gets stronger and stronger when we reach to homo-sapiens. A loop in the input/output gateways of our brain make the &quot;thinking of thinking&quot; phenomenon possible.</p>
-<p>People with schizophrenia cannot distinguish between feedback inputs and environmental inputs, so they may hear sounds, that do not exist in real world, driving them crazy.  Thinking is like talking without making sounds, and redirecting it back to your brain without hearing it. A healthy brain would expect to hear a sound whenever it talks. Whenever this expectation is somehow broken, the brain cannot recognize if the voice it is hearing is external or it is somebody else inside his brain. It is kind of brain's failure in removing its own voice's echo.</p>
-<h2 id="how-to-experiment-self-awareness"><a class="header" href="#how-to-experiment-self-awareness">How to experiment self-awareness?</a></h2>
-<p><em>In an experiment known as the &quot;rouge test,&quot; mothers wiped a bit of rouge on the noses of their children and placed them in front of a mirror. Before 15 months, children look at the reflection and see a red spot on the nose in the mirror, but they don't realize that the red spot is on their own nose. When children are between 15 and 24 months, they begin to realize that the reflection they see is their own, and they either point to the red nose or try to wipe away the rouge. In other words, they understand that the reflection in the mirror is more than a familiar face–it is their own face.</em></p>
+<p>Here is an idea: what if a loop in the input/output gateways of our brain makes the "thinking of thinking" phenomenon possible?</p>
+<p>When you talk, you also hear yourself talking. How come you don't get surprised by what you hear? Your ears don't have a separate input pin for your own voice! In fact, you can think of some of your thinking as talking without making sounds, and redirecting the result back to your brain without the need for hearing it.</p>
+<p>One of the hypotheses about why some people with schizophrenia hear voices is that the brain has difficulty recognizing some of its own internally generated signals. It's kind of like having difficulty recognizing your own voice's echo. Whether a feedback loop is enough for making a creature conscious or not is a whole different question. Remember, even our stupidly simple counter had a feedback loop!</p>
+<h2 id="how-to-experiment-with-self-awareness"><a class="header" href="#how-to-experiment-with-self-awareness">How to experiment with self-awareness?</a></h2>
+<p>In an experiment known as the "rouge test", a bit of rouge is put on the nose of a child, and the child is placed in front of a mirror. Now, if you see a red spot on the nose of the guy in front of you and want to remove it, where would you put your finger? On the mirror, or on <em><strong>your own nose</strong></em>? Interestingly, many children start touching their own nose in this experiment during the second year of their lives.</p>
+<p>How would you put a mirror in our simulated world? Easy! Just draw a second copy of the creature in front of him and feed the movements of the original creature to the copy. Now after some time, disconnect the two and let the copy do whatever it wants to do. How long will it take the first creature to figure out that the guy in front of him is no longer himself?</p>
+<p>And here is a more challenging question for you, how would <em><strong>you</strong></em> figure out that he has figured it out?!</p>
 <h2 id="last-step-abstract-thinking"><a class="header" href="#last-step-abstract-thinking">Last step, abstract thinking</a></h2>
-<p>Your creature is now able to find food, escape from dangers, communicate with others and be self-aware. Congratulations! You just built a dog! So what's next? What makes homo-sapiens different with ordinary mammals? People say its our ability to think about things that do not exist. 
-Abstract Thinking isn't a MUST in our world to survive (That's why most animals can't write poems or do math in order to survive), but having it happened to be extremely helpful. Abstract Thinking helped us to unite under the name of </p>
+<p>Let's assume your creature is now able to find food, escape from dangers, communicate with others and be self-aware. Congratulations! You just built a dog! So what's next? What makes Homo sapiens different from ordinary mammals? People say it's our ability to think about things that do not exist.</p>
+<p>Abstract thinking isn't a MUST in our world to survive (You don't have to be able to write poems or do math in order to survive), but having it happened to be extremely helpful. Abstract thinking helped us to unite under a name, even when we had never seen each other.</p>
+<p>Let's get back to our imaginary world. One of the creatures helps another one find food, and the other one promises to give him half of the food he finds tomorrow. Where in our 2D array of pixels is that <em><strong>promise</strong></em> stored? Nowhere! You and I, the gods of this world, didn't even consider such a thing when we were designing the data structures of our universe!</p>
 <h2 id="evolution-is-decentralized"><a class="header" href="#evolution-is-decentralized">Evolution is decentralized</a></h2>
-<p>Humans have always had the dream of replicating themselves by building creatures that have the intellectualual abilities of a human (Or even beyond). You can see how much we fantasize about human-made intelligence in the books, paintings, movies and etc.</p>
-<hr />
+<p>Humans have always had the dream of replicating themselves by building creatures that have the intellectual abilities of a human (Or even beyond). You can see how much we fantasize about human-made intelligence in books, paintings, movies and etc.</p>
+<p>There is something about our simulation that you might have missed. Where is the piece of code that goes through all of our creatures, sorts them according to their intelligence and decides which one of them should be replicated? There is no such piece of code! Each creature is busy doing his own stuff, and by eating a single pixel, he is also changing the environment in which all the other creatures are trying to survive.</p>
+<p>Now if you ask me to write a function that gets two brains as its inputs and tells you which one is more intelligent, I have absolutely no idea where to start. But I can easily write a function that gets two points on a 2D plane and tells you if they coincide with each other. That's all we needed to let a creature eat a piece of food!</p>
+<p>I'm not sure if we will ever get to the guy who made the promise by starting with such a simple function. But let's assume we did. What if tomorrow he finds the food, eats the whole thing himself and tells his friend that he couldn't find anything?!</p>
 
                     </main>
 
@@ -728,6 +824,7 @@ Abstract Thinking isn't a MUST in our world to survive (That's why most animals 
         <script src="book.js"></script>
 
         <!-- Custom JS scripts -->
+
 
 
     </div>

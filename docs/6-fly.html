@@ -1,5 +1,5 @@
 <!DOCTYPE HTML>
-<html lang="en" class="light" dir="ltr">
+<html lang="en" class="light sidebar-visible" dir="ltr">
     <head>
         <!-- Book generated using mdBook -->
         <meta charset="UTF-8">
@@ -7,7 +7,7 @@
 
 
         <!-- Custom HTML head -->
-        
+
         <meta name="description" content="">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#ffffff">
@@ -24,28 +24,43 @@
         <link rel="stylesheet" href="fonts/fonts.css">
 
         <!-- Highlight.js Stylesheets -->
-        <link rel="stylesheet" href="highlight.css">
-        <link rel="stylesheet" href="tomorrow-night.css">
-        <link rel="stylesheet" href="ayu-highlight.css">
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
 
         <!-- Custom theme stylesheets -->
 
         <!-- MathJax -->
         <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
-    </head>
-    <body class="sidebar-visible no-js">
-    <div id="body-container">
-        <!-- Provide site root to javascript -->
-        <script>
-            var path_to_root = "";
-            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "navy" : "light";
-        </script>
 
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
         <!-- Work around some values being stored in localStorage wrapped in quotes -->
         <script>
             try {
-                var theme = localStorage.getItem('mdbook-theme');
-                var sidebar = localStorage.getItem('mdbook-sidebar');
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
 
                 if (theme.startsWith('"') && theme.endsWith('"')) {
                     localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
@@ -59,70 +74,51 @@
 
         <!-- Set the theme before any content is loaded, prevents flash -->
         <script>
-            var theme;
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
             try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
             if (theme === null || theme === undefined) { theme = default_theme; }
-            var html = document.querySelector('html');
+            const html = document.documentElement;
             html.classList.remove('light')
             html.classList.add(theme);
-            var body = document.querySelector('body');
-            body.classList.remove('no-js')
-            body.classList.add('js');
+            html.classList.add("js");
         </script>
 
         <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
 
         <!-- Hide / unhide sidebar before it is displayed -->
         <script>
-            var body = document.querySelector('body');
-            var sidebar = null;
-            var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
             if (document.body.clientWidth >= 1080) {
                 try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
                 sidebar = sidebar || 'visible';
             } else {
                 sidebar = 'hidden';
+                sidebar_toggle.checked = false;
             }
-            sidebar_toggle.checked = sidebar === 'visible';
-            body.classList.remove('sidebar-visible');
-            body.classList.add("sidebar-" + sidebar);
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
         </script>
 
         <nav id="sidebar" class="sidebar" aria-label="Table of contents">
-            <div class="sidebar-scrollbox">
-                <ol class="chapter"><li class="chapter-item expanded affix "><a href="0-preface.html">Intro</a></li><li class="chapter-item expanded "><a href="1-compute.html"><strong aria-hidden="true">1.</strong> Compute!</a></li><li class="chapter-item expanded "><a href="2-hear.html"><strong aria-hidden="true">2.</strong> Hear!</a></li><li class="chapter-item expanded "><a href="3-see.html"><strong aria-hidden="true">3.</strong> See!</a></li><li class="chapter-item expanded "><a href="4-think.html"><strong aria-hidden="true">4.</strong> Think!</a></li><li class="chapter-item expanded "><a href="5-trust.html"><strong aria-hidden="true">5.</strong> Trust!</a></li><li class="chapter-item expanded "><a href="6-fly.html" class="active"><strong aria-hidden="true">6.</strong> Fly!</a></li><li class="chapter-item expanded "><a href="7-unorganized.html"><strong aria-hidden="true">7.</strong> Unorganized</a></li><li class="chapter-item expanded "><a href="8-appendix-a.html"><strong aria-hidden="true">8.</strong> Appendix A</a></li></ol>
-            </div>
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
             <div id="sidebar-resize-handle" class="sidebar-resize-handle">
                 <div class="sidebar-resize-indicator"></div>
             </div>
         </nav>
 
-        <!-- Track and set sidebar scroll position -->
-        <script>
-            var sidebarScrollbox = document.querySelector('#sidebar .sidebar-scrollbox');
-            sidebarScrollbox.addEventListener('click', function(e) {
-                if (e.target.tagName === 'A') {
-                    sessionStorage.setItem('sidebar-scroll', sidebarScrollbox.scrollTop);
-                }
-            }, { passive: true });
-            var sidebarScrollTop = sessionStorage.getItem('sidebar-scroll');
-            sessionStorage.removeItem('sidebar-scroll');
-            if (sidebarScrollTop) {
-                // preserve sidebar scroll position when navigating via links within sidebar
-                sidebarScrollbox.scrollTop = sidebarScrollTop;
-            } else {
-                // scroll sidebar to current active section when navigating via "next/previous chapter" buttons
-                var activeSection = document.querySelector('#sidebar .active');
-                if (activeSection) {
-                    activeSection.scrollIntoView({ block: 'center' });
-                }
-            }
-        </script>
-
         <div id="page-wrapper" class="page-wrapper">
 
             <div class="page">
-                                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar-hover-placeholder"></div>
                 <div id="menu-bar" class="menu-bar sticky">
                     <div class="left-buttons">
                         <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
@@ -132,13 +128,14 @@
                             <i class="fa fa-paint-brush"></i>
                         </button>
                         <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
                             <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
                             <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
                             <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
                             <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
                             <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
                         </ul>
-                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
                             <i class="fa fa-search"></i>
                         </button>
                     </div>
@@ -155,7 +152,12 @@
 
                 <div id="search-wrapper" class="hidden">
                     <form id="searchbar-outer" class="searchbar-outer">
-                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
                     </form>
                     <div id="searchresults-outer" class="searchresults-outer hidden">
                         <div id="searchresults-header" class="searchresults-header"></div>
@@ -182,7 +184,7 @@
 <p>Unlike pure software engineering, where you can never run out of characters, building software that interacts with the real-world, involves physical objects, things that you can touch and feel, and the unfortunate truth about non-imaginary objects is that, they cost money, and they can break, which means, you can't experiment as much as a software with them (Unless you are a rich engineer, having a giant laboratory inside your house, with plenty of money)</p>
 <p>I have never been that rich, and I also couldn't find any company doing respectful cyberphysical projects in my country either. Therefore I have never had the opportunity to unleash my passion for classical fields of engineering, in which you have to actually build something that can be touched. You can see throughout this book that I'm a great fan of computer simulations though! This chapter is all about the mechanical/electrical world sorrounding us, and how computation can help us understand and control it better!</p>
 <h2 id="new-is-always-better"><a class="header" href="#new-is-always-better">New is always better</a></h2>
-<p>I named this chapter of the book as &quot;Fly&quot;, because flying is probably one of the most amazing and spiritual dreams of humans that has come to reality, and computers are one of the most important components of the flying-machines we have today. Humans could never land on moon without computers.</p>
+<p>I named this chapter of the book as "Fly", because flying is probably one of the most amazing and spiritual dreams of humans that has come to reality, and computers are one of the most important components of the flying-machines we have today. Humans could never land on moon without computers.</p>
 <p>I would like to start this chapter by mentioning two of the most ambitious companies, created by the American multi-billionaire entrepreneur, Elon Musk (Good to know, he was initially a computer programmer!), at the time this book is written. Tesla and SpaceX, are companies that are producing cyberphysical products, one is building self-driving cars and the other is building rockets, aiming to make humans multi-planetary species.</p>
 <p>When Elon Musk started those companies, it wasn't obvious at all that they'll become successful. Who could think that a private rocket-building company could beat the government funded NASA that once put humans on the moon? That's also true for Tesla, there were plenty of automobile companies with decades of experience, even in designing electric cars, but how did Tesla beat them all? Besides the reason that Elon himself is one of the most ambitious people of our time, which is enough for making a risky business successful, there is a more important reason why those two companies become insanely successful: <em><strong>It's much easier to experiment new stuff when your business is still small!</strong></em></p>
 <p>It's too risky for an already giant business to switch and explore new ways of building things. When companies grow, they start to become heavily beurocratical, which slows things down by a lot. That also makes sense, because, as your business grows, taking giant risks will also become more dangerous. That's why startups are so fast, they are small, and there is plenty of room for making mistakes. SpaceX didn't have all those boring stuff, it only had a few bright-minded people, exploring new ways of building rockets, without being scared too much of the failures.</p>
@@ -190,7 +192,7 @@
 <h2 id="life-in-a-newtonian-world"><a class="header" href="#life-in-a-newtonian-world">Life in a Newtonian world</a></h2>
 <p>Building and experimenting cyber-physical systems is going to cost you a lot, and it makes sense to check if everything is going to work as expected, before building your prototype. Since your brand-new cars/airplanes/rockets/etc are going to live in our world, they are going to obey the laws of Physics of our world. So if you are willing to simulate them before doing serious experiments, you will have to apply the laws of physics on them, in a simulated environment.</p>
 <h2 id="physics-before-apple-hit-the-the-newtons-head"><a class="header" href="#physics-before-apple-hit-the-the-newtons-head">Physics before apple hit the the Newton's head</a></h2>
-<p>Students nag that they would have much less to study if that damn apple never hit Newton's head, but the truth is, the science of Physics existed even before Newton formulate it in his precious works. Even if Newton never figured gravity, sooner or later, someone else would do it! So, what were the statements of &quot;Physicists&quot; before Newton, when you asked them to explain the mechanical phenomena we experience everyday?</p>
+<p>Students nag that they would have much less to study if that damn apple never hit Newton's head, but the truth is, the science of Physics existed even before Newton formulate it in his precious works. Even if Newton never figured gravity, sooner or later, someone else would do it! So, what were the statements of "Physicists" before Newton, when you asked them to explain the mechanical phenomena we experience everyday?</p>
 <p>Aristotle, the Greek scientist and philosopher who were living in 4th century B.C., was of the first famous scientists trying to explain the laws of motion. Surprisingly, Aristotle's laws of motion was left untouched and continued to rule physics for more than 2000 years. Galileo Galilei, the Italian polymath, was of the first people who was brave enough to make new statements about motion and to break the Aristotle's empire that ruled for so long.</p>
 <p>Aristotle's law of motion states that:</p>
 <ul>
@@ -216,7 +218,7 @@
 <hr />
 <p>Perhaps the most exciting outcome of Newton's formulation of gravity, is its explanation of why moon doesn't fall on the earth. This question was always a mystery, but Newton's discovery made it look very obvious!</p>
 <p>Just like how we learnt everything in this book, a good way to understand the concept could be yet another computer simulation!</p>
-<p>Here we are going to build a program, which can simulate a system of planets, purely by applying Newton's gravity forces on each of them. We will see if we can have an &quot;orbiting&quot; behavior by just letting planets to attract each other.</p>
+<p>Here we are going to build a program, which can simulate a system of planets, purely by applying Newton's gravity forces on each of them. We will see if we can have an "orbiting" behavior by just letting planets to attract each other.</p>
 <p>Throughout our series of simulations in this chapter, we'll use the vector classes we defined in the 3rd chapter. Our simulations will be done in a 2D world, since it will be enough for understanding the concept. Adding the 3rd dimension could be an optional feature which you can implement later!</p>
 <p>Let's get to the keyboard! Surprisingly, there are only two formula you'll need to use in order to predict the movement of masses in the space:</p>
 <ol>
@@ -225,14 +227,14 @@
 </ol>
 <p>We first need a model of an object in space. Let's call it a <code>Planet</code> (A moon is not technically not a planet, but let's call all space objects in our simulation as Planets for simplicity).</p>
 <p>A planet has a position in our 2D spcae. It also has a mass. Given the law of intertia, we can claim that, the velocity of the planet, is indeed an important property of the planet which doesn't change over time (Unless forces are applied to it) so, our model of a planet can be described as a Python class:</p>
-<pre><code class="language-python=">class Planet:
+<pre><code class="language-python">class Planet:
     def __init__(self, position, velocity, mass):
         self.position = poistion
         self.velocity = velocity
         self.mass = mass
 </code></pre>
 <p>Assuming there are no gravitational forces yet, they would continue moving on a straight line according to their velocity. Let's update the position of the planets in a loop in intervals of <code>dt</code> seconds:</p>
-<pre><code class="language-python=">planets = [Planet(...)]
+<pre><code class="language-python">planets = [Planet(...)]
 dt = 0.001
 t = 0
 for p in planets:
@@ -278,8 +280,8 @@ for p in planets:
 <p>Is there any way we can add these two signals to get an output like this?</p>
 <p>[TODO]</p>
 <p>Before reading the answer, try to design such a circuit yourself! (Hint: you will need 4 diodes) You will probably reach to a circuit like this:</p>
-<p>These specific combination of diodes is called a &quot;bridge&quot;, and although it looks different from what we drew, it actually is the same!</p>
-<p>So far, we have been able to allow an AC voltage to flow on only a single direction, but the output voltage we are getting is not yet stable. It alternates between 0 and the voltage of the AC supply. Is there any way we can convert an unstable/alternating DC to a stable one? If you look closed to the output voltage, you will see that there are &quot;gaps&quot; in the voltage that need to be filled. It would be good of there was an electronic component that could temporarily store the unused voltage of an alternating DC and release an smoother voltage when the energy is actually being consumed. Fortunately, there is such a component! It is called a &quot;capacitor&quot; and is able to store the energy for you like a battery.</p>
+<p>These specific combination of diodes is called a "bridge", and although it looks different from what we drew, it actually is the same!</p>
+<p>So far, we have been able to allow an AC voltage to flow on only a single direction, but the output voltage we are getting is not yet stable. It alternates between 0 and the voltage of the AC supply. Is there any way we can convert an unstable/alternating DC to a stable one? If you look closed to the output voltage, you will see that there are "gaps" in the voltage that need to be filled. It would be good of there was an electronic component that could temporarily store the unused voltage of an alternating DC and release an smoother voltage when the energy is actually being consumed. Fortunately, there is such a component! It is called a "capacitor" and is able to store the energy for you like a battery.</p>
 <p>The output voltage is not much better and smoother than the version without a capacitor. Though it's still not completely flat, as you can still see some gaps in the voltage, but it still is much better than the previous version!</p>
 <p>In case you use capacitors with higher capacitance (The unit used for capactitors is Farad), the capacitor will be able to store more energy in it, and keep the voltage up for you for a longer time, leading to smaller gaps.</p>
 <p>You just saw that capacitors have obvious use cases, here we used them as a temporary storage of energy, in order to fill the voltage gaps in the process of converting an AC voltage to a DC one, but they have other usecases too! Before examining them, let's get a deeper undestanding on what a capacitor is and how it is made!</p>
@@ -287,11 +289,11 @@ for p in planets:
 <p>If you plot the current flowing in a circuit containing a battery to a capacitor, you will see that in the very first moment, the capacitor will act like a wire, it allows the current as if there is no capacitor, and as time passes, the potential difference between the plates will slowly increase, slowly cancelling out the potential difference of the battery, leading to less and less current flowing, and finally, the current will completely stop flowing!</p>
 <p>There is one very important fact when analyzing capacitors: analyzing them is not possible if you do not assume there is a resistor in the way! Even wires have some amount of resistance, so you may never find a capacitor connected to a battery wihtout a resistor in between! In fact, such a circuit is meaningless, as it does not exist:</p>
 <p>Now what happens if the resistance of the resistor along the way increases? The capacitor will get charged/discharged with higher delay! You can either increase the resistor in the way, or the capacity of the capacitor itself, in order to make this charging/discharging delay higher. So the amount of time needed for a pair of resistor and capacitor getting charged is directly proportional to both the resistance and capacitance of the components, and that's why we refer pairs of resistors and capacitors as RC circuits!</p>
-<p>We saw that capacitors can also help you to have some kind of &quot;delayed&quot; voltage source, which can sometimes become handy. As an example, imagine you want to turn an LED on, with a delay. If you connect the LED directly to the pins of the capacitor, the LED will slowly become bright and brighter, until the capacitor is fully charged. Here, although the LED got its maximum brightness with a delay, it isn't exactly what we wanted. We want the LED to stay off for some time, and then suddenly become lit!.</p>
+<p>We saw that capacitors can also help you to have some kind of "delayed" voltage source, which can sometimes become handy. As an example, imagine you want to turn an LED on, with a delay. If you connect the LED directly to the pins of the capacitor, the LED will slowly become bright and brighter, until the capacitor is fully charged. Here, although the LED got its maximum brightness with a delay, it isn't exactly what we wanted. We want the LED to stay off for some time, and then suddenly become lit!.</p>
 <h2 id="revisting-transistors"><a class="header" href="#revisting-transistors">Revisting transistors</a></h2>
-<p>Remember transistors we discussed in the first chapter? Transistors might come handy here! A transistor is a electrically controlled switch. It has a &quot;base&quot; pin, that when become enough voltage to pass a threshold, will suddenly allow current to flow between in emitter an collector wire. Now let's connect the delayed voltage-source we made out of a resistor-capacitor, to the base pin of a transistor. The delayed voltage will eventually reach the transistor's threshold and then will suddenly turn the LED on!</p>
+<p>Remember transistors we discussed in the first chapter? Transistors might come handy here! A transistor is a electrically controlled switch. It has a "base" pin, that when become enough voltage to pass a threshold, will suddenly allow current to flow between in emitter an collector wire. Now let's connect the delayed voltage-source we made out of a resistor-capacitor, to the base pin of a transistor. The delayed voltage will eventually reach the transistor's threshold and then will suddenly turn the LED on!</p>
 <h2 id="breaking-the-curse"><a class="header" href="#breaking-the-curse">Breaking the curse</a></h2>
-<p>Ok, we just saw four of the most useful electronical components so far, and we also saw some of the very obvious usecases of these components. Now it's a good time to explore the &quot;Hello World!&quot; circuit of the world of electronics! A Astable Vibrator!</p>
+<p>Ok, we just saw four of the most useful electronical components so far, and we also saw some of the very obvious usecases of these components. Now it's a good time to explore the "Hello World!" circuit of the world of electronics! A Astable Vibrator!</p>
 <p>While the name of this circuit seems scary, the circuit itself doesn't do anything extraordinary. It's basically a 2 LED blinker! Unfortunately, although the circuit does such a simple thing, it's surprisingly complicated for those just started to learn electronics! You have to have a very accurate understanding of resistors, capacitors and transistors in order to understand how a Astable Vibrator. Fortunately, since we now understand how we can turn an LED on with a delay, it's not super hard to understand this new circuit.</p>
 <p>Our approach in studying a blinker circuit is very similar with how we learned other things in this book. Instead of looking at a astable vibrator's circuit and trying to understand it, we will go through a bottom-up approach, and will try to build a blinker circuit from scratch, using our current knowledge!</p>
 <h2 id="ohm-and-kirchhoffs-laws"><a class="header" href="#ohm-and-kirchhoffs-laws">Ohm and Kirchhoff's Laws</a></h2>
@@ -313,7 +315,7 @@ for p in planets:
 <p>(The coefficients \(a\) and \(b\) depends on the diode)</p>
 <p>There are also some electronic components with time-dependent behaviors. Their current output depends on the input applied to them in the past too. A capactitor for example. If the capacitor is already charged, it allows no current, while an uncharged capacitor allows infinite current. We can also define a capacitor's behavior through a formula:</p>
 <p>\(i=C\frac{d(V_a-V_b)}{dt}\)</p>
-<p>I would like to introduce you a new, imaginary source of electricity, referred as a current source. As opposed to voltage sources which try to keep the potential difference between two points on a specific number, current sources try to keep the current stable on a chosen number. Current sources are imaginary and do not exist in the real world. You can somehow emulate them though! Imagine building a &quot;smart&quot; voltage source that can measure the current and increase/decrease its voltage accordingly to keep the current on a specific number. As opposed to a voltage source where short circuits are not permitted, in current sources, you have to make sure that electrons coming out of the source will eventualy get back to the source. Otherwise, the zeroness of current will cause the ovltage to become infinity which definitely is not what we want!</p>
+<p>I would like to introduce you a new, imaginary source of electricity, referred as a current source. As opposed to voltage sources which try to keep the potential difference between two points on a specific number, current sources try to keep the current stable on a chosen number. Current sources are imaginary and do not exist in the real world. You can somehow emulate them though! Imagine building a "smart" voltage source that can measure the current and increase/decrease its voltage accordingly to keep the current on a specific number. As opposed to a voltage source where short circuits are not permitted, in current sources, you have to make sure that electrons coming out of the source will eventualy get back to the source. Otherwise, the zeroness of current will cause the ovltage to become infinity which definitely is not what we want!</p>
 <p>The reason I'm introducing current sources is that, it's much easier to analyze circuits that use current-sources instead of voltage sources (For now!).</p>
 <p>\(i = I\)</p>
 <p>By summing all of currents flowing into each node, we will get a set of equations. Given Kirchhoff's law, we know that these functions must be equal to zero. This puts a constraint on the voltages of the nodes in out system, helping us to find the correct voltage of each node.</p>
@@ -325,7 +327,7 @@ for p in planets:
 <p>Here is a Python code that tries to find the root of simple single-input/single-output function through this method:</p>
 <p>\(f(x) = x^3 - 4x^2 - x + 5\)</p>
 <p>\(f'(x) = 3x^2 - 8x - 1\)</p>
-<pre><code class="language-python=">def f(x):
+<pre><code class="language-python">def f(x):
     return x**3 - 4 * x**2 - x + 5
 
 
@@ -345,14 +347,14 @@ print(guess, f(guess))
 <p>The derivative of a multi-input/multi-output function is known as the <strong>Jacobian</strong> of that function. We have been working with Jacobians while training neural-networks too!</p>
 <p>Assuming that our function accepts \(3\) inputs and gives out \(3\) outputs, the Jacobian of that function will be a \(3 \times 3\) matrix:</p>
 <p>\[F'(X) = \begin{bmatrix}
-\frac{\partial f_0(X)}{\partial x_0} &amp; 
-\frac{\partial f_0(X)}{\partial x_1} &amp; 
+\frac{\partial f_0(X)}{\partial x_0} &amp;
+\frac{\partial f_0(X)}{\partial x_1} &amp;
 \frac{\partial f_0(X)}{\partial x_2} \\
-\frac{\partial f_1(X)}{\partial x_0} &amp; 
-\frac{\partial f_1(X)}{\partial x_1} &amp; 
+\frac{\partial f_1(X)}{\partial x_0} &amp;
+\frac{\partial f_1(X)}{\partial x_1} &amp;
 \frac{\partial f_1(X)}{\partial x_2} \\
-\frac{\partial f_2(X)}{\partial x_0} &amp; 
-\frac{\partial f_2(X)}{\partial x_1} &amp; 
+\frac{\partial f_2(X)}{\partial x_0} &amp;
+\frac{\partial f_2(X)}{\partial x_1} &amp;
 \frac{\partial f_2(X)}{\partial x_2}
 \end{bmatrix}\]</p>
 <p>Where: \(X = (x_0, x_1, x_2)\) and \(F(X) = (f_0(X), f_1(X), f_2(X))\)</p>
@@ -365,14 +367,14 @@ print(guess, f(guess))
 <p>Each function is in fact the sum of contribution of different components connected to it. So a first step could be creating a framework in which components may add their contributions to the node functions.</p>
 <p>Let's assume each function is represented as a sum of sub-functions (If there are \(k\) components connected to the \(i\)th node, the corresponding node function will be the sum of \(k\) sub-functions: \(f_i(X) = f_{i,0}(X) + f_{i,1}(X) + \dots + f_{i,k-1}(X)\))</p>
 <p>Since the nodes are simple variables that need to be calculated by a solver, it might make more sense to instantiate <code>Var</code> instances when introducing new nodes.</p>
-<pre><code class="language-python=">class Var:
+<pre><code class="language-python">class Var:
     def __init__(self, index):
         self.index = index  # Keep track of the index of variable
         self.old_value = 0
         self.value = 0
 </code></pre>
 <h2 id="circuits"><a class="header" href="#circuits">Circuits</a></h2>
-<pre><code class="language-python=">class Circuit:
+<pre><code class="language-python">class Circuit:
     def __init__(self):
         self.gnd = Var(None)
         self.vars = []
@@ -393,7 +395,7 @@ print(guess, f(guess))
         return solver
 </code></pre>
 <h2 id="solver"><a class="header" href="#solver">Solver</a></h2>
-<pre><code class="language-python=">class ConvergenceError(Exception):
+<pre><code class="language-python">class ConvergenceError(Exception):
     pass
 
 
@@ -474,7 +476,7 @@ class Solver:
         raise ConvergenceError
 </code></pre>
 <h2 id="components-are-equations"><a class="header" href="#components-are-equations">Components are equations</a></h2>
-<pre><code class="language-python=">class Component:
+<pre><code class="language-python">class Component:
     def __init__(self):
         pass
 
@@ -487,7 +489,7 @@ class Solver:
 <li>\(I_a - i = 0\)</li>
 <li>\(i - I_b = 0\)</li>
 </ul>
-<pre><code class="language-python=">class CurrentSource(Component):
+<pre><code class="language-python">class CurrentSource(Component):
     def __init__(self, amps, a: Var, b: Var):
         super().__init__()
         self.amps = amps
@@ -506,7 +508,7 @@ class Solver:
 <li>\(V_a - V_b - v = 0\)</li>
 </ul>
 <p>Note that, since we are using the Kirchhoff's law to solve the circuits, all components need to define the amount of current going in and out the circuit, and how does it relate \(I_a\) and \(I_b\) with each other. In a voltage-source (Like any other 2-pin component), the amount if input current is equal with the amount of output current. Naming that auxillary variable to \(i\), the relation between \(I_a\) and \(I_b\) is defined using the first and second equation. In fact, the variable \(i\) has no direct usage but to relate \(I_a\) and \(I_b\) with each other!</p>
-<pre><code class="language-python=">class VoltageSource(Component):
+<pre><code class="language-python">class VoltageSource(Component):
     def __init__(self, volts, a: Var, b: Var, i: Var):
         super().__init__()
         self.volts = volts
@@ -535,7 +537,7 @@ class Solver:
 <li>\(I_a - \frac{V_a - V_b}{R} = 0\)</li>
 <li>\(\frac{V_a - V_b}{R} - I_b = 0\)</li>
 </ul>
-<pre><code class="language-python=">class Resistor(Component):
+<pre><code class="language-python">class Resistor(Component):
     def __init__(self, ohms, a: Var, b: Var):
         super().__init__()
         self.ohms = ohms
@@ -551,14 +553,14 @@ class Solver:
         solver.add_deriv(self.b.index, self.a.index, lambda: -1 / self.ohms)
         solver.add_deriv(self.b.index, self.b.index, lambda: 1 / self.ohms)
 </code></pre>
-<p><em><strong>Capacitor</strong></em>
-Unlike the components discussed so-far, a capacitor is a component that has memory (Its current behavior is dependent on voltages previously applied to it). A charged capacitor has a different behavior compared to a discharged one. A charged capacitor will resist against current and a discharged one acts like a wire. We somehow need to bring this memory-behavior on the table. We do this by introducing a <code>old_value</code> field for our variables, and use them as equations. Note that the old values of variables act as constant numbers (When taking derivatives). I.e: \(\frac{d(V-V_{old}}{dt} = \frac{dV}{dt}\)</p>
+<p><em><strong>Capacitor</strong></em></p>
+<p>Unlike the components discussed so far, a capacitor is a component that has memory (Its current behavior is dependent on voltages previously applied to it). A charged capacitor has a different behavior compared to a discharged one. We somehow need to bring this memory-behavior to the table. We do this by introducing an <code>old_value</code> field for our variables, and using it in our equations. Note that the old values of variables act as constant numbers when taking derivatives with respect to the new values. I.e. \(\frac{d(V-V_{old})}{dV} = 1\).</p>
 <p>A capacitor can be modeled using 2 equations:</p>
 <ul>
-<li>\(I_a - \frac{(V_a + V_b)-(V_{a_{old}} + V_{b_{old}})}{dt} \times C = 0\)</li>
-<li>\(\frac{(V_a + V_b)-(V_{a_{old}} + V_{b_{old}})}{dt} \times C - I_b = 0\)</li>
+<li>\(I_a - \frac{(V_a - V_b)-(V_{a_{old}} - V_{b_{old}})}{dt} \times C = 0\)</li>
+<li>\(\frac{(V_a - V_b)-(V_{a_{old}} - V_{b_{old}})}{dt} \times C - I_b = 0\)</li>
 </ul>
-<pre><code class="language-python=">class Capacitor(Component):
+<pre><code class="language-python">class Capacitor(Component):
     def __init__(self, farads, a: Var, b: Var):
         super().__init__()
         self.farads = farads
@@ -589,7 +591,7 @@ Unlike the components discussed so-far, a capacitor is a component that has memo
         solver.add_deriv(self.b.index, self.b.index, lambda: self.farads / solver.dt)
 </code></pre>
 <p><em><strong>Inductor</strong></em></p>
-<pre><code class="language-python=">class Inductor(Component):
+<pre><code class="language-python">class Inductor(Component):
     def __init__(self, henries, a: Var, b: Var, i: Var):
         super().__init__()
         self.henries = henries
@@ -614,7 +616,7 @@ Unlike the components discussed so-far, a capacitor is a component that has memo
 </code></pre>
 <p><em><strong>Diode</strong></em></p>
 <p>Diode is a one-way current blocker. Apply the voltage on right direction and the current will go up to infinity (I.e zero resistance), and apply it in the reverse direction and the current becomes zero (I.e infinite resistance). Such a behavior can be perfectly modeled with a exponentation function.</p>
-<pre><code class="language-python=">class Diode(Component):
+<pre><code class="language-python">class Diode(Component):
     def __init__(self, coeff_in, coeff_out, a: Var, b: Var):
         super().__init__()
         self.coeff_in = coeff_in
@@ -664,7 +666,7 @@ Unlike the components discussed so-far, a capacitor is a component that has memo
         )
 </code></pre>
 <p><em><strong>Transistor</strong></em></p>
-<pre><code class="language-python=">class Bjt(Component):
+<pre><code class="language-python">class Bjt(Component):
     def __init__(
         self,
         coeff_in,
@@ -833,7 +835,10 @@ Unlike the components discussed so-far, a capacitor is a component that has memo
 <p>where \(C\) is the capacitor's capacitance in Farads and \(L\) is inductor's inductance in Henries.</p>
 <p>Remember both capacitors and inductors could be used for storing energy? Not only you use a pair of capacitor and inductor for creating a dynamic resistor with minimized resistance in a certain frequency, but also you can trap energy in them, and that energy will oscillate between the capacitor and inductor with the same frequency! This means, you can build an alternating source of voltage with this magical pair, and that oscillation is something that has effects on the space around it. It makes disturbances that propagates in the space! (Recall the second chapter where we discussed waves)</p>
 <p>The oscillation made by this loop can be routed to a long piece of metal, amplifying the impact it has in the space. A bigger surprise is that, if you have another capacitor-inductor loop (With same frequency) somewhere else, a slight oscillation will also be induced on the second loop. This revolutionary idea was first proposed by the German physicist, Heinrich Hertz.</p>
-<p><img src="assets/rlc.png" alt="RLC circuit current" />{ width=300px }</p>
+<figure style="text-align: center">
+<img src="assets/rlc.png" alt="RLC circuit current" width="300">
+<figcaption>RLC circuit current</figcaption>
+</figure>
 <h2 id="lets-teleport"><a class="header" href="#lets-teleport">Let's teleport</a></h2>
 <p>Now that we've been able to recognize presence of some frequency in the space through an antenna, a good next step might be to turn an LED one when the frequency is present. Unfortunately, as an electromagnetic wave propagates through the space (Assume the energy is on the surface of a sphere that is getting bigger linearly, the energy on the sphere is constant but the area is increasing, so the density of the energy per area will decrease, that's why a light-source will look less bright as you get farther from it), it loses its energy. So, the amplitude of the signal you receive on the other side is much smaller, so we have to somehow amplify it and retrieve the original, high-amplitude signal back, in order to make the signal large enough for turning an LED on.</p>
 <p>What we are receiving in a RLC loop that is connected to an antenna, is a voltage resonance. This means that the loop will have a very small AC voltage when an electromagnetic wave (With the same frequency as the loop's resonant frequency) is present in the air. In order to turn an LED on, we need a DC voltage source. Remember how we were able to convert AC to DC in previous sections? Using the same ideas as before, we can limit the flow of current to a single direction with a diode, and fill the voltage gaps using a capacitor. This way, the presence of a wave is converted to a very small DC voltage source which can be detected, by a transistor! (Note: you might think that the capacitor will store the energy and keep it even when the signal is not present anymore, that is somehow true, but in practice, the output of the circuit is connected to some other element, consuming the energy stored in the capacitor, eventually zeroing the energy of the capacitor when the signal is not present anymore)</p>
@@ -858,8 +863,11 @@ Unlike the components discussed so-far, a capacitor is a component that has memo
 <p>Now, let's see if an RLC loop can detect the signal generated by a Astable Multivibrator:</p>
 <p>[TODO: code]</p>
 <h2 id="hello-world"><a class="header" href="#hello-world">Hello World!</a></h2>
-<p><img src="assets/astable.png" alt="Astable Multivibrator's output" />{ width=300px }</p>
-<pre><code class="language-python=">DT = 0.01
+<figure style="text-align: center">
+<img src="assets/astable.png" alt="Astable Multivibrator&#x27;s output" width="300">
+<figcaption>Astable Multivibrator's output</figcaption>
+</figure>
+<pre><code class="language-python">DT = 0.01
 VOLTAGE = 5
 R_COLLECTOR = 470
 R_BASE = 47000
@@ -923,7 +931,7 @@ plt.show()
 <p>Which one is simpler? Which one has fewer waste?</p>
 <p>As a human, which one is simpler? Definitely the second one. Almost all complicated hand-made materials throughout the history has been made by subtractive manufacturing.</p>
 <p>It’s crucial for us to visualize what is happening in our 3D printing simulator in order to see if it is working smoothly, so we perhaps need a 3D rendering library for doing so. We definitely can use our codes in chapter 3 for this reason, but let’s just keep it simple and use a more efficient, production grade library for this purpose. We already know how 3D rendering works so we are not cheating! Here I’ll be using a OpenGL binding for Python named PyOpenGL in order to draw simple boxes. In order to keep the dependency of this book to auxiliary Python libraries as low as possible, I’m going to define an abstracted interface over a 3D rendering library and use that instead of directly calling the OpenGL functions in the codes.</p>
-<pre><code class="language-python=">class RenderingLibrary:
+<pre><code class="language-python">class RenderingLibrary:
     def clear():
       pass
     def draw_box()
@@ -945,9 +953,6 @@ plt.show()
                                 <i class="fa fa-angle-left"></i>
                             </a>
 
-                            <a rel="next prefetch" href="7-unorganized.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
-                                <i class="fa fa-angle-right"></i>
-                            </a>
 
                         <div style="clear: both"></div>
                     </nav>
@@ -959,9 +964,6 @@ plt.show()
                         <i class="fa fa-angle-left"></i>
                     </a>
 
-                    <a rel="next prefetch" href="7-unorganized.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
-                        <i class="fa fa-angle-right"></i>
-                    </a>
             </nav>
 
         </div>
@@ -983,6 +985,7 @@ plt.show()
         <script src="book.js"></script>
 
         <!-- Custom JS scripts -->
+
 
 
     </div>

@@ -1,5 +1,5 @@
 <!DOCTYPE HTML>
-<html lang="en" class="light" dir="ltr">
+<html lang="en" class="light sidebar-visible" dir="ltr">
     <head>
         <!-- Book generated using mdBook -->
         <meta charset="UTF-8">
@@ -7,7 +7,7 @@
 
 
         <!-- Custom HTML head -->
-        
+
         <meta name="description" content="">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#ffffff">
@@ -24,28 +24,43 @@
         <link rel="stylesheet" href="fonts/fonts.css">
 
         <!-- Highlight.js Stylesheets -->
-        <link rel="stylesheet" href="highlight.css">
-        <link rel="stylesheet" href="tomorrow-night.css">
-        <link rel="stylesheet" href="ayu-highlight.css">
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
 
         <!-- Custom theme stylesheets -->
 
         <!-- MathJax -->
         <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
-    </head>
-    <body class="sidebar-visible no-js">
-    <div id="body-container">
-        <!-- Provide site root to javascript -->
-        <script>
-            var path_to_root = "";
-            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "navy" : "light";
-        </script>
 
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
         <!-- Work around some values being stored in localStorage wrapped in quotes -->
         <script>
             try {
-                var theme = localStorage.getItem('mdbook-theme');
-                var sidebar = localStorage.getItem('mdbook-sidebar');
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
 
                 if (theme.startsWith('"') && theme.endsWith('"')) {
                     localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
@@ -59,70 +74,51 @@
 
         <!-- Set the theme before any content is loaded, prevents flash -->
         <script>
-            var theme;
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
             try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
             if (theme === null || theme === undefined) { theme = default_theme; }
-            var html = document.querySelector('html');
+            const html = document.documentElement;
             html.classList.remove('light')
             html.classList.add(theme);
-            var body = document.querySelector('body');
-            body.classList.remove('no-js')
-            body.classList.add('js');
+            html.classList.add("js");
         </script>
 
         <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
 
         <!-- Hide / unhide sidebar before it is displayed -->
         <script>
-            var body = document.querySelector('body');
-            var sidebar = null;
-            var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
             if (document.body.clientWidth >= 1080) {
                 try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
                 sidebar = sidebar || 'visible';
             } else {
                 sidebar = 'hidden';
+                sidebar_toggle.checked = false;
             }
-            sidebar_toggle.checked = sidebar === 'visible';
-            body.classList.remove('sidebar-visible');
-            body.classList.add("sidebar-" + sidebar);
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
         </script>
 
         <nav id="sidebar" class="sidebar" aria-label="Table of contents">
-            <div class="sidebar-scrollbox">
-                <ol class="chapter"><li class="chapter-item expanded affix "><a href="0-preface.html">Intro</a></li><li class="chapter-item expanded "><a href="1-compute.html"><strong aria-hidden="true">1.</strong> Compute!</a></li><li class="chapter-item expanded "><a href="2-hear.html"><strong aria-hidden="true">2.</strong> Hear!</a></li><li class="chapter-item expanded "><a href="3-see.html" class="active"><strong aria-hidden="true">3.</strong> See!</a></li><li class="chapter-item expanded "><a href="4-think.html"><strong aria-hidden="true">4.</strong> Think!</a></li><li class="chapter-item expanded "><a href="5-trust.html"><strong aria-hidden="true">5.</strong> Trust!</a></li><li class="chapter-item expanded "><a href="6-fly.html"><strong aria-hidden="true">6.</strong> Fly!</a></li><li class="chapter-item expanded "><a href="7-unorganized.html"><strong aria-hidden="true">7.</strong> Unorganized</a></li><li class="chapter-item expanded "><a href="8-appendix-a.html"><strong aria-hidden="true">8.</strong> Appendix A</a></li></ol>
-            </div>
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
             <div id="sidebar-resize-handle" class="sidebar-resize-handle">
                 <div class="sidebar-resize-indicator"></div>
             </div>
         </nav>
 
-        <!-- Track and set sidebar scroll position -->
-        <script>
-            var sidebarScrollbox = document.querySelector('#sidebar .sidebar-scrollbox');
-            sidebarScrollbox.addEventListener('click', function(e) {
-                if (e.target.tagName === 'A') {
-                    sessionStorage.setItem('sidebar-scroll', sidebarScrollbox.scrollTop);
-                }
-            }, { passive: true });
-            var sidebarScrollTop = sessionStorage.getItem('sidebar-scroll');
-            sessionStorage.removeItem('sidebar-scroll');
-            if (sidebarScrollTop) {
-                // preserve sidebar scroll position when navigating via links within sidebar
-                sidebarScrollbox.scrollTop = sidebarScrollTop;
-            } else {
-                // scroll sidebar to current active section when navigating via "next/previous chapter" buttons
-                var activeSection = document.querySelector('#sidebar .active');
-                if (activeSection) {
-                    activeSection.scrollIntoView({ block: 'center' });
-                }
-            }
-        </script>
-
         <div id="page-wrapper" class="page-wrapper">
 
             <div class="page">
-                                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar-hover-placeholder"></div>
                 <div id="menu-bar" class="menu-bar sticky">
                     <div class="left-buttons">
                         <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
@@ -132,13 +128,14 @@
                             <i class="fa fa-paint-brush"></i>
                         </button>
                         <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
                             <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
                             <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
                             <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
                             <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
                             <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
                         </ul>
-                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
                             <i class="fa fa-search"></i>
                         </button>
                     </div>
@@ -155,7 +152,12 @@
 
                 <div id="search-wrapper" class="hidden">
                     <form id="searchbar-outer" class="searchbar-outer">
-                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
                     </form>
                     <div id="searchresults-outer" class="searchresults-outer hidden">
                         <div id="searchresults-header" class="searchresults-header"></div>
@@ -184,7 +186,7 @@
 <p>Before studying how an human eye works, let's design one for ourself. As you may already know, electrical flows run a biological neural network. So external inputs need to be translated into electrical signals before they can be understood by your brain. We can use a linear mapping for this conversion. We can map the visible specturm into a voltage between 0.0 and 1.0, where 0.0 is red and 1.0 is violet:</p>
 <p>\(e=\frac{f-400tHZ}{390tHZ}\)</p>
 <p>Unfortunately, this mapping doesn't explain how black and white colors are represented in a brain. Well I have to tell you something. Black and white colors do not exist. (Or even light-red and dark-blue colors!) They are imaginary colors our brain has invented for itself in order to perceive darkness (Black) and presence of all waves (White). Well I have some bad news. A light beam doesn't necessarily have a single frequency in it. It can be a combination of multiple frequencies, and our mapping can only handle a single frequency. so we need a different represantation for a color of a pixel. A very naive solution is to have a lot of sensors sensing the strength of different frequencies in the visible spectrum for each pixel. I.e. we can have a set of sensors \(e_{400}\), \(e_{401}\), ..., \(e_{790}\), that can measure the presence of different frequencies (And the neighbour frequencies) as a voltage between 0 and 1. In this model, when all frequencies are 0, the brain will perceive it as black. When all frequencies are 1, the brain will perceive it as white. The problem with this model is that it will need a lot of cells for each pixel. If the human eye is a \(n \times n\) array, then we'll need \(n \times n \times 390\) cells in order to perceive an image.</p>
-<p>We can get smarter than that. Imagine there are only two sensors per pixel, one will tell you how close the frequency is to \(f_a\) and another will tell you how close you are to \(f_b\) (Imagine \(f_a=500tHZ\) and \(f_b=600tHZ\)) </p>
+<p>We can get smarter than that. Imagine there are only two sensors per pixel, one will tell you how close the frequency is to \(f_a\) and another will tell you how close you are to \(f_b\) (Imagine \(f_a=500tHZ\) and \(f_b=600tHZ\))</p>
 <p>If you are ok in math, you probably know that we can build such behavior using the exponetiation of the absolute difference. (Or squared difference, like a Gaussian distribution equation)</p>
 <p>\(e_a = s.e^{-abs(\frac{f - 500}{50})}\)
 \(e_b = s.e^{-abs(\frac{f - 600}{50})}\)</p>
@@ -204,15 +206,18 @@
 <li>If \(e_a\) and \(e_b\) are relatively equal, then the color is yellow.</li>
 </ul>
 <p>Enough imagination! These numbers and formulas are all invented by me to explain the concept. Let's talk about the actual design of human eyes. So the human eyes is designed very much similar to the artifical eye we designed in the previous section. The only difference is that the human eye has receptors for 3 colors instead of 2. I'm sure you can guess what these three colors are! Red, Green and Blue. This fact was discovered in 1802 by Thomas Young (British polymath) and Hermann von Helmholtz (German physicist). They argued that there are 3 kinds of photoreceptors (Now known as cone-cells) in the eye, and they also mentioned that these cells have overlapping response to different wavelengths, allowing our brains to also recognize colors in-between red, green and blue wavelengths. They also mentioned that human eye is not perfect, because it is not able distinguish between yellow, and a mixture of red and blue. If our brains were able to distinguish between those two, it would be much much harder to build computer screens that we have today (Might be even impossible!). That's when God says, this is a feature, not a bug! It's also kind of sad that we are actually blind since our vision (Even in the visible specturm) is very limited and we can only observe very few combinations of light waves.</p>
-<p><img src="assets/trichromacy.png" alt="A human eye consists of red-green-blue receptors" /></p>
+<figure style="text-align: center">
+<img src="assets/trichromacy.png" alt="A human eye consists of red-green-blue receptors">
+<figcaption>A human eye consists of red-green-blue receptors</figcaption>
+</figure>
 <h2 id="the-trade-off"><a class="header" href="#the-trade-off">The trade-off</a></h2>
-<p>Light and sound, are both results of disturbances that propagate through different contexts. They are both waves, the former is electromagnetic, and the latter is mechanical. So, if they are actually are very similar to each other, why don't we listen through our eyes and see through our ears? Isn't that theoritically possible? Well, not only theoritically, it is even technically possible to see through hearing! You may already know that part of the bats\ navigation strategy depends on producing high-frequency sounds and hearing them back (Notice how similar the generated sound is with a light-source!). Humans have themselves built devices that can see through hearing. The sonography machine, which is used for taking pictures from the inside of your body, is basically a 2D array of ears which can &quot;see&quot; by litting your body with ultrasonic waves and hearing them back.</p>
+<p>Light and sound, are both results of disturbances that propagate through different contexts. They are both waves, the former is electromagnetic, and the latter is mechanical. So, if they are actually are very similar to each other, why don't we listen through our eyes and see through our ears? Isn't that theoritically possible? Well, not only theoritically, it is even technically possible to see through hearing! You may already know that part of the bats\ navigation strategy depends on producing high-frequency sounds and hearing them back (Notice how similar the generated sound is with a light-source!). Humans have themselves built devices that can see through hearing. The sonography machine, which is used for taking pictures from the inside of your body, is basically a 2D array of ears which can "see" by litting your body with ultrasonic waves and hearing them back.</p>
 <p>There are probably reasons the evolution has not decided to make humans hear through electromagnetic waves:</p>
 <ul>
 <li>If that was the case, the sun (Or any other light-source) could disrupt human communications (Imagine hearing the sun!)</li>
 <li>Nature has not been able to find a way to convert neural impulses into electromagnetic waves (I.e it has been very hard for the nature to build a electromagnetic larynx!)</li>
 </ul>
-<p>Also, light is much faster than sound, that's why you can see mountains that are hundreds or even thousands of kilometers away from you and be sure that what you see is not something from the past (That's not the case with sound. Even the sound of thunderstorms surprisingly take seconds to reach to our ears). Also, since we need light-sources for seeing stuff, hearing through sound would also need &quot;audio-sources&quot;. There isn't a gigantic source of audio on the earth helping us to see through hearing, that's why bats need to produce sounds themselves in order to see their surroundings. Even if humans could produce the audio needed for seeing themselves, it would take enormous amount of energy in order to produce sounds strong enough that could reach places that are thousands of kilometers away. Sun spreads its wave everywhere for free, so why bother seeing through sound? Mechanical waves are just not good candidates for vision.</p>
+<p>Also, light is much faster than sound, that's why you can see mountains that are hundreds or even thousands of kilometers away from you and be sure that what you see is not something from the past (That's not the case with sound. Even the sound of thunderstorms surprisingly take seconds to reach to our ears). Also, since we need light-sources for seeing stuff, hearing through sound would also need "audio-sources". There isn't a gigantic source of audio on the earth helping us to see through hearing, that's why bats need to produce sounds themselves in order to see their surroundings. Even if humans could produce the audio needed for seeing themselves, it would take enormous amount of energy in order to produce sounds strong enough that could reach places that are thousands of kilometers away. Sun spreads its wave everywhere for free, so why bother seeing through sound? Mechanical waves are just not good candidates for vision.</p>
 <p>Besides all these, there is also another big difference between an eye and an ear:</p>
 <ul>
 <li>A human ear is a single wave-receiver that is able to decode a large specturm of frequencies (20Hz-20000Hz)</li>
@@ -225,7 +230,7 @@
 <p>He argued that if we take three photographs of the same scene, one with a filter that only passes red light, one that only passes green light and one that only passes blue light, and then somehow combine these three photographs together on a plate, our eyes will be hacked to see a coloured version of that scene. 6 years later, he made the very first colour photography of the history.</p>
 <p>You probably already know that when coloured movies came out, old fashioned movie makers were skeptical of them. Good to know that photographers back then also resisted to take coloured photos, but history has shown us that nobody can fight against advancement of technology.</p>
 <h2 id="digital-era"><a class="header" href="#digital-era">Digital era</a></h2>
-<p>Over a century passed before humans invented digital photography, and a lot of inventions and discoveries happened in between (E.g. people started to take pictures in very high speeds and record &quot;movies&quot;), and I would like skip the history and advancements of the analog photography industry in the next 100 years, because there are too many details that are unrelated to the core idea, and start talking about the digital era, the time when people started to store vision on a computer.</p>
+<p>Over a century passed before humans invented digital photography, and a lot of inventions and discoveries happened in between (E.g. people started to take pictures in very high speeds and record "movies"), and I would like skip the history and advancements of the analog photography industry in the next 100 years, because there are too many details that are unrelated to the core idea, and start talking about the digital era, the time when people started to store vision on a computer.</p>
 <p>It's good to know that digital scanners came before digital cameras. It's also kind of obvious that they have a much simpler structure than digital cameras. The very first digital scanner was invented in 1957 by an american engineer named Russell Kirsch. His scanner could scan photos of size 5cmx5cm in the resoluion of 176x176 pixels (30976 pixels, i.e. ~30 kilopixels!). The bit-depth of his scanner was only 1-bit! The pixels could only be complete black or complete white, so there were no intermediate shades of gray.</p>
 <p>In order to deeply understand how digital photography works, you first have to know there exist some materials that their electrical resistance change when they are exposed to light. They are called photoresistors. Their resistance typically decrease when they are exposed to light. So, if you connect a battery to them, when there is no light, no/small current will flow. But when there is light, current will flow. The more intense light is, the more current it will flow. Now how can we use this to measure light intensity of a physical point? Imagine we emit light to a black surface. A black surface will reflect no light, so a photoresistor nearby won't get excited. A white surface will reflect all the light. so the photoresistor will get excited and current will flow. Now imagine we have an electrical circuit that measures the electrical current in a photoresistor. If current is higher than a threshold \(t\), it will output 1, otherwise it will output 0.</p>
 <p>What Russell Kirsch did in 1957, was something like this: He made a photoresistor that could move on a 2D grid with electrical motors. It would start on the point \((0,0)\) and scanned a complete row, by moving little by little (In case of a 5cmx5cm area, the distance between pixels is 5cm/176, which is around 0.28mm. Then it would move to the next row and scan another line of pixels. It would output 0 or 1 for each pixel. His scanner was so simple so it couldn't scan grayscale information. But he did a trick. Remember there was a threshold \(t\)? He scanned a point several times with different thresholds, (E.g. \(t=0.1\), \(t=0.2\), \(t=0.3\), ...) then he stored number of times he got the 1 output. This way, he could recognize how white a pixel is and store grayscale information too, without much change in the original design! Kirsch's very first digital scanning is one of the most important pictures taken in the history of photography.</p>
@@ -242,7 +247,7 @@
 <p>A PPM file starts with the magic string <code>P6</code>, then comes a width (As an ASCII string), then the height and then the maximum value of a color component. The metadata values are separated using whitespaces. After the metadata, there comes a whitespace and then we'll have the raw image data. In the example above, we are describing a 800x600 image in which each color component is between 0 to 255. It is worth noting again that the metadata comes as a human readable ASCII string and not bytes. The size of final file is:</p>
 <p><code>P6</code> (2 bytes) + whitespace (1 byte) + <code>800</code> (3 bytes) + whitespace (1 byte) + <code>255</code> (3 bytes) + whitespace (1 byte) + raw image data (1440000 bytes).</p>
 <p>Before generating the PPM file, let's first create a Python class for storing colors.</p>
-<pre><code class="language-python=">class Color:
+<pre><code class="language-python">class Color:
     def __init__(self, r, g, b):
         self.r = max(min(r, 1), 0)
         self.g = max(min(g, 1), 0)
@@ -259,17 +264,17 @@
 </code></pre>
 <p>Here colors are represented as tuples made of 3 components, each representing the intensity of the red, green and blue components as a floating point number between 0 and 1. In the constructor, we make sure that the component values will never get above 1 or below 0. We have also implemented the addition and multiplication operators for colors. We'll soon see when colors should be multiplied or added to each other in the next sections.</p>
 <p>Assuming our generated image is stored as a 2D array of <code>Color</code>s, let's write a function in Python which is able to save a PPM file given the array:</p>
-<pre><code class="language-python=">import io
+<pre><code class="language-python">import io
 
 def save_ppm(rows):
-    with io.open(&quot;output.ppm&quot;, &quot;wb&quot;) as f:
-        f.write(f&quot;P6 {len(rows[0])} {len(rows)} 255\n&quot;.encode(&quot;ascii&quot;))
+    with io.open("output.ppm", "wb") as f:
+        f.write(f"P6 {len(rows[0])} {len(rows)} 255\n".encode("ascii"))
         for row in rows:
             for col in row:
                 f.write(bytes([int(col.r * 255), int(col.g * 255), int(col.b * 255)]))
 </code></pre>
 <p>In this function, the <code>rows</code> argument should be a list of <code>height</code> number of rows, in which each row has <code>width</code> number of pixels (tuples) of RGB triads. As an example on how to use this function, let's generate a 800x600 image that all pixels are red:</p>
-<pre><code class="language-python=">def color_of(x, y, width, height):
+<pre><code class="language-python">def color_of(x, y, width, height):
     return (255, 0, 0) # Always return red
 
 
@@ -285,7 +290,7 @@ for y in range(HEIGHT):
 save_ppm(rows)
 </code></pre>
 <p>In order to make our future image generations easier, instead of calculating the color of the pixel directly in the loop, I made a function called <code>color_of</code> which returns the color of the \((x,y)\)th pixel in an image of size \((width, height)\). Currently, this function only returns red, so you may not see anything special in the output, but try this function instead:</p>
-<pre><code class="language-python=">import math
+<pre><code class="language-python">import math
 
 
 def color_of(x, y, width, height):
@@ -300,7 +305,7 @@ def color_of(x, y, width, height):
 <p>See what it generates, try different functions and play with it a bit. Guess how shocking it was for computer scientist back then to be able to generate vision using code. That opened doors for insane amount of creativity and the event was big enough to call it a revolution in my opinion!</p>
 <h2 id="control-over-your-screen"><a class="header" href="#control-over-your-screen">Control over your screen</a></h2>
 <p>What your operating system does to show all of those application windows and user interfaces on your screen is simply repeatedly generating the correct RGB values that represent the current state of your screen and transferring them to your monitor.</p>
-<p>On Linux systems, there is a &quot;framebuffer&quot;, which is a part of your RAM mapped to your computer screen. Your operating system (or even you!) can manage it directly. Curious how you can manipulate it yourself? Let’s try putting random bytes on your monitor’s pixel buffer and see what happens!</p>
+<p>On Linux systems, there is a "framebuffer", which is a part of your RAM mapped to your computer screen. Your operating system (or even you!) can manage it directly. Curious how you can manipulate it yourself? Let’s try putting random bytes on your monitor’s pixel buffer and see what happens!</p>
 <ol>
 <li>Press <strong>Ctrl + Alt + F1</strong> to switch to a console that is not controlled by a window manager.
 <em>(A window manager is the software that decides what gets drawn on your screen.)</em></li>
@@ -326,7 +331,7 @@ def color_of(x, y, width, height):
 <p>\(a = \frac{y_2 - y_1}{x_2 - x_1}\)</p>
 <p>\(b = -ax_2 + y_2\)</p>
 <p>Let's have a class for working with lines!</p>
-<pre><code class="language-python=">class Line:
+<pre><code class="language-python">class Line:
     def __init__(self, slope: float, offset: float):
         self.slope = slope
         self.offset = offset
@@ -345,7 +350,7 @@ def color_of(x, y, width, height):
 <p>[TODO]</p>
 <h2 id="circle"><a class="header" href="#circle">Circle</a></h2>
 <p>A circle can be defined given its center and radius. Just like the <code>Line</code> class, we may also have a <code>Circle</code> class:</p>
-<pre><code class="language-python=">class Circle:
+<pre><code class="language-python">class Circle:
     def __init__(self, center: Vec2D, radius: float):
         self.center = center
         self.radius = radius
@@ -369,14 +374,17 @@ def color_of(x, y, width, height):
 <h2 id="mathematical-spinners"><a class="header" href="#mathematical-spinners">Mathematical spinners!</a></h2>
 <p>I would say, the most important and strange feature of the imaginary numbers is that they bring <em><strong>rotation</strong></em> into mathematics. Let me start with an example:</p>
 <p>\(1,i,-1,-i,1,i,-1,-i,1,i,\dots\)</p>
-<p><img src="assets/imagrotate.png" alt="Multiplying the imaginary number by itself reminds us of rotation!" /></p>
+<figure style="text-align: center">
+<img src="assets/imagrotate.png" alt="Multiplying the imaginary number by itself reminds us of rotation!">
+<figcaption>Multiplying the imaginary number by itself reminds us of rotation!</figcaption>
+</figure>
 <p>It seems like y multiplying a number with \(-1\) you rotate it by 180 degrees, but by multiplying it with \(i\) you rotate it by 90 degrees.</p>
 <h2 id="fractals"><a class="header" href="#fractals">Fractals</a></h2>
 <p>One of them is to draw fractals! Fractals are patterns that repeat forever. If you zoom in what you see is very similar to the whole image. Let's draw a few of them:</p>
 <h2 id="serpinski-triangle"><a class="header" href="#serpinski-triangle">Serpinski Triangle</a></h2>
 <h2 id="koch-snowflake"><a class="header" href="#koch-snowflake">Koch Snowflake</a></h2>
 <h2 id="draw-mandelbrot-set-like-a-pro"><a class="header" href="#draw-mandelbrot-set-like-a-pro">Draw Mandelbrot-Set like a pro!</a></h2>
-<pre><code class="language-python=">def is_stable(c, max_iters):
+<pre><code class="language-python">def is_stable(c, max_iters):
     z = 0
     for i in range(max_iters):
         z = z ** 2 + c
@@ -400,10 +408,10 @@ def color_of(x, y, width, height):
 </code></pre>
 <p>The code allows you to draw arbitrary locations of the Mandelbrot set.</p>
 <h2 id="images-as-signals"><a class="header" href="#images-as-signals">Images as signals</a></h2>
-<p>Remember the fourier transform in the previous chapter? There we were trying to inspect which sinusoids exist in a signal. The thing is, we have discovered that the transform can also be applied on images. You can think of a computer image as an array of 1D signals. Applying FFT on rows would tell you exactly how the rows can be decomposed into sinusoids. Here is the magic: you don’t need to stop here, after applying FFT on each row, do it again on each column. The result will help you analyze, how does a signal with a certain frequency varies among rows. An incredible fact is, it doesn't matter if you first apply FFT on rows and the columns are the opposite, the result will be the same. That's probably a good reason why &quot;two-dimensional&quot; FFT is really a solid concept, and not just the result of applying FFT on rows and the columns!</p>
+<p>Remember the fourier transform in the previous chapter? There we were trying to inspect which sinusoids exist in a signal. The thing is, we have discovered that the transform can also be applied on images. You can think of a computer image as an array of 1D signals. Applying FFT on rows would tell you exactly how the rows can be decomposed into sinusoids. Here is the magic: you don’t need to stop here, after applying FFT on each row, do it again on each column. The result will help you analyze, how does a signal with a certain frequency varies among rows. An incredible fact is, it doesn't matter if you first apply FFT on rows and the columns are the opposite, the result will be the same. That's probably a good reason why "two-dimensional" FFT is really a solid concept, and not just the result of applying FFT on rows and the columns!</p>
 <p>Since FFTs are revertible, you can get the image back from its transformed version by applying inverse-FFT first on columns and then on the rows (Or the opposite, doesn't matter).</p>
 <p>We learnt how do <code>fft</code> and <code>ifft</code> work in the previous chapter. We can build two-dimensional <code>fft2</code> and <code>ifft2</code> using them like this:</p>
-<pre><code class="language-python=">from copy import deepcopy
+<pre><code class="language-python">from copy import deepcopy
 
 
 def fft2(x, inv=False):
@@ -427,9 +435,9 @@ def fft2(x, inv=False):
 def ifft2(x):
     return fft2(x, True)
 </code></pre>
-<p>You can transform a picture to a 2D frequency specturm using the <code>fft2</code> function, and reconstruct it back using the <code>ifft2</code> function. Why does this matter? Well, it gives us another perspective on how we can manipulate images. Instead of directly manipulating the pixels of an image, you can first transform it to another &quot;representaiton&quot;, change that instead, and then reconstruct it back using the manipulated representation!</p>
+<p>You can transform a picture to a 2D frequency specturm using the <code>fft2</code> function, and reconstruct it back using the <code>ifft2</code> function. Why does this matter? Well, it gives us another perspective on how we can manipulate images. Instead of directly manipulating the pixels of an image, you can first transform it to another "representaiton", change that instead, and then reconstruct it back using the manipulated representation!</p>
 <p>Just like audio, generally, the low-frequency components of a signal have greater impact on the signal and by removing high-frequency components, the signal (Be it audio or image) won't change that much. Given this fact, we can try to remove the high-frequency parts (The central sections) of the FFT of an image and see what happens:</p>
-<pre><code class="language-python=">SIZE = 1024
+<pre><code class="language-python">SIZE = 1024
 image = ... # A 1024x1024 image
 fft_image = fft2(image)
 
@@ -444,24 +452,24 @@ reconstructed_image = ifft2(fft_image)
 </code></pre>
 <p>If you plot the resulting image, you'll see that the change isn't substantial, although we have literally removed a large chunks of the specturm. The only change is that the quality of the image has degraded a bit. We just discovered a compression algorithm for images!</p>
 <h2 id="gradients"><a class="header" href="#gradients">Gradients</a></h2>
-<pre><code class="language-python=">def interpolate(a: Color, b: Color, x: float) -&gt; Color:
+<pre><code class="language-python">def interpolate(a: Color, b: Color, x: float) -&gt; Color:
     return Color(a.r + (b.r - a.r) * x, a.g + (b.g - a.g) * x, a.b + (b.b - a.b) * x)
 </code></pre>
 <h2 id="adding-the-4th-dimension"><a class="header" href="#adding-the-4th-dimension">Adding the 4th dimension!</a></h2>
 <p>Now that you know how computer images are made, generating videos is not going to be much harder! If you have the <code>ffmpeg</code> package installed on your system, you can give it a bunch of PPM files to generate a MP4 video for you:</p>
-<pre><code class="language-sh=">ffmpeg -framerate 10 -i out%d.ppm -c:v libx264 -crf 25 \
--vf &quot;scale=500:500,format=yuv420p&quot; -movflags +faststart output.mp4
+<pre><code class="language-sh">ffmpeg -framerate 10 -i out%d.ppm -c:v libx264 -crf 25 \
+-vf "scale=500:500,format=yuv420p" -movflags +faststart output.mp4
 </code></pre>
 <p>Based on the command above, FFmpeg will look for PPM files named <code>out0.ppm</code>, <code>out1.ppm</code> and etc for you, and will then connect them together as a 10 frame-per-second video with the specified encoding/format. You can change the parameters as you wish.</p>
 <h2 id="ray-tracing"><a class="header" href="#ray-tracing">Ray Tracing</a></h2>
 <p>3D computer rendering is probably the most complicated and interesting way a computer
 can stimulate our vision. Our perception is evolved in a way to understand our 3-dimensional
-space and world. Being able to generate arbitrary 3D looking images with a computer brings 
+space and world. Being able to generate arbitrary 3D looking images with a computer brings
 us infinite possibilities. Nowadays people are trying to immerse themselves into virtual worlds
 by putting computer screens really close to their eyes, which renders photorealistic images.
-There are many methods and algorithms by which we can 3D computer images, we are going to 
+There are many methods and algorithms by which we can 3D computer images, we are going to
 implement two of the most important ones in this book. One of those methods will give you very
-photorealistic outputs with high rendering times, while the other method gives you inaccurate 
+photorealistic outputs with high rendering times, while the other method gives you inaccurate
 outputs but is fast enough to generate images in real-time, making it perfect for 3D games.</p>
 <p>Surprisingly (Or obviously for some!), the rendering algorithm that gives you real-looking
 outputs is much simpler to implement, so let's dive in!</p>
@@ -475,23 +483,23 @@ that reach our virtual eye/camera. Given this fact we can get clever and do this
 in a much more efficient way! We just need to go backwards. We will generate rays from our
 virtual eye and see if they will end up on a lit source! This is the core idea behind the
 Ray-Tracing algorithm!</p>
-<p>The Ray-Tracing algorithm for generating 3D computer images is all about tracing 
-the route a photon goes through when reaching our eyes. You can assume that photons 
+<p>The Ray-Tracing algorithm for generating 3D computer images is all about tracing
+the route a photon goes through when reaching our eyes. You can assume that photons
 are like particles that are emitted from light sources, as if a lamp is shooting out
-a lot of ultra tiny balls. These balls change their colors when they hit objects and 
-absorb their colors, and finally some of them reach our eyes, letting us to see the 
-world around us. Since photons move on straight lines, we can study their behavior 
+a lot of ultra tiny balls. These balls change their colors when they hit objects and
+absorb their colors, and finally some of them reach our eyes, letting us to see the
+world around us. Since photons move on straight lines, we can study their behavior
 with mathematical vectors. Since we live in a 3D world, the movements of our photons
 can be analyzed using 3D vectors. A 3D vector is nothing but a tuple of 3 floating-point
 numbers. A 3D vector can be used for storing the position or direction of a photon.</p>
-<pre><code class="language-python=">class Vec3D:
+<pre><code class="language-python">class Vec3D:
     def __init__(self, x, y, z):
         self.x = x
         self.y = y
         self.z = z
 </code></pre>
 <p>The most basic operations that can be performed on two vectors is addition and subtraction. We can implement them by overriding the <code>__add__</code> and <code>__sub__</code> magic methods:</p>
-<pre><code class="language-python=">class Vec3D:
+<pre><code class="language-python">class Vec3D:
     # ...
 
     def __add__(self, other):
@@ -506,7 +514,7 @@ numbers. A 3D vector can be used for storing the position or direction of a phot
 <p>Besides addition/subtraction, there are two very special and interesting operations that can be done on 3D vectors:</p>
 <ol>
 <li>
-<p>Dot-product: Calculates how aligned the vectors are. The dot-product of two vectors 
+<p>Dot-product: Calculates how aligned the vectors are. The dot-product of two vectors
 is in its maximum when both vectors are pointing at the same direction. The dot-product
 of two vectors is a scalar value, which can be calculated in two ways:</p>
 <ul>
@@ -533,7 +541,7 @@ can can be calculated with the following formula:</p>
 </li>
 </ol>
 <p>Let's go ahead and implement these operations as methods on our <code>Vec</code> class:</p>
-<pre><code class="language-python=">class Vec3D:
+<pre><code class="language-python">class Vec3D:
     # ...
 
     def dot(self, other):
@@ -550,10 +558,10 @@ can can be calculated with the following formula:</p>
 of vector elements and taking its root, the length of a 3D vector can also be calculated using a
 similar approach:</p>
 <p>\(|\vec{A}|=\sqrt{A_x^2 + A_y^2 + A_z^2}\)</p>
-<p>Alternatively, we can calculate the length of a vector by taking the square root of the vector, 
+<p>Alternatively, we can calculate the length of a vector by taking the square root of the vector,
 dotted with itself:</p>
 <p>\(|\vec{A}|=\sqrt{\vec{A}.\vec{A}}\)</p>
-<pre><code class="language-python=">class Vec3D:
+<pre><code class="language-python">class Vec3D:
     # ...
 
     def length(self):
@@ -561,7 +569,7 @@ dotted with itself:</p>
 </code></pre>
 <p>Another useful operation is multiplication of a vector by an scalar. We are going to override the
 multiplication operator in order to have this operation in our <code>Vec</code> class:</p>
-<pre><code class="language-python=">class Vec3D:
+<pre><code class="language-python">class Vec3D:
     # ...
 
     def __mul__(self, other):
@@ -575,7 +583,7 @@ multiplication operator in order to have this operation in our <code>Vec</code> 
 as vector \(\vec{A}\). Based on the definition, we can calculate the normal vector by dividing the
 elements of the vector by the length of the vector:</p>
 <p>\(norm(\vec{A})=\frac{\vec{A}}{|\vec{A}|}\)</p>
-<pre><code class="language-python=">class Vec3D:
+<pre><code class="language-python">class Vec3D:
     # ...
 
     def norm(self):
@@ -584,28 +592,31 @@ elements of the vector by the length of the vector:</p>
 </code></pre>
 <p>Although your compiler's optimizer will do the job for you, it's generally better to calculate
 the inverse of a number and multiply it with your variables, instead of dividing the variables
-by a number, since multiplication is a much cheaper operation and will take much less clock 
+by a number, since multiplication is a much cheaper operation and will take much less clock
 cycles of your CPU compared to divisions.</p>
-<p><img src="assets/rtc.png" alt="Shooting rays from an imaginary eye" /></p>
+<figure style="text-align: center">
+<img src="assets/rtc.png" alt="Shooting rays from an imaginary eye">
+<figcaption>Shooting rays from an imaginary eye</figcaption>
+</figure>
 <p>Assuming our imaginary eye is located at \(\vec{E}\), looking at an object that is located on a
-target \(\vec{T}\), we may assume what is being seen by the eye is reflected on a square plane 
-located with a distance of \(1\), which its center is \(\vec{C}\). Obviously, the direction of 
+target \(\vec{T}\), we may assume what is being seen by the eye is reflected on a square plane
+located with a distance of \(1\), which its center is \(\vec{C}\). Obviously, the direction of
 \(\vec{EC}\) should be equal with \(\vec{ET}\). Since the size of \(\vec{EC}\) should be 1, we may
 conclude that \(\vec{EC}\) is the normalized vesion of \(\vec{ET}\).</p>
-<p>Now, assuming we have the position of the left-down corner of this plane (\(\vec{LD}\)), and we 
-want to render a \(W \times H\) resolution image, we may loop through each of the pixels on the 
-image and calculate the corresponding 3D point located on the 3D plane (Let's name it 
-\(\vec{P_{ij}}\)), in order to calculate the ray that starts from \(E\)and goes in the direction 
+<p>Now, assuming we have the position of the left-down corner of this plane (\(\vec{LD}\)), and we
+want to render a \(W \times H\) resolution image, we may loop through each of the pixels on the
+image and calculate the corresponding 3D point located on the 3D plane (Let's name it
+\(\vec{P_{ij}}\)), in order to calculate the ray that starts from \(E\)and goes in the direction
 of \(\vec{EP_{ij}}\).</p>
 <p>\(\vec{P_{ij}}=\vec{LD}+\frac{i}{W}\vec{R}+\frac{j}{H}\vec{U}\)</p>
 <p>Let's hold the position and direction of a ray in a seperate <code>Ray</code> class:</p>
-<pre><code class="language-python=">class Ray:
+<pre><code class="language-python">class Ray:
     def __init__(self, pos, dir):
         self.pos = pos
         self.dir = dir
 </code></pre>
 <p>The rays we are generating are going to propagate through an <code>Environment</code> and hit objects. Let's assume an <code>Environment</code> is made of objects and light-sources. The <code>Environment</code> class is going to have a <code>trace_ray</code> function, which accepts a ray as input, and will return the corresponding color as its output.</p>
-<pre><code class="language-python=">class Environment:
+<pre><code class="language-python">class Environment:
     def __init__(self, objs, lights):
         self.objs = objs
         self.lights = lights
@@ -614,7 +625,7 @@ of \(\vec{EP_{ij}}\).</p>
         # ...
 </code></pre>
 <p>We can use the PPM image generator we developed in the previous sections in order to calculate a ray-traced scene. We just need to reimplement the <code>color_of</code> function to calculate each pixel according to the environment:</p>
-<pre><code class="language-python=">env = Environment([], [])
+<pre><code class="language-python">env = Environment([], [])
 
 def color_of(x, y, width, height):
     p = ld + r * (x / width) + u * (y / height)
@@ -626,13 +637,16 @@ def color_of(x, y, width, height):
 <p>We just saw that we can calculate the initial rays coming out of an imaginary eye if we have the vectors \(\vec{LD}\), \(\vec{U}\) and \(\vec{R}\), but how can we can the vectors themselves?</p>
 <p>Assuming our imaginary eye is located at \(vec{E}\) and the target object it is looking at is located at \(vec{T}\), the direction of the eye would be \(norm(\vec{T} - \vec{E})\). Adding this vector to \(\vec{E}\), we'll have a new point that is 1 unit far from the eye vector: \(\vec{C} = \vec{E} + norm(\vec{T} - \vec{E})\)</p>
 <p>The vector \(vec{C}\) can be considered as the center of the square plane that we are going to pass our rays through.</p>
-<p>Now, remember the definition of cross product: it's a vector that is prependicular to both input vectors. Let's calculate the cross-product of \(vec{EC}\) and a vector that if pointing up \((0,1,0)\) to see what happens. The result will be a vector that is prependicular to both \(vec{EC}\) and the up vector. It'll be pointing to the right of the camera plane (Read about the right-hand rule). The result is \(\vec{R}\). Now calculate the cross-product of \(vec{R}\) with \(vec{EC}\), and you will get another vector that is pointing to the top of the camera plane, it's \(vec{U\})!</p>
+<p>Now, remember the definition of cross product: it's a vector that is perpendicular to both input vectors. Let's calculate the cross-product of \(\vec{EC}\) and a vector that is pointing up \((0,1,0)\) to see what happens. The result will be a vector that is perpendicular to both \(\vec{EC}\) and the up vector. It'll be pointing to the right of the camera plane (Read about the right-hand rule). Let's normalize the result and call it \(\vec{R}\). Now calculate the cross-product of \(\vec{R}\) with \(\vec{EC}\), and you will get another vector that is pointing to the top of the camera plane, it's \(\vec{U}\)!</p>
 <p>Both of the \(vec{R}\) and \(vec{U}\) vectors will be of size 1. In case we want the size of the camera plane's edges to be 1, we can calculate the buttom-left vector as \(vec{LD} = \vec(C) - \frac{\vec{U}}{2} - \frac{\vec{R}}{2}\).</p>
 <p>Finally, the resulting camera plane will be a unit square that is 1 unit far from \(\vec{E}\), pointing to target object \(\vec{T}\).</p>
 <p>The vectors are visualized in figure X, but it's better to experiment with those vectors yourself and maybe even watch some videos and other ray-tracing tutorials to better get the idea.</p>
-<p><img src="assets/eye.png" alt="Calculation of eye-generated rays" /></p>
+<figure style="text-align: center">
+<img src="assets/eye.png" alt="Calculation of eye-generated rays">
+<figcaption>Calculation of eye-generated rays</figcaption>
+</figure>
 <p>Given the calculations described above, here is the final code calculating everything:</p>
-<pre><code class="language-python=">e = Vec(0, 50, 0) # Eye/Camera
+<pre><code class="language-python">e = Vec(0, 50, 0) # Eye/Camera
 t = Vec(0, 0, 100) # Target
 
 ec = (t - e).norm()
@@ -653,14 +667,14 @@ def color_of(x, y, width, height):
 <li>The <code>intersects</code> function, will accept a <code>Ray</code> and either return an intersection point (As a <code>Vec</code>) or <code>None</code> (If the ray doesn't intersect with the object).</li>
 <li><code>color_of</code> function will accept a point on the object (As a <code>Vec</code>) and returns the color of the given point on the object. This allows us to colorize objects.</li>
 </ol>
-<pre><code class="language-python=">class Shape:
+<pre><code class="language-python">class Shape:
     def intersects(self, ray: Ray):
         pass
     
     def color_of(self, pos: Vec):
         pass
 </code></pre>
-<pre><code class="language-python=">class Sphere(Shape):
+<pre><code class="language-python">class Sphere(Shape):
     def __init__(self, pos: Vec, radius, color):
         self.pos = pos
         self.radius = radius
@@ -684,7 +698,7 @@ def color_of(x, y, width, height):
             return ret
 </code></pre>
 <p>Now we can start seeing the sphere!</p>
-<pre><code class="language-python=">sphere = Sphere(Vec(0, 0, 100), 2, (255, 0, 0))
+<pre><code class="language-python">sphere = Sphere(Vec(0, 0, 100), 2, (255, 0, 0))
 
 def trace_ray(ray):
     if sphere.intersects(ray):
@@ -693,13 +707,13 @@ def trace_ray(ray):
         return Color(0, 0, 0)
 </code></pre>
 <p>If you render the sphere on a 800x600 image, you'll see that the sphere looks a bit skewed. That's because the imaginary camera-plane we calculated is a unit square, but the aspect ratio of the final image (In this case, 4/3), does not match with the aspect ratio of the camera plane. In order to solve this, you may just apply the ratio difference to the \(vec{R}\) vector:</p>
-<pre><code class="language-python=">ASPECT_RATIO = WIDTH / HEIGHT
+<pre><code class="language-python">ASPECT_RATIO = WIDTH / HEIGHT
 r = ec.cross(Vec(0, 1, 0)).norm() * ASPECT_RATIO
 </code></pre>
 <p>After this, the sphere should appear like a perfect circle on the image.</p>
 <h2 id="the-checkerboard-plane"><a class="header" href="#the-checkerboard-plane">The checkerboard plane!</a></h2>
 <p>We just rendered an 3D sphere, but the result is not impressive, since it just looks like a 2D circle.</p>
-<pre><code class="language-python=">class Checkerboard:
+<pre><code class="language-python">class Checkerboard:
     def __init__(self, normal, intercept, col1, col2, size):
         self.normal = normal
         self.intercept = intercept
@@ -729,12 +743,12 @@ r = ec.cross(Vec(0, 1, 0)).norm() * ASPECT_RATIO
 <h2 id="lighting"><a class="header" href="#lighting">Lighting</a></h2>
 <p>After adding the checkerboard plane, you can start to see the 3D-ness of the outputs, but the results are far from being natural yet. The most obvious reason that the outputs look ugly is that we don't have lighting yet. Every point of every object looks as lit as all other points. That's why the sphere we rendered doesn't look much different from a simple 2D circle. In this section, we are going to apply a few types of light-sources to are scenes.</p>
 <p>Just like how we abstracted away <code>Shape</code>s, we can also define a base class for every <code>Light</code> we are going to implement like this:</p>
-<pre><code class="language-python=">class Light:
+<pre><code class="language-python">class Light:
     def apply(self, ...)
         # ..
 </code></pre>
 <p>The <code>apply</code> function accepts a few different arguments that may come handy when calculating the light intensity of a point. Since we don't yet know what kind of data may be needed when calculating the light intensity, I put <code>...</code> instead of the actual arguments. Not all kind of light-sources are going to need all of them. For example, we may have <code>AmbientLight</code>s, which will just add a constant color to every point on the scene:</p>
-<pre><code class="language-python=">class AmbientLight(Light):
+<pre><code class="language-python">class AmbientLight(Light):
     def __init__(self, col: Color):
         self.col = col
     
@@ -743,9 +757,12 @@ r = ec.cross(Vec(0, 1, 0)).norm() * ASPECT_RATIO
 </code></pre>
 <p><em><strong>Point lights</strong></em></p>
 <p>Point-lights are light-sources that emit light to all directions from a fixed point. Before implementing point light, it's important to understand the <em><strong>Lambertian Reflectance</strong></em> model. The model simply states that: the reflectance of light on a surface is at its highest when the light ray is prependicular to the surface. We can formulate this as if the intensity of light on a point is equal with the cosine of the angle between the normal of that point and the vector looking from that point towards the light-source.</p>
-<p><img src="assets/lambertian.png" alt="The more aligned the normal vector and the vector towards the light-source are, the shinier the point gets" /></p>
-<p>So how do we find \(Since dot-products have the cosine factor in them, we can use them in order to calculate the cosine of the angle between two vectors.</p>
-<pre><code class="language-python=">class PointLight:
+<figure style="text-align: center">
+<img src="assets/lambertian.png" alt="The more aligned the normal vector and the vector towards the light-source are, the shinier the point gets">
+<figcaption>The more aligned the normal vector and the vector towards the light-source are, the shinier the point gets</figcaption>
+</figure>
+<p>So how do we find \(\cos(\theta)\)? Since dot-products have the cosine factor in them, we can use the dot-product of the two normalized vectors!</p>
+<pre><code class="language-python">class PointLight:
     def __init__(self, pos: Vec3D, col: Color):
         self.pos = pos
         self.col = col
@@ -771,14 +788,14 @@ r = ec.cross(Vec(0, 1, 0)).norm() * ASPECT_RATIO
 
         return self.col * intensity
 </code></pre>
-<pre><code class="language-python=">class Environment:
+<pre><code class="language-python">class Environment:
     def __init__(self, objs, lights):
         self.objs = objs
         self.lights = lights
 
     def nearest_hit(self, ray):
         nearest = None
-        nearest_dist = float(&quot;inf&quot;)
+        nearest_dist = float("inf")
         for obj in self.objs:
             dist = obj.intersects(ray)
             if dist:
@@ -817,7 +834,7 @@ r = ec.cross(Vec(0, 1, 0)).norm() * ASPECT_RATIO
 <p>Although the outputs you are getting from your ray-tracer are already amazing, we can't still claim that they look photo-realistic, and an important reason is that in reality, a photon coming from a light source going to nowhere, may still have some effect</p>
 <p>Since we can't take infinite number of photons into account, a solution might simply be to sample a lot of random ones and take an average of them. This is also known as Monte-Carlo method.</p>
 <p>Let's explore the Monte-Carlo approximation in a simpler example: approximating the number \(\pi\) by shooting a lot of random points inside a unit square, and counting how many of them are inside the circle. If the random points we are generating are truly uniform, about \(\frac{\pi}{4}\) of them are going to be inside the circle (E.g let's assume we have a square with width \(2\), and a circle with radius 1 inside it. The area of the circle would be \(1^2\pi=\pi\) and the area of the square would be \(2 \times 2=4\), so the circle would be taking \(\frac{\pi}{4}\) of the area of the square)</p>
-<pre><code class="language-python=">import random
+<pre><code class="language-python">import random
 import math
 
 
@@ -851,7 +868,7 @@ print(cnt / total * 4)
 <p>In the rasterization algorithm, instead of emitting rays abd finding the object that it intersects with and calculating its color, we will try to map the 3D points of an object into 2D points on your computer screen through mathematical formula. In other words, when rendering each frame, we loop through the objects in our scene, and all of the 3D points that make those objects, and we will apply a function which convert a triplet \((x, y, z)\) to a pair of floats \((x,y)\). We then fill those pixels on the screen!</p>
 <p>Since it is impractical to represent a 3D object by its points (A 3D object it made of infinite number of points), we usually represent them by a bunch of 3D triangles. Looping through the triangles of an object, using the same 3D-to-2D point conversion formula, we can convert a 3D triangle to a 2D one. We just have to apply the function on all three 3D vertices of the triangle in order to get the respective 2D ones.</p>
 <p>Filling a 2D triangle on an image is a straightforward process. Before getting into the more complicated parts, let's first draw a triangle on a PPM image, given the 2D position of its vertices. It's good to defined classes for storing 2D points and triangles, so let's first create a class named <code>Vec2D</code> which stores two floating point numbers and another class named <code>Triangle2D</code> for storing three <code>Vec2D</code>s. Our PPM triangle renderer should accept a <code>Triangle2D</code> and fill the pixels within that triangle.</p>
-<pre><code class="language-python=">class Vec2D:
+<pre><code class="language-python">class Vec2D:
     def __init__(self, x: float, y: float):
         self.x = x
         self.y = y
@@ -870,7 +887,7 @@ class Triangle2D:
 <p>\[\begin{bmatrix} 1 &amp;&amp; 0 &amp;&amp; 0 &amp;&amp; T_x \\ 0 &amp;&amp; 1 &amp;&amp; 0 &amp;&amp; T_y \\ 0 &amp;&amp; 0 &amp;&amp; 1 &amp;&amp; T_z \\ 0 &amp;&amp; 0 &amp;&amp; 0 &amp;&amp; 1 \end{bmatrix} \times \begin{bmatrix} x \\ y \\ z \\ 1 \end{bmatrix} = \begin{bmatrix} x + T_x \\ y + T_y \\ z + T_z \\ 1 \end{bmatrix}\]</p>
 <p>(We have to add a fourth element in order to make these matrices work)</p>
 <p>Nothing explains the concept better than a piece of code. Since all of the transformation matrices we use in this section are 4 by 4 matrices, let's define a <code>Matrix4x4</code> class for this use and add methods for creating different transformation matrices:</p>
-<pre><code class="language-python=">class Matrix4x4:
+<pre><code class="language-python">class Matrix4x4:
     def __init__(self, rows):
         self.rows = rows
 
@@ -940,7 +957,7 @@ R_z &amp;&amp; U_z &amp;&amp; F_z &amp;&amp; 0 \\
 <h2 id="3d-cube"><a class="header" href="#3d-cube">3D Cube</a></h2>
 <p>With the tools we created in the previous sections, we are now able to render a simple 3D cube. Each side of a cube is a square, and therefore consists of two triangles. We will be coloring each side of the cube with a unique color, so that sides are distinguishable with each other.</p>
 <p>First, we will need a data structure for storing 3D shapes. Our data structure will be storing the 3D triangles making that object. Let's create a Python class for this purpose and call it <code>Mesh</code>. We will also implement different static-methods generating Mesh objects for different 3D shapes. Let's start with a simple cube-builder:</p>
-<pre><code class="language-python=">class Mesh:
+<pre><code class="language-python">class Mesh:
     def __init__(self, trigs):
         self.trigs = trigs
 
@@ -1006,6 +1023,7 @@ R_z &amp;&amp; U_z &amp;&amp; F_z &amp;&amp; 0 \\
         <script src="book.js"></script>
 
         <!-- Custom JS scripts -->
+
 
 
     </div>

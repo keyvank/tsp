@@ -1,5 +1,5 @@
 <!DOCTYPE HTML>
-<html lang="en" class="light" dir="ltr">
+<html lang="en" class="light sidebar-visible" dir="ltr">
     <head>
         <!-- Book generated using mdBook -->
         <meta charset="UTF-8">
@@ -7,7 +7,7 @@
 
 
         <!-- Custom HTML head -->
-        
+
         <meta name="description" content="">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#ffffff">
@@ -24,28 +24,43 @@
         <link rel="stylesheet" href="fonts/fonts.css">
 
         <!-- Highlight.js Stylesheets -->
-        <link rel="stylesheet" href="highlight.css">
-        <link rel="stylesheet" href="tomorrow-night.css">
-        <link rel="stylesheet" href="ayu-highlight.css">
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
 
         <!-- Custom theme stylesheets -->
 
         <!-- MathJax -->
         <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
-    </head>
-    <body class="sidebar-visible no-js">
-    <div id="body-container">
-        <!-- Provide site root to javascript -->
-        <script>
-            var path_to_root = "";
-            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "navy" : "light";
-        </script>
 
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
         <!-- Work around some values being stored in localStorage wrapped in quotes -->
         <script>
             try {
-                var theme = localStorage.getItem('mdbook-theme');
-                var sidebar = localStorage.getItem('mdbook-sidebar');
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
 
                 if (theme.startsWith('"') && theme.endsWith('"')) {
                     localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
@@ -59,70 +74,51 @@
 
         <!-- Set the theme before any content is loaded, prevents flash -->
         <script>
-            var theme;
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
             try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
             if (theme === null || theme === undefined) { theme = default_theme; }
-            var html = document.querySelector('html');
+            const html = document.documentElement;
             html.classList.remove('light')
             html.classList.add(theme);
-            var body = document.querySelector('body');
-            body.classList.remove('no-js')
-            body.classList.add('js');
+            html.classList.add("js");
         </script>
 
         <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
 
         <!-- Hide / unhide sidebar before it is displayed -->
         <script>
-            var body = document.querySelector('body');
-            var sidebar = null;
-            var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
             if (document.body.clientWidth >= 1080) {
                 try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
                 sidebar = sidebar || 'visible';
             } else {
                 sidebar = 'hidden';
+                sidebar_toggle.checked = false;
             }
-            sidebar_toggle.checked = sidebar === 'visible';
-            body.classList.remove('sidebar-visible');
-            body.classList.add("sidebar-" + sidebar);
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
         </script>
 
         <nav id="sidebar" class="sidebar" aria-label="Table of contents">
-            <div class="sidebar-scrollbox">
-                <ol class="chapter"><li class="chapter-item expanded affix "><a href="0-preface.html">Intro</a></li><li class="chapter-item expanded "><a href="1-compute.html"><strong aria-hidden="true">1.</strong> Compute!</a></li><li class="chapter-item expanded "><a href="2-hear.html" class="active"><strong aria-hidden="true">2.</strong> Hear!</a></li><li class="chapter-item expanded "><a href="3-see.html"><strong aria-hidden="true">3.</strong> See!</a></li><li class="chapter-item expanded "><a href="4-think.html"><strong aria-hidden="true">4.</strong> Think!</a></li><li class="chapter-item expanded "><a href="5-trust.html"><strong aria-hidden="true">5.</strong> Trust!</a></li><li class="chapter-item expanded "><a href="6-fly.html"><strong aria-hidden="true">6.</strong> Fly!</a></li><li class="chapter-item expanded "><a href="7-unorganized.html"><strong aria-hidden="true">7.</strong> Unorganized</a></li><li class="chapter-item expanded "><a href="8-appendix-a.html"><strong aria-hidden="true">8.</strong> Appendix A</a></li></ol>
-            </div>
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
             <div id="sidebar-resize-handle" class="sidebar-resize-handle">
                 <div class="sidebar-resize-indicator"></div>
             </div>
         </nav>
 
-        <!-- Track and set sidebar scroll position -->
-        <script>
-            var sidebarScrollbox = document.querySelector('#sidebar .sidebar-scrollbox');
-            sidebarScrollbox.addEventListener('click', function(e) {
-                if (e.target.tagName === 'A') {
-                    sessionStorage.setItem('sidebar-scroll', sidebarScrollbox.scrollTop);
-                }
-            }, { passive: true });
-            var sidebarScrollTop = sessionStorage.getItem('sidebar-scroll');
-            sessionStorage.removeItem('sidebar-scroll');
-            if (sidebarScrollTop) {
-                // preserve sidebar scroll position when navigating via links within sidebar
-                sidebarScrollbox.scrollTop = sidebarScrollTop;
-            } else {
-                // scroll sidebar to current active section when navigating via "next/previous chapter" buttons
-                var activeSection = document.querySelector('#sidebar .active');
-                if (activeSection) {
-                    activeSection.scrollIntoView({ block: 'center' });
-                }
-            }
-        </script>
-
         <div id="page-wrapper" class="page-wrapper">
 
             <div class="page">
-                                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar-hover-placeholder"></div>
                 <div id="menu-bar" class="menu-bar sticky">
                     <div class="left-buttons">
                         <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
@@ -132,13 +128,14 @@
                             <i class="fa fa-paint-brush"></i>
                         </button>
                         <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
                             <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
                             <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
                             <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
                             <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
                             <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
                         </ul>
-                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
                             <i class="fa fa-search"></i>
                         </button>
                     </div>
@@ -155,7 +152,12 @@
 
                 <div id="search-wrapper" class="hidden">
                     <form id="searchbar-outer" class="searchbar-outer">
-                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
                     </form>
                     <div id="searchresults-outer" class="searchresults-outer hidden">
                         <div id="searchresults-header" class="searchresults-header"></div>
@@ -190,31 +192,37 @@
 </tbody></table>
 </div>
 <p>We used to refer to the human senses as the five main senses, but there are also less obvious types of sensory inputs. For example, there’s something like a gyroscope in your inner ear that allows you to sense rotation and movement through space. This is what lets you feel the acceleration of a car even when your eyes are closed. Similarly, different kinds of pain or bodily sensations can also be considered sensory inputs. The key point is that your brain’s neurons are not only connected to each other, but also to various peripheral systems. These peripherals enable you to function as a complete, integrated human system.</p>
-<p>Human brains need to communicate with each other to maximize their evolutionary goals, but they aren't directly wired together. (Imagine if they were actually connected by wires—an interesting question would be: would they then become a single brain? A single &quot;person&quot;?) So, what's the solution? How can a conscious piece of meat, trapped inside a hard skull, communicate with other brains?</p>
+<p>Human brains need to communicate with each other to maximize their evolutionary goals, but they aren't directly wired together. (Imagine if they were actually connected by wires—an interesting question would be: would they then become a single brain? A single "person"?) So, what's the solution? How can a conscious piece of meat, trapped inside a hard skull, communicate with other brains?</p>
 <p>Much like the regular computers in your home, human brains also have external auxiliary hardware connected to them, primarily designed to perceive input from other computers—or, in this case, other humans. The eyes, ears, nose, tongue, and skin are examples of input devices connected to the brain, allowing it to sense the effects of the external world.</p>
 <p>In addition, there are organs connected to the brain that enable it to produce various outputs or effects in the world. Some examples include generating sound, giving a smile, or even producing attractive scents for mating!</p>
 <p>The brain's internal language is the flow of electricity through dendrites and axons. Different parts of the brain communicate with each other via electrical signals. However, for a brain to connect with the external world and transmit data to another brain, a series of cause-and-effect conversions is required. Messages must be transformed into some other form of signal that can travel through the environment, and then be converted back into electrical signals upon reaching the receiving brain.</p>
 <p>Imagine you're designing a communication system for human-like creatures that allows them to exchange information through their environment. How would you do it? That's right—the most obvious method is sound: one creature produces vibrations (speech), and another perceives them (hearing). This process is what we know as speaking and listening.</p>
 <p>This chapter explores one of the most effective mediums of human communication: sound. Voices, music, and auditory signals have not only shaped human interaction, but also inspired the foundations of modern communication systems.</p>
-<p>Today, humans are no longer the only entities that can produce and perceive sound—computers can do it too! You hear digital sounds and voices every day, whether it's a song playing on your laptop, or the sound your phone makes when you press a key. Computers can generate sounds, and more impressively, they can also &quot;hear&quot; them. These sounds don't even have to be mechanical. Your computer, for instance, communicates with your Wi-Fi router using &quot;electromagnetic sounds.&quot;</p>
+<p>Today, humans are no longer the only entities that can produce and perceive sound—computers can do it too! You hear digital sounds and voices every day, whether it's a song playing on your laptop, or the sound your phone makes when you press a key. Computers can generate sounds, and more impressively, they can also "hear" them. These sounds don't even have to be mechanical. Your computer, for instance, communicates with your Wi-Fi router using "electromagnetic sounds."</p>
 <p>In fact, programming a computer to generate and interpret sound is one of the most exciting and creative things you can do as an engineer.</p>
 <p>We’ll begin by exploring the history of sound, starting with the earliest inventions that enabled us to record audio. The good news is that sound waves—the basic building blocks of any sound—can be generated quite easily by a computer. That’s because sound is, at its core, a mechanical disturbance that propagates through the air. There are many ways to convert alternating electrical signals in a wire into mechanical vibrations. And guess what kind of output computers are great at producing? Electrical signals! (Not all human senses are this easy to simulate—smell and taste, for example, are still challenging to reproduce with current technology.)</p>
 <p>Along the way, we’ll also take a brief detour into music theory. In fact, understanding music is a fun and intuitive way to start learning about sound. As you progress through this chapter, you’ll discover how you can compose a Beethoven symphony by writing a program that outputs nothing but numbers. Musical notes are like the LEGO pieces of our minds. Putting the right ones in the right order can influence human emotion—evoking sadness, joy, excitement, fear, wonder, and more. Learning how to create music will not only deepen your appreciation for sound, but also make you a better programmer. After all, programming is also about assembling the right pieces in the right sequence to create something meaningful.</p>
-<p>Once you’re comfortable generating sound, we’ll shift our focus to how a computer can &quot;hear.&quot; You’ll learn that a single sound can actually be a combination of many simpler, &quot;primitive&quot; sounds—and that we can break down complex audio into these basic components. Just like humans, computers can be trained to detect specific primitive sounds within a more complicated mix. We use this principle to build systems that allow computers to communicate with each other through sound.</p>
+<p>Once you’re comfortable generating sound, we’ll shift our focus to how a computer can "hear." You’ll learn that a single sound can actually be a combination of many simpler, "primitive" sounds—and that we can break down complex audio into these basic components. Just like humans, computers can be trained to detect specific primitive sounds within a more complicated mix. We use this principle to build systems that allow computers to communicate with each other through sound.</p>
 <h2 id="history-of-vibration"><a class="header" href="#history-of-vibration">History of vibration</a></h2>
 <p>Thomas Alva Edison—some people think of him as a villain who stole Tesla’s ideas. We're not here to judge. Regardless of the controversy, he was an inventor whose creations had a significant impact on history and inspired many. In this piece, I want to talk about one of his inventions that I personally find both primitive and impressive: the Phonograph (nowadays often referred to as the Gramophone), the first human invention capable of recording and replaying sound.</p>
 <p>Sound itself is the result of mechanical waves traveling through the air. In a vacuum, where air (the medium) is absent, sound cannot travel. Humans can produce sound because they have an organ—the larynx—that vibrates the air. These vibrations eventually reach the eardrums of another person, causing them to move in a specific pattern. To record and replay sound, we must capture these air movements and then recreate them in the same way. Phonographs offer a mechanical approach to this problem.</p>
 <p>Phonographs, as defined by Wikipedia, are devices that can record and reproduce sound. The idea behind them is both clever and elegant. Imagine a needle on a rotating disk. The needle is connected to something similar to a loudspeaker, which vibrates when someone speaks nearby. As the needle vibrates, it engraves grooves or varying depths into the disk. Over time, as the disk rotates, these grooves represent the air's movement—the sound—captured over that period.</p>
-<p>Here’s what makes the phonograph fascinating: after recording, you can place the needle back at the starting position and play it again. This time, instead of engraving, the needle follows the previously cut grooves, causing it to vibrate. This vibration transfers to the loudspeaker, which in turn vibrates the surrounding air. The air vibrations reach our eardrums, which convert the movement into electrical signals understood by our brain—and voilà, we hear the sound again. This reveals something profound: any arbitrary sound can be encoded as a stream of numbers. In the case of the phonograph, the &quot;numbers&quot; are the depths of the grooves engraved into the disk during the original recording.</p>
+<p>Here’s what makes the phonograph fascinating: after recording, you can place the needle back at the starting position and play it again. This time, instead of engraving, the needle follows the previously cut grooves, causing it to vibrate. This vibration transfers to the loudspeaker, which in turn vibrates the surrounding air. The air vibrations reach our eardrums, which convert the movement into electrical signals understood by our brain—and voilà, we hear the sound again. This reveals something profound: any arbitrary sound can be encoded as a stream of numbers. In the case of the phonograph, the "numbers" are the depths of the grooves engraved into the disk during the original recording.</p>
 <p>Phonographs were an early mechanical solution to the challenge of recording and replaying audio. Eventually, people learned to encode sound as electrical signals and invented electrical speakers, which could convert those signals back into air movement. The way an electric speaker works is surprisingly straightforward. It’s essentially an electromagnet—a magnet whose field is generated by electrical current flowing through a coil—placed near a permanent magnet attached to a flexible diaphragm. When electric current flows through the coil, the resulting magnetic field either attracts or repels the nearby magnet (depending on the voltage’s polarity), causing the diaphragm to move. When the current stops, the magnetic field disappears, and the diaphragm returns to its resting position. This is a direct conversion of electrical signals into mechanical vibrations—in other words, sound.</p>
-<p><img src="assets/speaker.png" alt="An electrical speaker is basically a magnetic plate which can be pulled and pushed given a voltage" /></p>
+<figure style="text-align: center">
+<img src="assets/speaker.png" alt="An electrical speaker is basically a magnetic plate which can be pulled and pushed given a voltage">
+<figcaption>An electrical speaker is basically a magnetic plate which can be pulled and pushed given a voltage</figcaption>
+</figure>
 <p>The system surprisingly works in reverse too! (Remember how a phonograph could both record and play music?) Vibrations in the air can cause the magnet—connected to the diaphragm—to move, which in turn induces an electrical current in the coil. Eureka! You can convert sound into a stream of voltages on one side, transmit it through a wire, and play it back on the other side. This is a very basic explanation of how a simple telephone works.</p>
 <p>One important detail is that the electrical current generated during recording is very weak and not strong enough to move the magnet and diaphragm on the receiving end. The solution is to amplify the signal along the way.</p>
 <p>A similar principle applies to phonographs. The vibration applied to the phonograph needle alone isn't strong enough to vibrate the surrounding air and produce audible sound. Instead, the vibration is routed to a mechanical loudspeaker, where it is somehow intensified before reaching our ears.</p>
 <p>(If you're curious about how the amplification process works, stay tuned for Chapter 6!)</p>
-<p><img src="assets/telephone.png" alt="When the person on left talks, the magnetic plane vibrates, the vibrations impose electrical current in the coil, which will traverse in the wire, and after being amplified, it causes the plate on the other side to vibrate" /></p>
+<figure style="text-align: center">
+<img src="assets/telephone.png" alt="When the person on left talks, the magnetic plane vibrates, the vibrations impose electrical current in the coil, which will traverse in the wire, and after being amplified, it causes the plate on the other side to vibrate">
+<figcaption>When the person on left talks, the magnetic plane vibrates, the vibrations impose electrical current in the coil, which will traverse in the wire, and after being amplified, it causes the plate on the other side to vibrate</figcaption>
+</figure>
 <p>When people speak, a neural process triggers a mechanical response—specifically, the vibration of the larynx. This vibration causes the surrounding air to vibrate as well, creating a wave that travels through the air and reaches the ears of others. In this way, neural activity in one brain leads to neural activity in another, effectively linking minds.</p>
-<p>This process forms the basis of a meta-computer we call &quot;society.&quot; Human communication acts like neural transistors, enabling the construction of complex systems—essentially large-scale cognitive networks—that are capable of doing remarkably sophisticated and sometimes unexpected things.</p>
+<p>This process forms the basis of a meta-computer we call "society." Human communication acts like neural transistors, enabling the construction of complex systems—essentially large-scale cognitive networks—that are capable of doing remarkably sophisticated and sometimes unexpected things.</p>
 <h2 id="selective-hearing"><a class="header" href="#selective-hearing">Selective hearing</a></h2>
 <p>We are now convinced that what we perceive as audio is nothing but a stream of intensities. This intensity can take different forms: mechanical (like the depth of the groove in a gramophone disk), electrical (alternating voltage in a wire), electromagnetic (a disturbance that can travel even through the vacuum of space), or simply a number in a computer. From now on, let's refer to these streams of intensities as signals.</p>
 <p>The main question is: why is something as simple as a signal—a single stream of alternating air pressure—such a perfect medium for humans (or even computers) to communicate with each other? The answer lies in our incredible ability to selectively focus on what’s important to us.</p>
@@ -237,17 +245,20 @@
 <p>The formal definition of a wave with frequency \(f\), is something like this:</p>
 <p>\(sin(2\pi ft)\)</p>
 <p>\(t\) is the variable of time in seconds, and \(f\) is the frequency. Plot this function and you'll see that the function oscillates between -1 and 1, for exactly \(f\) times during 1 second.</p>
-<p><img src="assets/sine.png" alt="sin(2.pi.5t) does 5 full cycles in 1 second" />{ width=250px }</p>
+<figure style="text-align: center">
+<img src="assets/sine.png" alt="sin(2.pi.5t) does 5 full cycles in 1 second" width="250">
+<figcaption>sin(2.pi.5t) does 5 full cycles in 1 second</figcaption>
+</figure>
 <p>Since \(t\) is a real number, there are infinite possible values for it (Even in a limited range like \([0,1]\)). We can't apply infinite different voltages to our magnetic plate in a finite time. A solution is to increase \(t\) with an fixed number, and take a <strong>sample</strong> out of the function. How fast we take samples from our function determines our <em><strong>sampling rate</strong></em>. A sampling rate of 100 means that we are taking 100 samples per second. In order to reach sampling rate of 100, we have to increase \(t\) by 0.001 everytime we take a new sample. The sampling rate should be high enough so that we are able to generate a wide range of frequencies, otherwise it'll become useless. A sampling-rate of around ~40000 is enough to be able to generate sounds that are hearable by a human.</p>
 <p>A very standard sampling-rate for sounds is 44100. <code>pacat</code> uses it by default too. The next step is to substitute the \(t\) variable with \(\frac{n}{44100}\) where \(n\) is the sample number: \(sin(2\pi f\frac{n}{44100})\), then we should just create a loop in which the value of \(n\) by 1 (Effectively causing the value of \(t\) increases by \(\frac{1}{44100}\))</p>
-<pre><code class="language-python=">import sys
+<pre><code class="language-python">import sys
 import struct
 import math
 
 
 # Send sound sample to stdout as a 16-bit signed integer
 def put(x):
-    sys.stdout.buffer.write(struct.pack(&quot;h&quot;, int(x * 32767)))
+    sys.stdout.buffer.write(struct.pack("h", int(x * 32767)))
 
 
 sample_rate = 44100  # Rate per second
@@ -280,7 +291,7 @@ for _ in range(sample_rate * length):
 <p>If you hear this function, you will actually notice that it consists of two sounds. Your brain can successfully decompose the output wave into two sounds, and this is amazing! The reason that you can recognize the 440Hz and 660Hz sound in the output of this script is the same reason you can hear your friend in a loud room full of noise, your brain is able to decouple sounds with different frequencies.</p>
 <h2 id="invent-your-sound-pallete"><a class="header" href="#invent-your-sound-pallete">Invent your sound pallete!</a></h2>
 <p>Now that we are able to generate sounds of different frequencies, I want you to do an experiment. Try generating frequencies that are of the form \(2^nf\). E.g. try hearing these frequencies: \(440, 880, 1760, 3520, \dots\)</p>
-<pre><code class="language-python=">def f(t):
+<pre><code class="language-python">def f(t):
     if t &lt; 1:
         return math.sin(t * 2 * math.pi * 440)
     elif t &lt; 2:
@@ -293,12 +304,12 @@ for _ in range(sample_rate * length):
 <p>In the code above, we are generating different frequencies through time. We start with 440Hz, and we double the frequency every 1 second.</p>
 <p>Hear them carefully, and then compare how they sound when their frequency is doubled. Try a different coefficient. Generate sounds that are of the form: \(1.5^nf\): \(440, 660, 990, 1485, \dots\)</p>
 <p>We can discover something very strange and important here. Sounds that are generated when the frequency is doubled each time, are very similar to each other (At least, to our brain). While in the second experiment, sounds seem to be different with each other. If the sounds that are generated in the first experiment are similar, then what makes them different?</p>
-<p>Let's try another experiment (This time without coding!). Play one of your favorite musics and try to sing on it. Try to sing on it with lower and higher pitches. Even though you have changed your voice, your singing still &quot;fits&quot; the song. By singing on a song with higher pitch, you are not actually shifting your frequency by some number, but you will actually multiplying it by a power of two. A man and woman with totally different frequency ranges can both sing on the same song, but both of the singings will &quot;fit&quot; on the song, as long as the frequencies are multiplies of powers of 2. I think it's now safe two say, frequencies that are doubled (Or halved) every time, have same feelings.</p>
+<p>Let's try another experiment (This time without coding!). Play one of your favorite musics and try to sing on it. Try to sing on it with lower and higher pitches. Even though you have changed your voice, your singing still "fits" the song. By singing on a song with higher pitch, you are not actually shifting your frequency by some number, but you will actually multiplying it by a power of two. A man and woman with totally different frequency ranges can both sing on the same song, but both of the singings will "fit" on the song, as long as the frequencies are multiplies of powers of 2. I think it's now safe two say, frequencies that are doubled (Or halved) every time, have same feelings.</p>
 <p>Let's start with 300Hz. We calculate powers of two multiplied by the base frequency. Here is what we get:</p>
 <p><code>..., 37.5Hz, 75Hz, 150Hz, 300Hz, 600Hz, 1200Hz, 2400Hz, ...</code></p>
-<p>Although there areLet's agree that they are all basically the same &quot;sound&quot;, and let's put a name on them. Let's call them <strong>sound number 1</strong> or S1.</p>
-<p>Whatever frequency we take from the range 300Hz-600Hz, there will also exist the corresponding &quot;same-feeling&quot; sound in ranges 75-150, 150-300, 600-1200, 1200-2400 and etc.</p>
-<p>Conversely, we can also conclude that any random frequncy have an corresponding &quot;same-feeling&quot; frequency in 300Hz-600Hz range. In order to find its same-feeling frequency, we just need to halve/double it, until it gets between 300Hz-600Hz. (E.g. let's start with 1500Hz, we halve it 2 times and we get 375Hz which exists in the range, so 375Hz is the equivalent same-feeling sound of 1500Hz). We know there are infinite number of frequencies between 300Hz-600Hz. A single S1 is not enough for creating beautiful pieces of music. We could only build Morse codes out of the single sounds! So let's discover and define other sounds in the same range.</p>
+<p>Although there areLet's agree that they are all basically the same "sound", and let's put a name on them. Let's call them <strong>sound number 1</strong> or S1.</p>
+<p>Whatever frequency we take from the range 300Hz-600Hz, there will also exist the corresponding "same-feeling" sound in ranges 75-150, 150-300, 600-1200, 1200-2400 and etc.</p>
+<p>Conversely, we can also conclude that any random frequncy have an corresponding "same-feeling" frequency in 300Hz-600Hz range. In order to find its same-feeling frequency, we just need to halve/double it, until it gets between 300Hz-600Hz. (E.g. let's start with 1500Hz, we halve it 2 times and we get 375Hz which exists in the range, so 375Hz is the equivalent same-feeling sound of 1500Hz). We know there are infinite number of frequencies between 300Hz-600Hz. A single S1 is not enough for creating beautiful pieces of music. We could only build Morse codes out of the single sounds! So let's discover and define other sounds in the same range.</p>
 <p>Imagine we define S2 as a sound that is in the middle of two S1s. Given that the self-feeling sounds are repeated in a loop, here is what we should expect:</p>
 <pre><code>S1 - 75Hz
 S2 - ?Hz
@@ -322,7 +333,7 @@ S2 - (600 + 1200)/2 = 900Hz
 S1 - 1200Hz
 </code></pre>
 <p>As you can see in the calculations, you can get other S2 sounds by multiplying/dividing any S2 sound by powers of 2, just like what happened with S1. So the derived S2 frequencies are all valid and all same in terms of their feelings.</p>
-<p>This is not the only way one can define the &quot;middle&quot; frequency here. Imagine instead of taking the average, we multiply the numbers, and take their square-root instead. This is called an &quot;multiplicative&quot; average, or a geometric mean (As opposed to an arithmetic-mean that we used in the first example):</p>
+<p>This is not the only way one can define the "middle" frequency here. Imagine instead of taking the average, we multiply the numbers, and take their square-root instead. This is called an "multiplicative" average, or a geometric mean (As opposed to an arithmetic-mean that we used in the first example):</p>
 <p>\(m=\sqrt{ab}\)</p>
 <p>We know that the frequencies are doubled in each iteration, so \(b=2a\). Substituting this in the equation we get: \(m=\sqrt{2a^2}=a\sqrt{2}\)</p>
 <pre><code>S1 - 75Hz
@@ -335,16 +346,19 @@ S1 - 600Hz
 S2 - 600 x sqrt(2) = 848.52Hz
 S1 - 1200Hz
 </code></pre>
-<p>As you can see, both of these definitions of &quot;middle&quot; give us valid sounds (By valid, I mean they are frequencies that are same-feeling), that indeed are in the middle of the S1 frequncies. The first definition of &quot;middle&quot; gives us numbers that have same arithmetic distance with the S1 frequencies (\(m-a=b-m\)), while in the second definition, the results are numbers that have same multiplicative distance with the S1 frequencies (\(\frac{m}{a}=\frac{b}{m}\)). Unfortunately, each of these defintions of middle is giving us different middle frequencies.</p>
-<p>So, the million dollar question is, which one is the more appropriate defintion of &quot;middle&quot; here?</p>
-<p>Let's look to those numbers again, this time without considering the middle frequencies. Take 3 consecutive S1s in a row. (E.g <code>300Hz 600Hz 1200Hz</code>). By definition, if we take 3 consecutive sounds, the second one is in the middle of the first and third sound. If we forget about our artificial middle frequencies and take a stream of S1s as our reference sounds, are the middle frequencies the artithmetic or the geometric mean of the other frequencies? </p>
+<p>As you can see, both of these definitions of "middle" give us valid sounds (By valid, I mean they are frequencies that are same-feeling), that indeed are in the middle of the S1 frequncies. The first definition of "middle" gives us numbers that have same arithmetic distance with the S1 frequencies (\(m-a=b-m\)), while in the second definition, the results are numbers that have same multiplicative distance with the S1 frequencies (\(\frac{m}{a}=\frac{b}{m}\)). Unfortunately, each of these defintions of middle is giving us different middle frequencies.</p>
+<p>So, the million dollar question is, which one is the more appropriate defintion of "middle" here?</p>
+<p>Let's look to those numbers again, this time without considering the middle frequencies. Take 3 consecutive S1s in a row. (E.g <code>300Hz 600Hz 1200Hz</code>). By definition, if we take 3 consecutive sounds, the second one is in the middle of the first and third sound. If we forget about our artificial middle frequencies and take a stream of S1s as our reference sounds, are the middle frequencies the artithmetic or the geometric mean of the other frequencies?</p>
 <p>Let's say our 3 consecutive sounds are \(2^ka\), \(2^{k+1}a\) and \(2^{k+2}a\). How can we calculate the middle frequency if we only had the values for the first and the third frequency? Let's try both artithmetic and geometric means.</p>
 <p>\(m_a=\frac{2^ka+2^{k+2}a}{2}=\frac{2^k(a+4a)}{2}=5\times 2^{k-1}a\)</p>
 <p>\(m_g=\sqrt{2^ka \times 2^{k+2}a}=2^{k+1}a\)</p>
-<p>Obviously, geometric mean is the natural definition of &quot;middle&quot; in a raw stream of S1 frequencies, so it makes a lot of sense to define middle as the geometric mean.</p>
+<p>Obviously, geometric mean is the natural definition of "middle" in a raw stream of S1 frequencies, so it makes a lot of sense to define middle as the geometric mean.</p>
 <p>Good to mention that another bug also happens when we try to define middle frequencies with arithmetic means. Although S2 resides in the middle of two S1s, S1s do not reside in the middle of S2s! \(\frac{112.5 + 225}{2} \neq 150\). This does not happen when we use geometric means: \(\sqrt{106.06 \times 212.13}=150\).</p>
 <p>Fortunately, we have been able to find a way to halve frequency ranges and create new same-feeling sounds out of them! But are 2 sounds enough for making a song? Well, we don't have to stop here. We can still find the middle of a S1 and a S2 and define a new S3 sound. The middle of the gap between an S2 and the next S1 can also define a new S4 sound. We can build infinitely many sounds just by halving the frequency gaps!</p>
-<p><img src="assets/pallete.png" alt="Musical notes are the colors of music!" />{width=250px}</p>
+<figure style="text-align: center">
+<img src="assets/pallete.png" alt="Musical notes are the colors of music!" width="250">
+<figcaption>Musical notes are the colors of music!</figcaption>
+</figure>
 <p>Enough explanation. Given that you now know how same-feeling sounds are derived, let's talk about the standard frequencies that are used in the music we hear everyday. Just like how we defined a base frequency S1 for deriving new sounds, music composers also defined a base frequency (That is 440Hz) and derived the other sounds out of it. They called their base frequency <strong>A</strong>, splitted the gap between two consecutive <strong>A</strong>s into 12 different sounds (Probably because 12 was big enough to make big variations of music and small enough so that the sounds remain distinguishable for human ears) and named the 11 other derived sounds as <code>A# B C C# D D# E F F# G G#</code>. How can you take 12 sounds out of a base frequency? New sounds can be derived by multiplying the previous sound by \(\sqrt[12]2 \simeq 1.05946\). Starting from \(A\) sound, if you do this 12 times, you get back to the next same-feeling A sound again, because \(\sqrt[12]2^{12}=2\).</p>
 <pre><code>A = 440Hz
 A# = 440 * 1.05946 = 466.16
@@ -364,7 +378,7 @@ A = 440 * 1.05946^12 = 440 * 2 = 880
 <h2 id="let-your-computer-sing"><a class="header" href="#let-your-computer-sing">Let your computer sing!</a></h2>
 <p>Now that we have our pallete of sounds ready, we may start playing simple pieces of melodies! A simple melody consists of musical notes that come, stay for some time and then fade away. There can also be times when no musical not is being played, silence itself is an ingredient of music.</p>
 <p>Defining the frequencies of musical notes as a list of constants may come handy in the next sections:</p>
-<pre><code class="language-python=">SILENCE = 0
+<pre><code class="language-python">SILENCE = 0
 A = 440           # La
 A_SHARP = 466.16
 B = 493.88        # Si
@@ -379,7 +393,7 @@ G = 783.99        # Sol
 G_SHARP = 830.61
 </code></pre>
 <p>We can have a chain of <code>if</code>s in order to play different notes at different times. Here is an example that goes through the musical notes in a C major scale (We'll have a quick look into the theory of music and scales soon):</p>
-<pre><code class="language-python="># Play Do, Re, Mi, Fa, Sol, La, Si!
+<pre><code class="language-python"># Play Do, Re, Mi, Fa, Sol, La, Si!
 def f(t):
     if t &lt; 0.2:
         f = C
@@ -401,7 +415,7 @@ def f(t):
 </code></pre>
 <p>Notice that we define <code>SILENCE</code> as a wave with frequency 0.</p>
 <p>Instead of defining a melody as a long list of <code>if</code>s, we may have a list of notes and calculate the index of the note that should be played in any given time by doing a division:</p>
-<pre><code class="language-python=">SONG = [C, D, E, F, G, A, B]
+<pre><code class="language-python">SONG = [C, D, E, F, G, A, B]
 
 def f(t):
     note_index = int(t / 0.5) % len(SONG)
@@ -409,11 +423,11 @@ def f(t):
     return math.sin(t * 2 * math.pi * f) if f else 0
 </code></pre>
 <p>We are now ready to synthesize our first melody: let's go ahead and play Twinkle Twinkle Little Star:</p>
-<pre><code class="language-python=">SONG = [C, C, G, G, A * 2, A * 2, G, SILENCE, F, F, E, E, D, D, C]
+<pre><code class="language-python">SONG = [C, C, G, G, A * 2, A * 2, G, SILENCE, F, F, E, E, D, D, C]
 </code></pre>
 <p>(Note: the reason we are multiplying <code>A</code> by two is that we want the version of <code>A</code> with higher pitch (Or the <code>A</code> note on the next <em><strong>octave</strong></em>), remember the same feeling sounds? We discussed that if you multiply a note by a power of two, you will get the same sound, but in a higher pitch, so effectively, <code>A * 2</code> is still <code>A</code>!)</p>
 <p>Ok, there is a small problem here, the subsequent notes which have same frequency are connecting together. <code>[C, C]</code> doesn't sound like two independent <code>C</code>s, but it sounds like a long-lasting <code>C</code>. Here is a quick solution:</p>
-<pre><code class="language-python=">DURATION = 0.5  # Seconds
+<pre><code class="language-python">DURATION = 0.5  # Seconds
 WIDTH = 0.8  # 80% of the note is filled with sound, the rest is silence
 
 def f(t):
@@ -432,21 +446,21 @@ def f(t):
 <p>Genders and electrical charges are not the only dualities in our universe. In fact, we have infinite concepts in our unverse that has duals. Good and bad, happiness and sadness, light and dark, love and hate, forward and backward, angel and devil, heaven and hell, or even zeros and ones in our computers, they are all examples of dualities.</p>
 <p>In many of these duals, one thing refers to the presence of something while the other things refers to the absence of that thing. In context of zeros and  ones, we can say one refers to existence of some quantity while zero defines absence of it.</p>
 <p>Duals are interestingly two sides of a single coin. A single side cannot exist alone: it can only have a meaning when the other side also exists. That holds true for all other duals. Happiness wouldn't exist if there wasn't any sadness. Positive numbers wouldn't exist if there weren't any negative numbers (If we didn't have negative numbers, our algebra would become bugos).</p>
-<p>You can see that many of these interesting phenomena emerge when we try to pull &quot;numbness&quot; from two sides and break it into into two <em><strong>meaninful pieces</strong></em>.</p>
+<p>You can see that many of these interesting phenomena emerge when we try to pull "numbness" from two sides and break it into into two <em><strong>meaninful pieces</strong></em>.</p>
 <p>Some of these halvenings are conceptual, meaning that they are not something emerged in our universe like protons and electrons, or women and men. And example is negative and positive numbers, or real and imaginary numbers. We can somehow argue that negative and positive numbers are things that exist even if our universe does not exist.</p>
 <p>And some of them are reflections of these conceptual Yin and Yangs. The fact that some living creatures have genders only emerged after millions of years of evolution. In fact many living creatures did not have genders and they split into two only after evolution decided to mimick duality, maybe because duality is good.</p>
 <p>You might wonder why I'm saying all this. Well, I thought thinking about duals could be a good starting point for understanding why melodies have feelings in themselves. Why do some of them bring joy, while the other bring sadness?</p>
 <h2 id="recipes-of-feelings"><a class="header" href="#recipes-of-feelings">Recipes of feelings!</a></h2>
 <p>Play these two frequency combos with your synthesizer, and think about how you feel about them. If you were supposed two attribute the happy/sad feelings to these sounds, how would you do it?</p>
 <p>The first one is a sound composed of three frequencies <code>A</code>, <code>C_SHARP</code>, and <code>E</code>, known as a A-major triad:</p>
-<pre><code class="language-python=">def f(t):
+<pre><code class="language-python">def f(t):
     a = math.sin(t * 2 * math.pi * A) * 0.33
     c_sharp = math.sin(t * 2 * math.pi * C_SHARP) * 0.33
     e = math.sin(t * 2 * math.pi * E) * 0.33
     return a + c_sharp + e
 </code></pre>
 <p>The second one is a sound composed of three frequencies <code>A</code>, <code>C</code>, and <code>E</code>, known as a A-minor triad:</p>
-<pre><code class="language-python=">def f(t):
+<pre><code class="language-python">def f(t):
     a = math.sin(t * 2 * math.pi * A) * 0.33
     c = math.sin(t * 2 * math.pi * C) * 0.33
     e = math.sin(t * 2 * math.pi * E) * 0.33
@@ -454,7 +468,7 @@ def f(t):
 </code></pre>
 <p>Most probably, you will percieve joy when listening to the A-major sound, while feeling confusion and sadness when listening to the A-minor sound. The reason we attribute feelings to musical patterns like these are merely cultural! Music has somehow become an international language among humans, since there are very few nations/tribes in the world who will percieve minor patterns as happy and major patterns as sad. This simple duality (That is somehow made-up by humans!) is one of the most important foundations of what we today know as music!</p>
 <p>Sequences may have minor/major feelings too. Play these two sequences of notes and think about how you feel about them:</p>
-<pre><code class="language-python=">A_MAJOR = [A, B, C_SHARP, D, E, F_SHARP, G_SHARP]
+<pre><code class="language-python">A_MAJOR = [A, B, C_SHARP, D, E, F_SHARP, G_SHARP]
 A_MINOR = [A, B, C, D, E, F, G]
 </code></pre>
 <p>Just like the frequency combos, it's very probable that you'll find the <code>A_MAJOR</code> sequence happy and confident, while the <code>A_MINOR</code> one has a bit of confusion and probably sadness.</p>
@@ -462,9 +476,9 @@ A_MINOR = [A, B, C, D, E, F, G]
 <pre><code>A_MINOR_HARMONIC = [A, B, C, D, E, F, G_SHARP]
 A_MINOR_MELODIC = [A, B, C, D, E, F_SHARP, G_SHARP]
 </code></pre>
-<p>The feelings of both of them are very similar to the <code>A_MINOR</code> sequence, but they have even more confusion, one might even say that these sequences have some kind of &quot;magical&quot; feelings.</p>
+<p>The feelings of both of them are very similar to the <code>A_MINOR</code> sequence, but they have even more confusion, one might even say that these sequences have some kind of "magical" feelings.</p>
 <p>You can keep going and expanding the sequences by appending the same notes that are in the next octaves. It's easier to catch the feelings of the sequences this way:</p>
-<pre><code class="language-python=">def next_octave(m):
+<pre><code class="language-python">def next_octave(m):
     return [n * 2 for n in m]
 
 
@@ -473,9 +487,9 @@ SONG += next_octave(A_MINOR_MELODIC)
 SONG += next_octave(next_octave(A_MINOR_MELODIC))
 </code></pre>
 <p>Now, think of these note not as sequences, but as ingredients which you can use for making melodies. Choose a sequence and cook a melody by picking notes only from that sequence. You will have a melody which can have a happy, sad, confusing or even a more complicated feeling! These sequences, or note-ingredients are what is called by musicians as <em><strong>musical scales</strong></em>. We just explored A-major and A-minor scales.</p>
-<p>Now tell me, what is the musical scale of the Twinkle Twinkle Little Star melody we synthesized earlier? Wrong! Although the musical notes that are used in this song are the notes of the A-minor scale, it has a happy feeling, it has a &quot;major&quot; feeling! So what has happened?</p>
+<p>Now tell me, what is the musical scale of the Twinkle Twinkle Little Star melody we synthesized earlier? Wrong! Although the musical notes that are used in this song are the notes of the A-minor scale, it has a happy feeling, it has a "major" feeling! So what has happened?</p>
 <p>To understand what is happening, let's first play the expanded version of A-minor scale again, but this time, we'll cut the first two notes in the resulting sequence:</p>
-<pre><code class="language-python=">A_MINOR = [A, B, C, D, E, F, G]
+<pre><code class="language-python">A_MINOR = [A, B, C, D, E, F, G]
 SONG = A_MINOR
 SONG += next_octave(A_MINOR)
 SONG += next_octave(next_octave(A_MINOR))
@@ -483,10 +497,10 @@ SONG = SONG[2:]
 </code></pre>
 <p>Weird, it seems like that the location of the sequence from which we start our sequence has strong effects in the way the melody feels!</p>
 <p>The truth is, the resulting sound is not in the A-minor scale anymore. Although it has a major feeling, it's not an A-major (You can compare them). It is a C-major!</p>
-<pre><code class="language-python=">C_MAJOR = [C, D, E, F, G, A * 2, B * 2]
+<pre><code class="language-python">C_MAJOR = [C, D, E, F, G, A * 2, B * 2]
 </code></pre>
 <p>What is pattern that makes <code>A_MAJOR</code> and <code>C_MAJOR</code> have same feelings, although using different notes? The truth lies in that ratio the frequecy is increasing!</p>
-<pre><code class="language-python=">def ratios(song):
+<pre><code class="language-python">def ratios(song):
     res = []
     curr = song[0]
     for i in range(1, len(song)):
@@ -502,7 +516,7 @@ print(ratios(C_MAJOR))
 </code></pre>
 <p>The resulting lists are both equal, this means that the notes themselves are not important, but the way the frequencies are increasing is what makes these sequences to have special feelings.</p>
 <p>We can have functions that can make minor/major scales for us:</p>
-<pre><code class="language-python=">HALF_STEP = math.pow(2, 1 / 12)
+<pre><code class="language-python">HALF_STEP = math.pow(2, 1 / 12)
 WHOLE_STEP = HALF_STEP * HALF_STEP
 
 def apply_scale(starting_note, scale):
@@ -528,10 +542,10 @@ def major(starting_note):
 <p>Now you can make musical scales on the fly!</p>
 <h2 id="chords"><a class="header" href="#chords">Chords</a></h2>
 <p>Our ears are wonderful. They can distinguish between different frequencies and notes, even when they are mixed up with each other. It might be worth noting that this isn't true for our eyes. Our eyes can't distinguish between the yellow color, and the mixture of red and green colors! (Yes, they are different, and this unfortunate fact isn't that bad: it has made it much easier for us to build color display! More on this in the next chapter)</p>
-<p>So if the ears are able to make sense of &quot;frequency mixtures&quot;, why not trying to bake new sounds by mixing different frequencies with each other? It'll be like mixing different colors with each other and making new colors!</p>
-<p>In the world of music, these mixtures are often referred as &quot;chords&quot;. Chords are simply just mixtures of different notes that exist in a certain musical scale. Musicians have found ways to make up chords that feel nice and good. Let's explore a few of them. I would like to start with <em>triads</em> (We already explored the A-major and A-minor triads if you remember): these are chords that are made of 3 different notes. Just like how we categorize musical scales as majors and minors, some triad chords are also categorized in this way too.</p>
+<p>So if the ears are able to make sense of "frequency mixtures", why not trying to bake new sounds by mixing different frequencies with each other? It'll be like mixing different colors with each other and making new colors!</p>
+<p>In the world of music, these mixtures are often referred as "chords". Chords are simply just mixtures of different notes that exist in a certain musical scale. Musicians have found ways to make up chords that feel nice and good. Let's explore a few of them. I would like to start with <em>triads</em> (We already explored the A-major and A-minor triads if you remember): these are chords that are made of 3 different notes. Just like how we categorize musical scales as majors and minors, some triad chords are also categorized in this way too.</p>
 <p>Given a starting note, here are some of the triads you can make:</p>
-<pre><code class="language-python=">def major_triad(root):
+<pre><code class="language-python">def major_triad(root):
     return [root, root * (HALF_STEP ** 4), root * (HALF_STEP ** 7)]
 
 def minor_triad(root):
@@ -544,7 +558,7 @@ def augmented_triad(root):
     return [root, root * (HALF_STEP ** 4), root * (HALF_STEP ** 8)]
 </code></pre>
 <p>As you expect, minor and major triads have sad and happy feelings, but we have two new patterns here too: diminished and augmented triads somehow sound mysterious, disturbing and some people say melancholic!</p>
-<p>Now, you may want to use chords in your music to go above building pure melodies. Not all chords are going to &quot;fit&quot; to the musical-scale your are using in your music! Here is how you can make triads that will sound nice and fit your music: start with a root note in the scale, and also pick the third and fifth notes. E.g in scale of A-major, here are the triads you can use:</p>
+<p>Now, you may want to use chords in your music to go above building pure melodies. Not all chords are going to "fit" to the musical-scale your are using in your music! Here is how you can make triads that will sound nice and fit your music: start with a root note in the scale, and also pick the third and fifth notes. E.g in scale of A-major, here are the triads you can use:</p>
 <ul>
 <li><strong>A</strong> B <strong>C#</strong> D <strong>E</strong> F# G#</li>
 <li>A <strong>B</strong> C# <strong>D</strong> E <strong>F#</strong> G#</li>
@@ -555,7 +569,7 @@ def augmented_triad(root):
 <li>A B C# D E F# <strong>G#</strong> A <strong>B</strong> C# <strong>D</strong></li>
 </ul>
 <p>Let's automate this and write a function that can generate the triad chords of a given scale for us on the fly:</p>
-<pre><code class="language-python=">def triads(scale):
+<pre><code class="language-python">def triads(scale):
     # The scale is repeated twice to avoid overflows!
     notes = scale + next_octave(scale)
     res = []
@@ -565,13 +579,13 @@ def augmented_triad(root):
 </code></pre>
 <p>[POINTER]</p>
 <p>Sometimes we already have a note in a given scale, and we just want to extract the corresponding triad of it:</p>
-<pre><code class="language-python=">def triad_of(note, scale):
+<pre><code class="language-python">def triad_of(note, scale):
     scale = scale + next_octave(scale)
     i = scale.index(note)
     return [scale[i], scale[i+2], scale[i+4]]
 </code></pre>
 <p>Now let's substitute the notes in the Twinkle Twinkle Little Star with their corresponding triads, and play the triad notes simultanously on every note. We'll define a new function <code>combo</code> to make it easier for us to play a note-combination given a list of frequencies:</p>
-<pre><code class="language-python=">def combo(t, freqs):
+<pre><code class="language-python">def combo(t, freqs):
     return sum([
         math.sin(t * 2 * math.pi * f) for f in freqs
     ]) / len(freqs)
@@ -609,33 +623,33 @@ def f(t):
 </li>
 </ol>
 <p>Here is a function that accepts a RTTTL script and returns a list of notes:</p>
-<pre><code class="language-python=">def parse_rtttl(rtttl: str):
+<pre><code class="language-python">def parse_rtttl(rtttl: str):
     NOTES = {
-        &quot;p&quot;: 0,
-        &quot;a&quot;: A,
-        &quot;a#&quot;: A_SHARP,
-        &quot;b&quot;: B,
-        &quot;c&quot;: C,
-        &quot;c#&quot;: C_SHARP,
-        &quot;d&quot;: D,
-        &quot;d#&quot;: D_SHARP,
-        &quot;e&quot;: E,
-        &quot;f&quot;: F,
-        &quot;f#&quot;: F_SHARP,
-        &quot;g&quot;: G,
-        &quot;g#&quot;: G_SHARP,
+        "p": 0,
+        "a": A,
+        "a#": A_SHARP,
+        "b": B,
+        "c": C,
+        "c#": C_SHARP,
+        "d": D,
+        "d#": D_SHARP,
+        "e": E,
+        "f": F,
+        "f#": F_SHARP,
+        "g": G,
+        "g#": G_SHARP,
     }
-    name, params, body = tuple(rtttl.split(&quot;:&quot;))
-    params = {p.split(&quot;=&quot;)[0]: int(p.split(&quot;=&quot;)[1]) for p in params.split(&quot;,&quot;)}
-    notes = body.split(&quot;,&quot;)
+    name, params, body = tuple(rtttl.split(":"))
+    params = {p.split("=")[0]: int(p.split("=")[1]) for p in params.split(",")}
+    notes = body.split(",")
     res = []
     for note in notes:
         dur, name, dotted, oct = re.match(
-            r&quot;(\d*)([a-gA-GpP#]{1,2})(\.?)(\d*)&quot;, note
+            r"(\d*)([a-gA-GpP#]{1,2})(\.?)(\d*)", note
         ).groups()
         freq = NOTES[name]
-        dur = int(dur) if dur else params[&quot;d&quot;]
-        oct = int(oct) if oct else params[&quot;o&quot;]
+        dur = int(dur) if dur else params["d"]
+        oct = int(oct) if oct else params["o"]
         if dotted:
             dur += dur // 2
         res.append((freq, dur))
@@ -650,7 +664,7 @@ Gadget:d=16,o=5,b=50:32d#,32f,32f#,32g#,a#,f#,a,f,g#,f#,32d#,32f,32f#,32g#,a#,d#
 <p>It's not easy to generate a piano sound using pure sine frequencies, but there are other ways we can oscillate a loud-speaker, letting us to get more creative and generate sounds that are more interesting and weird.</p>
 <p>As an example, imagine sharp jumpings to -1 and +1 instead of smoothly going up and down like a sine wave. This will make a square wave that feels very differently. Square-waves have vintage feeling, since the game consoles back then didn't have speakers with enough precision for generating sound with needing smoother movement of the speaker's magnetic plate. All they could do was to sharply pull and push the magnetic plate!</p>
 <h2 id="sounds-as-gates"><a class="header" href="#sounds-as-gates">Sounds as gates</a></h2>
-<p>Engineering is all about making new things, by gluing already existing things together. When synthesizing a sound, the &quot;things&quot; that are being glued together are math functions that produce intensity samples given time. Let's call these functions <em><strong>samplers</strong></em>. </p>
+<p>Engineering is all about making new things, by gluing already existing things together. When synthesizing a sound, the "things" that are being glued together are math functions that produce intensity samples given time. Let's call these functions <em><strong>samplers</strong></em>.</p>
 <p>So far, we have been putting all of the sound sampling logic inside a single <code>f</code> function. In case <code>f</code> was simply generating a sine wave, any change on the frequency of the wave would need direct changes in the definition of the <code>f</code> function. A nicer, more engineer-friendly (!) approach would be to define some <em><strong>primitive samplers</strong></em> and provide toolings for combining them together and making new samplers (Like chapter 1, where we defined transistors as primitive elements and started building logic gates and more complex circuits on top of them). In case of producing sound samples, periodic functions like sine-wave generators are basic enough to be considered <em><strong>primitive</strong></em>. Since these functions are kind of oscillating your speaker, we call them <em><strong>oscillators</strong></em>!</p>
 <p>Unfortunately there isn't a single sine-wave oscillator since sine-wave oscillators with different frequencies are different and thus sound different. Creating a new function for each of the frequencies is neither practical nor smart, so, thanks to Python we are able to define a function that is able to get a frequency as an input and return a sampler function as its output!</p>
 <p>As an example, here is a sampler-creator function that accepts a frequency as its input and returns a sine-wave sampler as its output:</p>
@@ -661,9 +675,12 @@ def Sine(freq):
         return math.sin(2 * math.pi * freq * t)
     return out
 </code></pre>
-<p><img src="assets/sinewave.png" alt="Sine wave with frequency 3.0" />{ width=250px }</p>
+<figure style="text-align: center">
+<img src="assets/sinewave.png" alt="Sine wave with frequency 3.0" width="250">
+<figcaption>Sine wave with frequency 3.0</figcaption>
+</figure>
 <p>Now, <code>f</code> can be defined by the output of an oscillator like <code>Sine</code>:</p>
-<pre><code class="language-python=">f = Sine(440.0)
+<pre><code class="language-python">f = Sine(440.0)
 </code></pre>
 <p>See how better it looks? Here are some other forms you can oscillate a speaker. Try hearing them all!</p>
 <p><em><strong>Square</strong></em></p>
@@ -677,42 +694,51 @@ def Square(freq):
             return -1
     return out
 </code></pre>
-<p><img src="assets/squarewave.png" alt="Square wave with frequency 3.0" />{ width=250px }</p>
+<figure style="text-align: center">
+<img src="assets/squarewave.png" alt="Square wave with frequency 3.0" width="250">
+<figcaption>Square wave with frequency 3.0</figcaption>
+</figure>
 <p><em><strong>Sawtooth</strong></em></p>
 <pre><code class="language-python">def Sawtooth(freq):
     def out(t):
         return 2*(t*freq - math.floor(1/2 + t*freq))
     return out
 </code></pre>
-<p><img src="assets/sawtoothwave.png" alt="Sawtooth wave with frequency 3.0" />{ width=250px }</p>
+<figure style="text-align: center">
+<img src="assets/sawtoothwave.png" alt="Sawtooth wave with frequency 3.0" width="250">
+<figcaption>Sawtooth wave with frequency 3.0</figcaption>
+</figure>
 <p><em><strong>Triangle</strong></em></p>
 <pre><code class="language-python">def Triangle(freq):
     def out(t):
         return 2*abs(t*freq - math.floor(1/2 + t*freq))
     return out
 </code></pre>
-<p><img src="assets/triangularwave.png" alt="Triangular wave with frequency 3.0" />{ width=250px }</p>
+<figure style="text-align: center">
+<img src="assets/triangularwave.png" alt="Triangular wave with frequency 3.0" width="250">
+<figcaption>Triangular wave with frequency 3.0</figcaption>
+</figure>
 <h3 id="the-gates"><a class="header" href="#the-gates">The gates</a></h3>
 <p>In our model of a synthesizer, we assumed that there are some set of <em><strong>primitive</strong></em> samplers, which we can pick as a starting point for building more complicated samplers, thus now we kind of need sampler generators which will accept other samplers as their input. Let's start with a simple example: imagine we want to synthesize a sine wave which has a lower volume compared to the original <code>Sine</code> sampler. We can either create a completely new sampler like <code>LowVolumeSine</code>, or create a general-purpose volume-decaying sampler named <code>Gain</code>, which will accept a sampler as input and returns a new one in which the samples are scaled by some constant:</p>
-<pre><code class="language-python=">def Gain(inp, s):
+<pre><code class="language-python">def Gain(inp, s):
     def out(t):
         return inp(t) * s
     return out
 </code></pre>
 <p>Now, if we want to hear <code>Sine(440.0)</code> with 50% of volume, we would only need to pass it to the <code>Gain</code> sampler like this:</p>
-<pre><code class="language-python=">f = Gain(Sine(440.0), 0.5)
+<pre><code class="language-python">f = Gain(Sine(440.0), 0.5)
 </code></pre>
 <p>Another interesting example would be to get a sampler and apply a coefficient to its input:</p>
-<pre><code class="language-python=">def Speed(inp, s):
+<pre><code class="language-python">def Speed(inp, s):
     def out(t):
         return inp(t * s)
     return out
 </code></pre>
 <p>The following sampler will sound like a 880Hz sound wave, becase we are sampling x2 faster!</p>
-<pre><code class="language-python=">f = Speed(Sine(440.0), 2)
+<pre><code class="language-python">f = Speed(Sine(440.0), 2)
 </code></pre>
 <p>When composing a melody, we had to make the notes to stay only for a limited time. Such behavior can be described with a sampler! The mask sampler will get a input sampler, and only allows the first <code>dur</code> seconds to pass!</p>
-<pre><code class="language-python=">def Mask(inp, dur):
+<pre><code class="language-python">def Mask(inp, dur):
     def out(t):
         if t &gt;= 0 and t &lt;= dur:
             return inp(t)
@@ -721,13 +747,13 @@ def Square(freq):
     return out
 </code></pre>
 <p>You can also shift a sampler in time:</p>
-<pre><code class="language-python=">def Delay(inp, delay):
+<pre><code class="language-python">def Delay(inp, delay):
     def out(t):
         return inp(t - delay)
     return out
 </code></pre>
 <p>The <code>Delay</code> and <code>Mask</code> samplers together can allow you to play a specific sampler, for a limited time, starting at a specific time. The given sampler will start playing a 440Hz sine wave at 5.0s and end in 6.0s.</p>
-<pre><code class="language-python=">f = Delay(Mask(Sine(440.0), 1), 5)
+<pre><code class="language-python">f = Delay(Mask(Sine(440.0), 1), 5)
 </code></pre>
 <p>Just like the multi-input logical gates we explored in the first chapter, you may also compose a new sampler by combining more than a single sampler. This is where the magic slowly starts to show itself!</p>
 <pre><code class="language-python">def Compose(samplers):
@@ -749,7 +775,10 @@ def Square(freq):
 <p>Hearing all these compositions of different oscillators, you may still notice that the sounds are far from being pleasant to your ears, and one of the main reasons is that the intensity of those sounds is constant in time, while in real-world, a note gets loud with a delay, and will smoothly lose its intensity as time passes. One way we can bring such effect in our simulation is to actually manipulate the volume of our oscillator through time.</p>
 <p>One of those methods, known as ADSR (Attack, Delay, Sustain, Release), assumes that a musical note starts with a volume of 0, quickly reaches its peak volume and then quickly gets down to relatively quieter volume, stays there for a longer time and then starts decreasing its intensity until it reaches zero.</p>
 <p>These timings might be different for different instruments, and they do not neccessarrily change linearly. For the sake of simplicity, we will assume the changes all happen in a linear fashion. Here is a graph:</p>
-<p><img src="assets/adsr.png" alt="Example of an ADSR where Attack=0.1s Decay=0.3s Sustain=0.5s Release=0.1s" />{ width=250px }</p>
+<figure style="text-align: center">
+<img src="assets/adsr.png" alt="Example of an ADSR where Attack=0.1s Decay=0.3s Sustain=0.5s Release=0.1s" width="250">
+<figcaption>Example of an ADSR where Attack=0.1s Decay=0.3s Sustain=0.5s Release=0.1s</figcaption>
+</figure>
 <p>Fortunately, applying an ADSR effect is as simple as multiplying the ADSR function with the oscillator function!</p>
 <pre><code class="language-python">def Adsr(sampler, a_dur, d_dur, s_dur, r_dur, a_level, s_level):
     def f(t):
@@ -777,7 +806,7 @@ def Square(freq):
 <li><code>o</code> followed by a number, selects the octave.</li>
 <li><code>&gt;</code>, <code>&lt;</code> used for going to the next/previous octave.</li>
 <li><code>l</code> sets the default duration for note, as a fraction of the whole note. E.g <code>l8</code> sets the default duration to 1/8 of a whole note.</li>
-<li><code>v</code> follewed by a number, sets the volume of the instrument. </li>
+<li><code>v</code> follewed by a number, sets the volume of the instrument.</li>
 <li><code>t</code> followed by a number, sets the tempo in beats per minute.</li>
 </ul>
 <p>A MML music may be composed of several lines of melodies which should be played all at the same time. These lines of melodies are separated using <code>&amp;</code>.</p>
@@ -819,14 +848,14 @@ def ComposeMML(mml, instrument):
 <h2 id="electromagnetism"><a class="header" href="#electromagnetism">Electromagnetism</a></h2>
 <p>Sounds are the result of vibrating air propagating through space. Sound is a kind of wave. When you disturb a still water from some point, the disturbance will start propagating from that point. A cause on a point will have effects on points far from the original point. Just like water (Or any other liquid), waves can be propagated through gases too. Waves are a very important mean of communication. Humans mainly use sound waves for communication. They disturb the air by vibrating their larynx, and the diturbance will propagate in air until it reaches the ears of the listener. Computers can communicate through sound too. Using what you have learnt so far, you can write programs that can encode data as sound and send it through the air to another computer.</p>
 <p>Since the sounds we make are propagated through air, without air, we won't able to speak with each other. If you put two people in a vacum space, all they'll see is their friend's lips moving without hearing anything! That's why astronomers communicate through walkie-talkies with each other!</p>
-<p>World is a strange place, besides particles and materials, there are non-mechanical things too. Even wondered what prevents two magnets with same poles to get close to each other? If you try to get them close, you'll feel there is &quot;something&quot; in between them, but there actually is nothing. It turns out that moving that &quot;thing&quot; (As the result of moving the magnet), can disturb the area around it too, just like when you move inside water.</p>
-<p>Here's another way to think about it: Imagine your entire body is floating in the water in a swimming pool. Assume that the water is completely still, and it will remain so as long as you also remain still and don't move any part of your body. A very slight movement of your hand will create a disturbance in the water (in this case, the water represents the context). Your hand's disturbance will start propagating and reach all parts of the pool. The effect is not immediate, and it will take some time for the motion to reach other areas of the pool. If you start vibrating your hand with some frequency, you will soon see that a slighter vibration (with the same frequency) will begin happening in other parts of the water. The farther the destination point, the more time it takes for the motion to reach, and the less powerful the vibration will be. The very same thing happens in the air. We are all floating in a pool of air, and any movement in the air will have effects on the way air moves. That's why we can communicate with each other. In this case, the context is &quot;air.&quot;</p>
+<p>World is a strange place, besides particles and materials, there are non-mechanical things too. Even wondered what prevents two magnets with same poles to get close to each other? If you try to get them close, you'll feel there is "something" in between them, but there actually is nothing. It turns out that moving that "thing" (As the result of moving the magnet), can disturb the area around it too, just like when you move inside water.</p>
+<p>Here's another way to think about it: Imagine your entire body is floating in the water in a swimming pool. Assume that the water is completely still, and it will remain so as long as you also remain still and don't move any part of your body. A very slight movement of your hand will create a disturbance in the water (in this case, the water represents the context). Your hand's disturbance will start propagating and reach all parts of the pool. The effect is not immediate, and it will take some time for the motion to reach other areas of the pool. If you start vibrating your hand with some frequency, you will soon see that a slighter vibration (with the same frequency) will begin happening in other parts of the water. The farther the destination point, the more time it takes for the motion to reach, and the less powerful the vibration will be. The very same thing happens in the air. We are all floating in a pool of air, and any movement in the air will have effects on the way air moves. That's why we can communicate with each other. In this case, the context is "air."</p>
 <p>Now, there exists a more unusual kind of context in which waves can occur. We can assume that space is filled with some kind of unknown matter that gets distorted when magnets/electrons move through it. This is the context where electromagnetic waves can propagate. This is the context which our cell-phones, wireless networks, gps satellites, remote controls communicate through. The disturbances in this medium are propagates with speed of light, and that’s one of the reasons why we building our computers to communicate through sounds ( which propagate through air, with a speed of 300ms, a lot less than the speed of light)</p>
 <p>Metals are also isolated environments in which certain kind of waves can propagate. Imagine having two wires, connected to a power source with a voltage of 5V. Assume we slowly decrease the voltage to 0. The fact is, the effect is not immediate, and the decrease in voltage will reach the end of the wire with some delay!</p>
 <p>Einstein claimed that there can’t be anything faster than light [TODO]</p>
 <p>If you even remove the sun from the solar system, the earth will keep orbiting around the missing sun for about 7 minutes, [TODO]</p>
 <p>Heinrich Hertz, the German physicist, was the first to prove the existence of electromagnetic waves (that's why the unit of frequency is Hertz). James Clerk Maxwell (we'll learn more about his work in the next chapters) predicted the existence of such waves even before Hertz. However, Hertz was the first to show that they truly exist. He accomplished this by capturing the transmitted waves through an antenna he built himself. It's amusing to know that Hertz believed his invention was worthless and had no use, as he said:</p>
-<p>&quot;It's of no use whatsoever... this is just an experiment that proves Maestro Maxwell was right—we have these mysterious electromagnetic waves that we cannot see with the naked eye. But they are there.&quot;</p>
+<p>"It's of no use whatsoever... this is just an experiment that proves Maestro Maxwell was right—we have these mysterious electromagnetic waves that we cannot see with the naked eye. But they are there."</p>
 <p>It's challenging to imagine our world nowadays without his invention. Hertz's story is a good example that demonstrates the potential and impact of studying seemingly useless science in our lives.</p>
 <p>Hertz's transmitter and antenna were straightforward, and you can build one yourself if you're curious enough.</p>
 <p>Although your computer can generate electromagnetic waves in specific frequency ranges (such as WiFi and Bluetooth), unfortunately, it's not possible to generate arbitrary electromagnetic waves. I always wished there was a way to generate electromagnetic waves by putting wave samples on a wave generator hardware (just like what we do with audio). There are good reasons why manufacturers have not included hardware for that in your computer. If you could generate arbitrary waves, you could interfere with many government-controlled facilities, including national television and radio.</p>
@@ -834,9 +863,12 @@ def ComposeMML(mml, instrument):
 <p>Studying waves and how you can utilize them to connect people together is a fascinating topic in both computer and electrical engineering. As I always say, experimenting is the best way to learn. So, throughout the next sections, we are going to experiment with waves using an easy-to-generate kind of wave. We know that it's not possible to generate electromagnetic waves with your computer, and we have also seen how easy it is to generate sound waves. Therefore, we will stick to sound waves and try to transfer different kinds of data between computers through sounds!</p>
 <h2 id="distribute-sound-radio-stations"><a class="header" href="#distribute-sound-radio-stations">Distribute sound, radio stations</a></h2>
 <p>Sound is the primary medium of communication for humans, but unfortunately, speaking becomes ineffective when your audience is far away, and the reason is that sound waves lose energy as they propagate in the space.
-The world was a very different place before the invention of telecommunication technologies. The only way you could communicate with your beloved ones (Who were far away), was to send them physical letters. In the best case, your letter could be delivered in the time it took to transfer a physical object from you to your destination (Which was not very fast obviously). There are faster things in universe by which you can transfer messages of course, light is an example. Lights are also waves, just like sounds, but unfortunately we can't &quot;hear&quot; electromagnetic waves, so we can't use them directly, as a medium of &quot;verbal&quot; communication. We can try to design an intermediary language for translating sentences to visual effects and vice versa. The simplest example of such protocol, is some coding technique known as Morse codes.</p>
+The world was a very different place before the invention of telecommunication technologies. The only way you could communicate with your beloved ones (Who were far away), was to send them physical letters. In the best case, your letter could be delivered in the time it took to transfer a physical object from you to your destination (Which was not very fast obviously). There are faster things in universe by which you can transfer messages of course, light is an example. Lights are also waves, just like sounds, but unfortunately we can't "hear" electromagnetic waves, so we can't use them directly, as a medium of "verbal" communication. We can try to design an intermediary language for translating sentences to visual effects and vice versa. The simplest example of such protocol, is some coding technique known as Morse codes.</p>
 <p>Invented in the 1830s by an American artist, Samuel Morse (Yes, sometimes artists are pioneers of technology), Morse code is a method for encoding/decoding latin-alphabet letters into a series of signals (Electrical or visual). It is worth noting that Morse-codes are designed in a way such that the most frequent letters in latin-alphabet have shorter signal representations.</p>
-<p><img src="assets/morse.png" alt="International Morse-codes" />{ width=250px }</p>
+<figure style="text-align: center">
+<img src="assets/morse.png" alt="International Morse-codes" width="250">
+<figcaption>International Morse-codes</figcaption>
+</figure>
 <h2 id="hearing-with-your-computer"><a class="header" href="#hearing-with-your-computer">Hearing with your computer</a></h2>
 <p>PulseAudio's <code>pacat</code> program lets you to put raw audio samples on your computer's speakers. On the other hand, there is another program <code>parec</code> which allows you to record audio samples. <code>pacat</code> puts whatever it gets through stdin on your computer's speaker, while <code>parec</code> puts audio samples it gets through your computer's microphone on stdout. Using these commands together you can record and play audio:</p>
 <pre><code>parec &gt; record.wav
@@ -854,7 +886,7 @@ def get():
     return struct.unpack('h', sys.stdin.buffer.read(2))[0] / 32767
 
 def put(x):
-    sys.stdout.buffer.write(struct.pack(&quot;h&quot;, int(x * 32767)))
+    sys.stdout.buffer.write(struct.pack("h", int(x * 32767)))
 
 while True:
     get() # Skip one sample
@@ -923,9 +955,12 @@ freqs = get_freqs(samples)
 plt.plot(freqs)
 plt.show()
 </code></pre>
-<p><img src="assets/fft.png" alt="The FFT result of a signal composed of 5 different sine frequencies" /></p>
+<figure style="text-align: center">
+<img src="assets/fft.png" alt="The FFT result of a signal composed of 5 different sine frequencies">
+<figcaption>The FFT result of a signal composed of 5 different sine frequencies</figcaption>
+</figure>
 <p>Assuming our sample-rate is \(2^n\), the \(get_freqs\) function will get an array of size \(2^n\) (The signal samples), and will return an array of size \(2^{n-1}\). The \(i\)th element of this array tells your the presence of a sine wave with \(i\)Hz frequency in your input signal. Don't believe it? We can do an experiment, we can actually loop over the frequencies, generate the sinusoids according to their phase and magnitude, and then reconstruct the original frequency:</p>
-<pre><code class="language-python=">N = 32768
+<pre><code class="language-python">N = 32768
 samples = [sampler(t / N) for t in range(N)]
 fft_result = fft(samples)
 
@@ -937,18 +972,24 @@ for freq, val in enumerate(fft_result):
         res[i] += magn * math.cos(2 * math.pi * freq * i / N + phase) / N * 2
 </code></pre>
 <p>Although the code above verifies the fact that the FFT algorithm really works, it's very inefficient (The computation complexity is \(O(n^2)\) because of the nested loops). In fact, you can use the FFT algorithm itself (Which is of order \(O(n.log(n))\)) in order to get back from the frequency-domain into the original signal:</p>
-<pre><code class="language-python=">def ifft(x):
+<pre><code class="language-python">def ifft(x):
     fft_conj = fft([n.conjugate() for n in x])
     return [n.conjugate() / len(x) for n in fft_conj]
 </code></pre>
 <p>The reason that the output array has half of the number of elements in the input array comes back to the fact that, in order to be able to recognize a signal of frequency \(f\), you need to at least have \(2f\) samples of that signal (E.g you can't recognize a 20000Hz frequency in a signal, if your sample-rate is 30000).</p>
-<p><img src="assets/nyquist.png" alt="An example of undersampling, the sampled signal seems to be a sine wave wit lower frequency" /></p>
+<figure style="text-align: center">
+<img src="assets/nyquist.png" alt="An example of undersampling, the sampled signal seems to be a sine wave wit lower frequency">
+<figcaption>An example of undersampling, the sampled signal seems to be a sine wave wit lower frequency</figcaption>
+</figure>
 <p>Humans are able to hear sounds with frequencies as high as around 20000Hz, that's why the typical sample-rate for audio files is something around twice of 20000. (A sample-rate of 44100 is pretty popular!).</p>
 <h2 id="dummiest-modulation-algorithm-ever-dmae"><a class="header" href="#dummiest-modulation-algorithm-ever-dmae">Dummiest Modulation Algorithm Ever (DMAE)</a></h2>
 <p>Assuming that we can generate waves of a single frequency in one machine, and recognize the existence of that exact frequency in another machine, let's try to design an algorithm to transfer data through audio, by encoding the bits into sound waves on one sides, and decoding them, converting back the audio waves into bits on other side (The encoding/decoding parts are usually referred as Modulation and Demodulation).</p>
 <p>Let's start by simply generating a sine wave of frequency \(f_d\) (Data frequency) when we want to transmit a 1, and avoid generating it when we want to transmit a 0. On the other computer, we will listen to the sound samples and perform a fourier transform on them. Whenever we recognize a \(f_d\) frequency, we will output a 1, and otherwise a 0. Obviously, we have to agree on a fixed time interval by which bits are sent, otherwise we wont know how many consecutive 0s (Or 1s) are meant to be received in case the receiver is the presence/absence of \(f_d\) is being detected for a long period of time.</p>
 <p>As an extra feature, we would like to let the other machine know whenever we have finished sending our data. Right know, we will probably stop generating any sound when there are no more bits to be sent. The receiver machine is not able to know whether we are out of bits, or we are just sending a lot of 0 bits. A simple solution to that problem is to include another frequency \(f_e\) in our generated signal, which is only generated when there are data to be sent.</p>
-<p><img src="assets/modulation.png" alt="Transferring bits through three signals" /></p>
+<figure style="text-align: center">
+<img src="assets/modulation.png" alt="Transferring bits through three signals">
+<figcaption>Transferring bits through three signals</figcaption>
+</figure>
 <p>In this case, the receiver will only accept bits when the \(f_e\) frequency is also present in the received signal (Besides presence or absence of data frequency).</p>
 <h2 id="noises-noises-everywhere"><a class="header" href="#noises-noises-everywhere">Noises, noises everywhere...</a></h2>
 <p>Unfortunately, the air is full of noises, if you start speaking while two computers are transmitting data through audio, the disruption may corrupt data, leading unwanted data to be sent on the destination computer. Even the echo/reflections of the sound in the environment may have negative effects (Remember, all waves share similar traits, reflections happen for electromagnetic waves too)</p>
@@ -956,10 +997,10 @@ for freq, val in enumerate(fft_result):
 <p>For the sake of simplicity, we won’t discuss error correction. We will try to provide an effective way for error detection, and ask the sender computer to resend the data in case it detects errors.</p>
 <p>If you have some knowledge of data-structures, you probably have heard of hash-functions, which are building blocks of hashmaps and hashsets. Hash function are function that get inputs of arbitrary size and give out outputs of fixed size. The special thing about a hash-function is that a slight change in their input has massive effect on their output, and it's hard (And almost impossible, in case we are speaking about crypto-graphically secure hash function, discussed in chapter 5) to find an appropriate input that result in a specific output.</p>
 <p>Hash functions (Atleast the idea behind them!) can be useful for detecting errors that happen on data transfers. It's simple, just append the hash of the data to the data you are going to send. The receiver will cut the postfix for you, hash the data and will then check if the hash matches with the postfix. If there is a mismatch, then either the data or the hash itself has got curropted, and the receiver may ask the sender to retransmit the data. (The request to re-send the packet can be carried through the same communication medium we used for sending the data. Packets may also have numerical identifier, so that the receiver can tell the sender exactly which packet got a hash mismatch)</p>
-<p>Now, imagine the sender transfers gigabytes of data and the receiver detects an error (It's very very probable when transferring large pieces of data). Isn't it overkill to ask the sender to send the entire data again? Of course not. A better idea is to chunk the data into smaller pieces and detect the errors and ask for retransmission of the smaller parts. In fact, that's the main reason why data in our modern networking infrastructures is sent through <em><strong>packets</strong></em>, </p>
+<p>Now, imagine the sender transfers gigabytes of data and the receiver detects an error (It's very very probable when transferring large pieces of data). Isn't it overkill to ask the sender to send the entire data again? Of course not. A better idea is to chunk the data into smaller pieces and detect the errors and ask for retransmission of the smaller parts. In fact, that's the main reason why data in our modern networking infrastructures is sent through <em><strong>packets</strong></em>,</p>
 <p>The method described for detecting errors is very inefficient and is not what really happens inside our networks, but the idea is almost the same. After applying the mentioned idea to our sound modulator/demodulator software, we'll have a very error-prone communication medium. Try sending a computer image through sound, it'll probably take hours but it'll work perfectly!</p>
 <h2 id="telephone-revolution"><a class="header" href="#telephone-revolution">Telephone revolution</a></h2>
-<p>When talking about the invention of telephone, many people will give all the credit to the Scottish-born inventor, Alexander Graham-Bell, while just like many other inventions, telephone has a long history too, which includes several names. Graham-Bell was not the first one who had the idea of building a device which could transmit voice through a wire. One of the notable people who worked on a similar idea was a German inventor named Johann Philipp Reis, who invented the Reis telephone, 15 years before Graham-Bell. Unfortunately, Reis died before he could be credited for the invention of telephone. </p>
+<p>When talking about the invention of telephone, many people will give all the credit to the Scottish-born inventor, Alexander Graham-Bell, while just like many other inventions, telephone has a long history too, which includes several names. Graham-Bell was not the first one who had the idea of building a device which could transmit voice through a wire. One of the notable people who worked on a similar idea was a German inventor named Johann Philipp Reis, who invented the Reis telephone, 15 years before Graham-Bell. Unfortunately, Reis died before he could be credited for the invention of telephone.</p>
 <p>Reis considered his invention as a device for transmitting music, so he termed his microphone the 'singing station'. Very similar to a phonograph, the Reis telephone was based on a vibrating needle that could increase/decrease electrical resistance between two contacts, which could lead to generation of a electrical disturbance/signal, traveling through a wire. It's very interesting to know that phonographs was invented after telephone (1877)!</p>
 <p>In a phonograph, the vibrations made on the needle was causing mechanical effects on a spinning disk. In the Reis'es telephone, those vibrations were causing electrical effects in a wire. Both of these effects could be later/farther be played by a receiver through a speaker. In case of a telephone, the receiver would just amplify those electrical effects, causing vibration in the air, restoring the sound.</p>
 <p>Alec Reeves - inventor of pcm 1930s</p>
@@ -968,17 +1009,14 @@ for freq, val in enumerate(fft_result):
 <p>Digital data transfer samuel morse early 19th</p>
 <p>1950 computers connected dedicated communication lines</p>
 <h2 id="information"><a class="header" href="#information">Information</a></h2>
-<p>Our world is continuos (At least it seems to be) but our computer can only work with discrete data.</p>
+<p>Our world is continuous (At least it seems to be) but our computer can only work with discrete data.</p>
 <ul>
 <li>The number of pixels our cameras can capture in a fixed area is limited</li>
-<li>The frames we capture per second in a video-camera is limited</li>
-<li>The audio samples we capture in a microphone is limited</li>
-<li>...</li>
+<li>The number of frames we capture per second in a video-camera is limited</li>
+<li>The number of audio samples we capture per second with a microphone is limited</li>
 </ul>
-<p>These limitations cause interesting phenomena: have you ever seen video recording of helicopter rotor blades? Or anything that spins very fast? In some of those recording you may see the blades spinning very slowly, or not spinning at all, or even spinning in reverse! This happens due to the fact that we are limited in the number of frames we're capturing per second. Suppose it takes 10 milliseconds for our camera to take a new frame, and it also takes exactly 10 milliseconds for the spinning object to do a full spin. When the camera takes the new frame, the spinner has already made a full rotation and is back in its original position, so it looks as if it has not spinned at all. Now, slightly increase the rotation speed of the spinner, the spinner will start moving, but very slowly. Decrease the rotation speed and now it looks as if it's spinning in reverse!</p>
-<p>It's interesting to know that human eyes do not have &quot;frame-rates&quot;. They don't work like video-cameras. Whatever you perceive with your eye stays in your brain for a very short period of time, even if you move your eyes and look at something else, the previous thing you were looking at is still there, but it is just fader. It turns out that pictures take around 1/16 seconds to completely fade away from your eyes, even if you stop looking at them, which somehow means, what you see is the <em><strong>average picture</strong></em> of what you were looking at in the previous 1/16 seconds. Thus if you look at a spinning blade directly through your eyes, you will see something blurry, instead of perceiving it as if it's not rotating, like a video camera.</p>
-<p>Another kind of aliasing effect happens when you try to take a picture of something with a lot of alternations, like a net!</p>
-<hr />
+<p>These limitations cause interesting phenomena: have you ever seen a video recording of helicopter rotor blades? Or anything that spins very fast? In some of those recordings you may see the blades spinning very slowly, or not spinning at all, or even spinning in reverse! This happens due to the fact that we are limited in the number of frames we're capturing per second. Suppose it takes 10 milliseconds for our camera to take a new frame, and it also takes exactly 10 milliseconds for the spinning object to do a full spin. When the camera takes the new frame, the spinner has already made a full rotation and is back in its original position, so it looks as if it has not spun at all. Now, slightly increase the rotation speed of the spinner, the spinner will start moving, but very slowly. Decrease the rotation speed and now it looks as if it's spinning in reverse!</p>
+<p>It's interesting to know that human eyes don't have a fixed "frame-rate" like video-cameras. If you look at a spinning blade directly through your eyes in daylight, you will probably see something blurry. A camera may give you a blurry picture too, if the blade moves a lot while you're taking a single picture. Let's assume we can take each picture instantaneously and have made a little mark on one of the blades so that we can recognize it in all the pictures.</p>
 <p>If your video-camera is able to capture 60 frames per second, you can't tell if the blade is spinning at:</p>
 <ul>
 <li>0 RPS, or 60 RPS in reverse</li>
@@ -991,17 +1029,27 @@ for freq, val in enumerate(fft_result):
 <ul>
 <li>We know that the camera captures a new frame every \(\frac{1}{60}\) seconds.</li>
 <li>Let's assume the blade spins at speed 15 RPS. Thus the blade does a complete rotation every \(\frac{1}{15}=\frac{4}{60}\) seconds. This means that, when a frame is taken, the blade has gone \(\frac{1}{4}\) rotation.</li>
-<li>Let's assume the blade spins at speed 45 RPS. Thus the blade does a complete rotation every \(\frac{1}{45}=\frac{\frac{4}{3}}{60}\) seconds. This means that, when a frame is taken, the blade has gone \(\frac{3}{4}\) rotation. This also looks like as if the blade has rotated in reverse for \(\frac{1}{4}\) rotation!</li>
+<li>Let's assume the blade spins at a speed of 45 RPS in reverse. Thus the blade does a complete rotation every \(\frac{1}{45}=\frac{\frac{4}{3}}{60}\) seconds. This means that, when a frame is taken, the blade has gone \(\frac{3}{4}\) of a rotation in reverse. Now look at the little mark. Isn't it exactly where it would be if the blade had gone \(\frac{1}{4}\) of a rotation forward?!</li>
 </ul>
-<p>This is definitely some kind of data-loss! Unless you are completely sure that the blade does not rotate in reverse, or you are sure that it does not spin faster than 30 RPS. Extracting a general rule out of this: <em><strong>If you are sure that the blade you are capturing a video of spins no faster than \(n\) RPS, then, in order to accurately tell the speed and direction of the spin speed through video, your video camera has to capture at least as fast as \(2n\) frames per second.</strong></em>. Formally speaking, the sampling rate (Here, the samples are frames) should be at least twice of the maximum frequency. This is known as the <em><strong>Nyquist rate</strong></em> and is one of the most fundamental facts of a beautiful category of science known as Information Theory.</p>
-<hr />
+<p>This is definitely some kind of data-loss! Now try 30 RPS. Half a rotation to the left looks exactly like half a rotation to the right! Extracting a general rule out of this: <em><strong>If you are sure that the blade spins no faster than \(n\) RPS, then, in order to tell both the speed and direction of the spin, your video camera has to capture more than \(2n\) frames per second.</strong></em> Twice the maximum frequency is known as the <em><strong>Nyquist rate</strong></em>. Remember what happened to the sine wave we sampled too slowly?</p>
+<p>Another kind of aliasing effect happens when you try to take a picture of something with a lot of alternations, like a net! Imagine the distance between two consecutive threads in the picture is exactly one pixel. If the first pixel happens to be looking through a hole in the net, guess what all other pixels will be looking at!</p>
 <p><em><strong>Zeno's paradox</strong></em></p>
-<p>Zeno's paradoxes are a series of arguments made by greek philosopher Zeno, which tries to illustrate the problematic concept of <em><strong>Infinite divisibilty</strong></em> in space and time. All of these paradoxes are actually trying to tell us the same thing (If we are not being strict)</p>
+<p>Zeno's paradoxes are a series of arguments made by the Greek philosopher Zeno, some of which try to illustrate the problematic concept of <em><strong>infinite divisibility</strong></em> in space and time.</p>
 <p>Here is one of those paradoxes which you may have heard of before:</p>
-<p>Suppose Atalanta wishes to walk a path. Before she can reach to the destination, she must get half-way there, and before reaching to that point she must go \(\frac{1}{4}\) of the way, and before that \(\frac{1}{8}\) of the way, and so on. Seems like, she has to perform an infinite number of tasks in order to move, which Zeno believes is impossible</p>
-<hr />
-<p>Humans love to store and copy. If you can copy or store something, you can transfer it. You can write your thoughts on a letter and then give it to your lover to read</p>
-<p>Humans dream: being able to share their past experience to the present and future. To the people that are not near them. To people in the future even after they physically die, because life has evolved in a way to keep you alive as long as possible, sometimes the conceptual version of you, and not the physical you. That’s probably why people proudly compromise their lives for something they believe in, because it will make them eternal. Life is strange.</p>
+<p>Suppose Atalanta wishes to walk a path. Before she can reach the destination, she must get half-way there, and before reaching that point she must go \(\frac{1}{4}\) of the way, and before that \(\frac{1}{8}\) of the way, and so on. Seems like she has to perform an infinite number of tasks in order to move, which Zeno believes is impossible!</p>
+<p>Fortunately, it doesn't take Atalanta an equal amount of time to walk all those distances! Assuming that she walks at a constant speed and the whole thing takes her a second, walking half of the path will take her half a second, a quarter of it will take her a quarter of a second and etc. We can keep dividing that one second as much as we want, without making it any longer.</p>
+<p>Now, imagine I have recorded a second of absolute silence using the <code>put</code> function we wrote earlier. How much data do I have? \(44100 \times 2 = 88200\) bytes. How about a second of random noise? Again, 88200 bytes!</p>
+<p>But if I want you to reproduce the first file on your computer, all I have to tell you is: write 88200 zeros! What should I tell you in order for you to reproduce the second file? (I want the <em><strong>exact same noise</strong></em>, don't just generate another one for me!)</p>
+<h3 id="a-very-lucky-rock"><a class="header" href="#a-very-lucky-rock">A very lucky rock!</a></h3>
+<p>A hard, solid piece of rock is a creature that perhaps doesn't experience any of the human feelings. A rock doesn't fall in love, or become happy or sad. A rock will experience no pain, doesn't need to breathe and eat to survive, you might think that a rock has a wonderful life (And in some ways, it has).</p>
+<p>A rock's luckiness perhaps partly comes back to the fact that it has a fairly simple structure. Imagine a crystal in that rock. If you knew how a few of its atoms were arranged, you could guess the locations of a lot of other atoms too! A human being on the other hand has a much more complicated structure. While a rock has a wonderful life, its life is very boring (From the viewpoint of an observer), a human life on the other hand, despite having sadness, pain and suffering, is much more interesting and worth living. Perhaps nature's goal has never been to build a long-lasting life, without any happiness and pain like a rock, but to build a life that maximizes <em><strong>interestingness</strong></em>.</p>
+<p>You might now already know that I'm going to talk about one of the most interesting laws of physics, the second law of thermodynamics. Sadi Carnot, the French engineer, was of the first people to study how much of the heat you give to an engine it can convert to mechanical work. Unfortunately, an engine that keeps repeating the same cycle can't convert 100% of the heat it receives into work. It has to give some of it away.</p>
+<p>The same law can be expressed in other ways too. E.g. you can't build a refrigerator that takes heat out of a cold area and puts it in a hotter area, without doing some work. In fact, the back of your refrigerator gives out even more heat than what it takes from inside of it. (Now, what happens if you try to cool down your room by leaving the door of your refrigerator open?!)</p>
+<p>What does any of this have to do with my rock? Imagine I tell you the temperature, volume and pressure of the air inside your room. Have I told you where each of the molecules of the air is and in which direction it's moving? Obviously not! There are an insane number of ways you can arrange the molecules and their velocities and still have the exact same readings on your measuring devices. A measure of how many such possibilities we have is called <em><strong>entropy</strong></em>. In terms of entropy, the second law says that the total entropy of an isolated system doesn't decrease.</p>
+<p>Interestingly, we have a very similar concept in information theory. Let's get back to our sound files. Assuming that I already told you the first file contains silence, how many possibilities do you have for the value of its 1234th sample? Only one! What if I told you that I tossed a fair coin independently for every single bit of the second file? Now you have \(2^{16}\) equally probable values for that sample, and I will have to give you 16 bits of information to tell you which one I got.</p>
+<p>It's funny that the most boring sound we generated in this chapter, the random noise, has the highest possible entropy per sample! By information here we don't necessarily mean something that is of any use to a human.</p>
+<p>Humans love to store and copy. If you can copy or store something, you can transfer it. You can write your thoughts in a letter and then give it to your lover to read. Or you can put a needle on a rotating piece of metal and let someone hear your voice a hundred years later!</p>
+<p>It's a human dream, being able to share our past experiences with people in the present and future. With the people that are not near us. With people in the future even after we physically die, because life has evolved in a way to keep you alive as long as possible, sometimes the conceptual version of you, and not the physical you. That’s probably why people proudly compromise their lives for something they believe in, because it will make them eternal. Life is strange.</p>
 
                     </main>
 
@@ -1049,6 +1097,7 @@ for freq, val in enumerate(fft_result):
         <script src="book.js"></script>
 
         <!-- Custom JS scripts -->
+
 
 
     </div>
