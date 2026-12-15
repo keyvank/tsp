@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="535" height="215" viewBox="0 0 535 215" xmlns:xlink="http://www.w3.org/1999/xlink" stroke-linejoin="round" stroke-linecap="round">
+<defs><path id="g0-120" d="M19 0H155L265 180H269L379 0H525L347 263L524 522H388L281 349H277L169 522H23L197 265Z"/><path id="g0-8320" d="M186 -6C292 -6 342 64 342 185C342 305 292 375 186 375C81 375 31 305 31 185C31 64 81 -6 186 -6ZM186 68C143 68 129 96 129 148V221C129 273 143 301 186 301C230 301 243 273 243 221V148C243 96 230 68 186 68Z"/><path id="g0-8321" d="M325 0V70H239V369H106L16 258L74 213L143 298H149V70H51V0Z"/><path id="g0-931" d="M544 0V116H197L432 355L214 582H544V698H52V580L272 351L43 118V0Z"/><path id="g0-7522" d="M103.5 308.5C142.5 308.5 159.75 328.75 159.75 356.5V371.5C159.75 399.25 142.5 419.5 103.5 419.5C63.75 419.5 47.25 399.25 47.25 371.5V356.5C47.25 328.75 63.75 308.5 103.5 308.5ZM55.5 -140.0H151.5V251.5H55.5Z"/><path id="g0-8805" d="M99 133 501 324V414L99 604V484L354 372V365L99 253ZM99 0H501V102H99Z"/><path id="g0-952" d="M286 752C137 752 46 657 46 370C46 83 137 -12 286 -12C435 -12 526 83 526 370C526 657 435 752 286 752ZM180 476C180 609 218 649 286 649C354 649 392 609 392 476V421H180ZM286 91C218 91 180 131 180 264V319H392V264C392 131 354 91 286 91Z"/><path id="g0-79" d="M356 -12C540 -12 660 113 660 349C660 585 540 710 356 710C173 710 52 585 52 349C52 113 173 -12 356 -12ZM356 105C256 105 192 176 192 295V403C192 522 256 593 356 593C456 593 520 522 520 403V295C520 176 456 105 356 105Z"/><path id="g0-82" d="M214 269H339L469 0H616L473 284C559 313 603 386 603 482C603 614 524 698 397 698H82V0H214ZM214 380V583H384C435 583 466 556 466 505V459C466 408 435 380 384 380Z"/><path id="g0-183" d="M175 221C230 221 255 252 255 294V312C255 355 230 386 175 386C121 386 95 355 95 312V294C95 252 121 221 175 221Z"/><path id="g0-61" d="M533 365V468H67V365ZM533 142V246H67V142Z"/><path id="g0-49" d="M572 0V107H412V698H213L40 492L122 423L274 603H283V107H91V0Z"/><path id="g0-65" d="M651 0 419 698H255L21 0H155L210 178H458L514 0ZM426 291H242L331 578H336Z"/><path id="g0-78" d="M492 0H637V698H512V195H509L437 340L227 698H82V0H207V503H210L282 358Z"/><path id="g0-68" d="M82 0H336C518 0 637 117 637 349C637 581 518 698 336 698H82ZM214 117V581H336C434 581 497 523 497 404V294C497 175 434 117 336 117Z"/><path id="g0-50" d="M546 111H205L352 232C449 312 528 386 528 502C528 622 444 710 297 710C155 710 80 629 50 536L164 492C180 549 214 596 286 596C343 596 389 562 389 501V488C389 427 355 379 281 314L62 122V0H546Z"/></defs>
+<circle cx="285" cy="91" r="76" fill="#def0ec" stroke="#007570" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="x₀" transform="translate(39.55 49.75) scale(0.025 -0.025)">
+<use x="0" xlink:href="#g0-120"/>
+<use x="544" xlink:href="#g0-8320"/>
+</g>
+<path d="M82 41 204.12 78.87" stroke="#142e3c" stroke-width="2.7" fill="none"/>
+<path d="M211 81 198.12 82.03 200.96 72.86Z" stroke="#142e3c" stroke-width="1" fill="#142e3c"/>
+<g fill="#142e3c" aria-label="x₁" transform="translate(39.85 149.75) scale(0.025 -0.025)">
+<use x="0" xlink:href="#g0-120"/>
+<use x="544" xlink:href="#g0-8321"/>
+</g>
+<path d="M82 141 204.12 103.13" stroke="#142e3c" stroke-width="2.7" fill="none"/>
+<path d="M211 101 200.96 109.14 198.12 99.97Z" stroke="#142e3c" stroke-width="1" fill="#142e3c"/>
+<g fill="#142e3c" aria-label="Σ xᵢ ≥ θ" transform="translate(244.64 99.75) scale(0.025 -0.025)">
+<use x="0" xlink:href="#g0-931"/>
+<use x="834" xlink:href="#g0-120"/>
+<use x="1378" xlink:href="#g0-7522"/>
+<use x="1821" xlink:href="#g0-8805"/>
+<use x="2657" xlink:href="#g0-952"/>
+</g>
+<path d="M361 91 501.8 91" stroke="#007570" stroke-width="2.7" fill="none"/>
+<path d="M509 91 497 95.8 497 86.2Z" stroke="#007570" stroke-width="1" fill="#007570"/>
+<g fill="#007570" aria-label="OR   ·   θ = 1" transform="translate(90.45 200.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g0-79"/>
+<use x="712" xlink:href="#g0-82"/>
+<use x="2084" xlink:href="#g0-183"/>
+<use x="3142" xlink:href="#g0-952"/>
+<use x="3950" xlink:href="#g0-61"/>
+<use x="4786" xlink:href="#g0-49"/>
+</g>
+<g fill="#b54323" aria-label="AND   ·   θ = 2" transform="translate(311.06 200.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g0-65"/>
+<use x="672" xlink:href="#g0-78"/>
+<use x="1391" xlink:href="#g0-68"/>
+<use x="2788" xlink:href="#g0-183"/>
+<use x="3846" xlink:href="#g0-952"/>
+<use x="4654" xlink:href="#g0-61"/>
+<use x="5490" xlink:href="#g0-50"/>
+</g>
+</svg>

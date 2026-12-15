@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="313" viewBox="0 0 540 313" xmlns:xlink="http://www.w3.org/1999/xlink" stroke-linejoin="round" stroke-linecap="round">
+<defs><path id="g0-43" d="M356 63V254H533V357H356V549H244V357H67V254H244V63Z"/><path id="g0-86" d="M394 0 622 698H491L384 358L323 126H320L258 358L151 698H16L244 0Z"/><path id="g0-73" d="M370 0V106H277V592H370V698H53V592H145V106H53V0Z"/><path id="g0-110" d="M202 0V345C202 401 253 429 306 429C367 429 392 391 392 317V0H520V330C520 460 460 534 353 534C272 534 228 491 207 435H202V522H74V0Z"/><path id="g0-79" d="M356 -12C540 -12 660 113 660 349C660 585 540 710 356 710C173 710 52 585 52 349C52 113 173 -12 356 -12ZM356 105C256 105 192 176 192 295V403C192 522 256 593 356 593C456 593 520 522 520 403V295C520 176 456 105 356 105Z"/><path id="g0-117" d="M386 0H514V522H386V177C386 121 335 94 284 94C223 94 196 133 196 205V522H68V192C68 62 128 -12 235 -12C321 -12 363 35 381 87H386Z"/><path id="g0-116" d="M237 0H329V102H230V420H337V522H230V665H115V576C115 540 103 522 65 522H25V420H102V133C102 48 149 0 237 0Z"/></defs>
+<path d="M328 183 352 183" stroke="#142e3c" stroke-width="2.7" fill="none"/>
+<path d="M352 159 352 207" stroke="#142e3c" stroke-width="5" fill="none"/>
+<path d="M352 173 383 151 383 133" stroke="#142e3c" stroke-width="2.7" fill="none"/>
+<path d="M352 193 377.13 210.83" stroke="#142e3c" stroke-width="2.7" fill="none"/>
+<path d="M383 215 370.44 211.97 375.99 204.14Z" stroke="#142e3c" stroke-width="1" fill="#142e3c"/>
+<path d="M383 215 383 233" stroke="#142e3c" stroke-width="2.7" fill="none"/>
+<path d="M192 40 383 40" stroke="#142e3c" stroke-width="2.7" fill="none"/>
+<g fill="#b54323" aria-label="+V" transform="translate(274.38 24.7) scale(0.022 -0.022)">
+<use x="0" xlink:href="#g0-43"/>
+<use x="600" xlink:href="#g0-86"/>
+</g>
+<path d="M383 40 383 56.5" stroke="#142e3c" stroke-width="2.7" fill="none"/>
+<path d="M383 116.5 383 133" stroke="#142e3c" stroke-width="2.7" fill="none"/>
+<path d="M383 56.5 373 61.5 393 71.5 373 81.5 393 91.5 373 101.5 393 111.5 383 116.5" stroke="#142e3c" stroke-width="2.7" fill="none"/>
+<path d="M383 233 383 275 192 275" stroke="#142e3c" stroke-width="2.7" fill="none"/>
+<path d="M288 275 288 287" stroke="#142e3c" stroke-width="2.7" fill="none"/>
+<path d="M272 287 304 287" stroke="#142e3c" stroke-width="2.7" fill="none"/>
+<path d="M278 293 298 293" stroke="#142e3c" stroke-width="2.7" fill="none"/>
+<path d="M284 299 292 299" stroke="#142e3c" stroke-width="2.7" fill="none"/>
+<path d="M192 40 192 81.5" stroke="#142e3c" stroke-width="2.7" fill="none"/>
+<path d="M192 141.5 192 183" stroke="#142e3c" stroke-width="2.7" fill="none"/>
+<path d="M192 81.5 182 86.5 202 96.5 182 106.5 202 116.5 182 126.5 202 136.5 192 141.5" stroke="#142e3c" stroke-width="2.7" fill="none"/>
+<path d="M192 183 192 199" stroke="#142e3c" stroke-width="2.7" fill="none"/>
+<path d="M192 259 192 275" stroke="#142e3c" stroke-width="2.7" fill="none"/>
+<path d="M192 199 182 204 202 214 182 224 202 234 182 244 202 254 192 259" stroke="#142e3c" stroke-width="2.7" fill="none"/>
+<path d="M56 183 118 183" stroke="#142e3c" stroke-width="2.7" fill="none"/>
+<path d="M130 183 192 183" stroke="#142e3c" stroke-width="2.7" fill="none"/>
+<path d="M118 164 118 202" stroke="#142e3c" stroke-width="3" fill="none"/>
+<path d="M130 164 130 202" stroke="#142e3c" stroke-width="3" fill="none"/>
+<path d="M192 183 328 183" stroke="#142e3c" stroke-width="2.7" fill="none"/>
+<circle cx="192" cy="183" r="4.5" fill="#142e3c" stroke="none" stroke-width="2.5"/>
+<circle cx="383" cy="133" r="4.5" fill="#142e3c" stroke="none" stroke-width="2.5"/>
+<g fill="#007570" aria-label="In" transform="translate(14.88 190.7) scale(0.022 -0.022)">
+<use x="0" xlink:href="#g0-73"/>
+<use x="423" xlink:href="#g0-110"/>
+</g>
+<path d="M383 133 463 133" stroke="#142e3c" stroke-width="2.7" fill="none"/>
+<g fill="#007570" aria-label="Out" transform="translate(478.59 140.7) scale(0.022 -0.022)">
+<use x="0" xlink:href="#g0-79"/>
+<use x="712" xlink:href="#g0-117"/>
+<use x="1300" xlink:href="#g0-116"/>
+</g>
+</svg>

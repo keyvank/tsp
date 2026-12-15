@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="180" viewBox="0 0 760 180" xmlns:xlink="http://www.w3.org/1999/xlink" stroke-linejoin="round" stroke-linecap="round">
+<defs><path id="g0-67" d="M353 -12C478 -12 561 49 611 153L504 216C481 153 432 105 353 105C255 105 192 173 192 293V403C192 522 255 593 353 593C431 593 475 551 495 489L608 549C559 657 478 710 353 710C169 710 52 579 52 344C52 109 169 -12 353 -12Z"/><path id="g0-68" d="M82 0H336C518 0 637 117 637 349C637 581 518 698 336 698H82ZM214 117V581H336C434 581 497 523 497 404V294C497 175 434 117 336 117Z"/><path id="g0-69" d="M542 0V117H214V295H504V412H214V581H542V698H82V0Z"/><path id="g0-70" d="M214 0V295H490V412H214V581H531V698H82V0Z"/><path id="g0-71" d="M527 0H641V380H377V269H514V224C514 145 447 105 365 105C260 105 192 171 192 293V405C192 528 260 593 363 593C446 593 495 548 520 488L627 551C577 653 487 710 363 710C177 710 52 581 52 347C52 113 176 -12 340 -12C445 -12 511 40 523 108H527Z"/><path id="g0-65" d="M651 0 419 698H255L21 0H155L210 178H458L514 0ZM426 291H242L331 578H336Z"/><path id="g0-66" d="M82 0H436C539 0 616 88 616 200C616 319 526 362 465 363V369C529 373 590 413 590 519C590 627 520 698 405 698H82ZM214 299H398C448 299 478 271 478 222V188C478 139 448 112 398 112H214ZM214 586H377C425 586 453 559 453 512V481C453 435 425 407 377 407H214Z"/></defs>
+<circle cx="67" cy="64" r="43" fill="#ad3325" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="C" transform="translate(58.98 149.75) scale(0.025 -0.025)">
+<use x="0" xlink:href="#g0-67"/>
+</g>
+<circle cx="171" cy="64" r="43" fill="#cf5723" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="D" transform="translate(162.39 149.75) scale(0.025 -0.025)">
+<use x="0" xlink:href="#g0-68"/>
+</g>
+<circle cx="275" cy="64" r="43" fill="#eba523" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="E" transform="translate(267.5 149.75) scale(0.025 -0.025)">
+<use x="0" xlink:href="#g0-69"/>
+</g>
+<circle cx="379" cy="64" r="43" fill="#1a8071" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="F" transform="translate(371.79 149.75) scale(0.025 -0.025)">
+<use x="0" xlink:href="#g0-70"/>
+</g>
+<circle cx="483" cy="64" r="43" fill="#005c85" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="G" transform="translate(474.1 149.75) scale(0.025 -0.025)">
+<use x="0" xlink:href="#g0-71"/>
+</g>
+<circle cx="587" cy="64" r="43" fill="#504596" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="A" transform="translate(578.6 149.75) scale(0.025 -0.025)">
+<use x="0" xlink:href="#g0-65"/>
+</g>
+<circle cx="691" cy="64" r="43" fill="#862f65" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="B" transform="translate(682.71 149.75) scale(0.025 -0.025)">
+<use x="0" xlink:href="#g0-66"/>
+</g>
+</svg>
