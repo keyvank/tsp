@@ -1,0 +1,25 @@
+# For Keyvan
+
+These are the places that need your own words or confirmation. The line numbers refer to the original draft at `e038148`; the headings and quoted phrases will still locate them after editing.
+
+## Personal passages
+
+- [ ] **Preface, “Existential Rambling”, February 10th, 2026 (0:25).** What were you going to say after “I can't believe I have ”? The parenthesis is still yours to finish. Your new “I gave up” remark is a separate, undated edit so it doesn't put those words in your mouth on February 10th.
+- [ ] **Think!, “Let's act like a God” (4:642–644).** Did you have a particular name in mind for the thing the creature depends on? Is the italic “Look, but don't touch…” line meant as a quotation from a particular source?
+- [ ] **Think!, “Death, gene's weapon for survival” (4:652–657).** Which organism did you mean by “Marjan in Japan”? Do you remember the source for the observation about Darwin and depression?
+- [ ] **Think!, “Last step, abstract thinking” (4:672).** Did you have a specific example in mind after “unite under the name of”? The essay can make the point without choosing a belief for you.
+- [ ] **Trust!, “Vanilla KV Stores” (5:392).** You mention a model you've implemented many times. If you have a particular design or snippet you want to share, please supply it. An illustrative example shouldn't be passed off as your own implementation.
+
+## Before print
+
+- [ ] **Support.** The Ethereum address in the preface (0:45, ending `ff45`) differs from the one in the root README (49–50, ending `8675`). Please confirm that the printed address and `keyvank.eth` are the intended pair. The Discord invitation is in the README.
+- [ ] **Dated testimony.** The February 2024 Sora entry describes the research preview. The later entry's “always” about hedonic adaptation is stronger than the research supports. See [source notes](sources.md). Check the timeline in “When they cut your voice” (5:931) against your own diary. These are personal recollections.
+
+## Decisions received
+
+- Add the author's “I gave up” admission to *Existential Rambling* and disclose the shift from grammar help to AI-assisted completion.
+- Remove Appendix A. Treat the optional image-recognition project as out of scope under the brief's default.
+- Preserve and finish the AGI essay, including its original dated edit. Keep personal gaps for the author.
+- Use compact working examples for the physics engine, lunar trip, PID control and manufacturing.
+- Remove the four editing bookmarks. Move the loose writing to its chapters before retiring *Unorganized*.
+- Standard print treatment: A4 to match `cover.pdf`, monochrome-readable code, existing print support section and web-only Discord link.

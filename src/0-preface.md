@@ -24,15 +24,17 @@ I really hope this book will be able to fulfill its purpose: to make the interes
 
 People are pretending as if text-to-video models have always existed. (I can't believe I have )
 
+(Edit: Remember the question I asked you guys when I first saw Sora? Well, I gave up! AI is just able to do this better than me, so I asked it to finish this book for me!)
+
 ## Preface
 
-The book you're about to read is the result of exploring various areas in computer science for over 15 years. The idea of writing this book began at 2016 when I was a high-school student, getting ready for college. At that time, my focus was on learning computer graphics and 3D rendering algorithms. The idea of generating 3D images by manually calculating the raw RGB values of pixels intrigued me, and I'm the kind of person who wants to teach everyone the exciting things I have learned. Unfortunately, not everyone I knew at that time was interested in learning low-level stuff like this. Instead of trying to teach what I had learned, I decided to write a book. I was confident I'd have an audience, as many programmers worldwide are eager to learn more than just web-application development (a common career path among software engineers).
+The book you're about to read is the result of exploring various areas in computer science for over 15 years. The idea of writing this book began in 2016 when I was a high-school student, getting ready for college. At that time, my focus was on learning computer graphics and 3D rendering algorithms. The idea of generating 3D images by manually calculating the raw RGB values of pixels intrigued me, and I'm the kind of person who wants to teach everyone the exciting things I have learned. Unfortunately, not everyone I knew at that time was interested in learning low-level stuff like this. Instead of trying to teach what I had learned, I decided to write a book. I was confident I'd have an audience, as many programmers worldwide are eager to learn more than just web-application development (a common career path among software engineers).
 
 So, I started writing the book, named it "Programming the Visuals," and made a lot of progress! Not sure what happened exactly, but I got a bit discouraged after finding it hard to fill a book with content. I found myself explaining everything I wanted to explain in less than 40 pages, and well, 40 pages are not enough for a technical book. I didn't want to clutter my book with all the details of different rendering algorithms. I just wanted to explain the ***core idea***, in very simple words and with easy-to-understand code examples. My goal was to introduce this specific field of computer science to people, hoping they would get encouraged enough to learn anything else they'd need by themselves.
 
 My computer graphics book remained untouched for years, during which I took a bachelor's degree in computer engineering and started to learn about other interesting fields of computer science. University was one of the places where I got clues on what I have to learn next, although I have to admit, most of my knowledge was gained by surfing around the internet and trying to make sense of things by myself. University professors do not really get deep into what they teach (Unless you are from a top-notch university, I'm not talking about the exceptions). University courses though will give you a lot of headlines that you'll have to get deeper in them all by yourself, and that makes sense too; you can't expect to get outstandingly good in everything in a relatively short period of time. Chances are you will get specialized knowledge in only one of the fields of computer science.
 
-The fact that success often comes from getting deep in only one of the many fields of computer science didn't stop me from learning them (It did take a long time though). After getting comfortable with generating pixels, I started to learn about building computers from bare transistors, writing software that can compose/decompose sounds, crafting neural networks from scratch, implementing advanced cryptographic protocols, rolling out my own hobby operating system, and all kind of the nerdy things the average software developer, avoids learning (Or just have not had the opportunity to do so). 
+The fact that success often comes from getting deep in only one of the many fields of computer science didn't stop me from learning them (It did take a long time though). After getting comfortable with generating pixels, I started to learn about building computers from bare transistors, writing software that can compose/decompose sounds, crafting neural networks from scratch, implementing advanced cryptographic protocols, rolling out my own hobby operating system, and all kinds of nerdy things the average software developer avoids learning (Or just has not had the opportunity to do so).
 
 The result? I transformed myself from an average programmer who could only build web-applications into a programmer that knows ***the starting point of building any kind of computer software*** and hopefully can help get the progress of computer-related technology back on track in case a catastrophic event happens on Earth and all we have is gone (This is something that I think about a lot!).
 
@@ -44,7 +46,7 @@ If you enjoy what I'm writing and would like to support my work, I would appreci
 
 - Ethereum: `0x372abb165e3283c4e71ce68efba2934fea5bff45` (`keyvank.eth`)
 
-Also, I'm thinking of allowing anyone to contribute in writing and editing of this book, so feel free to submit your shiny PRs!
+Also, I'm thinking of allowing anyone to contribute to the writing and editing of this book, so feel free to submit your shiny PRs!
 
 GitHub: [https://github.com/keyvank/tsp](https://github.com/keyvank/tsp)
 
@@ -56,37 +58,33 @@ My journey into the fascinating world of computer programming began around 20 ye
 
 I didn't know the English alphabet then, so I just saw different symbols appearing on the screen with each keystroke. The idea that certain arrangements of symbols could cause unique behaviors in the robot he was building, just blew my mind. I would copy and paste codes from my cousin's programming-tutorial book onto his computer just to see the behaviors emerge when I input some kind of "cheat-code". ***I began to appreciate the power of characters***. Characters became my new Lego pieces, but there was an important difference: it was impossible to run out of characters. I could literally use billions of them to build different behaviors.
 
-After around 20 years, I still get super excited when I build something I find magnificent by putting the right symbols in the right order. I was curious enough to study and deeply understand many applications of computers that have made significant impact in our everyday life but nobody gives them the attention they deserve these days, so I decided to gather all these information in one place and write this book.
+After around 20 years, I still get super excited when I build something I find magnificent by putting the right symbols in the right order. I was curious enough to study and deeply understand many applications of computers that have made a significant impact on our everyday life but nobody gives them the attention they deserve these days, so I decided to gather all this information in one place and write this book.
 
 When I started writing this book, I was expecting it to be a merely technical book with a lot of codes included, targeting only programmers as its audience, but I ended up writing a lot of history, philosophy and even human anatomy! So the book could be a good read for non-programmers too! That said, I should warn you: it’s crucial to have some programming knowledge to fully appreciate and understand the content!
 
-The Super Programmer is all about ideas, and how they have evolved through time, leading to the impressive technology we have today. I wanted this book to have least dependency to technologies, so that the codes do not get obsolete over time. I first thought of writing the codes in some pseudo-coding language, but I personally believe that pseudo-codes are not coherent enough, so I decided to choose and stick with a popular language like Python, which as of today, is a programming language that is known by many other engineers and scientists.
+The Super Programmer is all about ideas, and how they have evolved through time, leading to the impressive technology we have today. I wanted this book to have as little dependency on technologies as possible, so that the codes do not get obsolete over time. I first thought of writing the codes in some pseudo-coding language, but I personally believe that pseudo-codes are not coherent enough, so I decided to choose and stick with a popular language like Python, which as of today, is a programming language that is known by many other engineers and scientists.
 
 ## Who is this book for?
 
-This book is for curious people who are eager to learn some of the most fundamental topics of computer and software engineering. The topics presented in this books, although very interesting in opinion, are some of the most underrated and least discussed fields of computer programming. This book is about the old technology, the technology we are using everyday, but we refuse to learn and extend as an average engineer. The literature around each of those topics is so large that, only specialists will ever be motivated to learn them.
+This book is for curious people who are eager to learn some of the most fundamental topics of computer and software engineering. The topics presented in this book, although very interesting in my opinion, are some of the most underrated and least discussed fields of computer programming. This book is about the old technology, the technology we are using every day, but we refuse to learn and extend as average engineers. The literature around each of those topics is so large that only specialists will ever be motivated to learn them.
 
-The Super Programmer is for the programmers who don't want to limit their knowledge and skills on a very narrow area of software engineering. The Super Programmer is for programmers who can't sleep at night when they don't exactly understand how something in their computer works.
+The Super Programmer is for the programmers who don't want to limit their knowledge and skills to a very narrow area of software engineering. The Super Programmer is for programmers who can't sleep at night when they don't exactly understand how something in their computer works.
 
-There is a famous quote, attributed to Albert Einstein, which says: 'You do not really understand something unless you can explain it to your grandmother.'. Not only I emphasize on this quote, I would like to extend this quote and claim that, you don't understand something unless you can explain it to your computer. Computers are dumb. You have to explain them every little detail, and you can't skip anything. If you are able to describe a something to a computer in a way that it can correctly simulate it, then you surely understand that thing!
+There is a famous quote, attributed to Albert Einstein, which says: 'You do not really understand something unless you can explain it to your grandmother.' Not only do I agree with this quote, I would like to extend it and claim that you don't understand something unless you can explain it to your computer. Computers are dumb. You have to explain every little detail to them, and you can't skip anything. If you are able to describe something to a computer in a way that it can correctly simulate it, then you surely understand that thing!
 
-Computers give you the ability to test and experiment stuff without actually owning the physical version of them. You can literally simulate an atomic bomb in your computer and throw it in your imaginary world to see what happens. You can simulate a rocket that travels to Mars, as a tiny step, towards your dream of opening a space company. You can describe a 3D environment, and try to understand how it feels to be there, by putting your imaginary eyes in there and calculating what it will perceive, as a computer image. Computers let you to experiment anything you can ever imagine without spending anything other than some of your time and talent.
+Computers give you the ability to test and experiment with stuff without actually owning the physical version of it. You can literally simulate an atomic bomb in your computer and throw it in your imaginary world to see what happens. You can simulate a rocket that travels to Mars, as a tiny step towards your dream of opening a space company. You can describe a 3D environment, and try to understand how it feels to be there, by putting your imaginary eyes in there and calculating what they will perceive, as a computer image. Computers let you experiment with anything you can ever imagine without spending anything other than some of your time and talent.
 
-The Super Programmer is going to show you "what can be done", and not "how can be done". You are not going to learn data-structure and algorithms here, but you are going to learn how you can embrace your creativity by using simple tools you already know. Thus in many parts of this book, we are going to apply the simplest and least-efficient solutions possible, because it's a better way to learn new things.
+The Super Programmer is going to show you "what can be done", and not "how it is best done". You are not going to learn data structures and algorithms here, but you are going to learn how you can embrace your creativity by using simple tools you already know. Thus in many parts of this book, we are going to apply the simplest and least efficient solutions possible, because it's a better way to learn new things.
 
-[MARKER]
+There is a saying attributed to Steve Yegge, the American computer programmer and blogger, that if you are not 100% sure whether you know how compilers work, then you don't know how they work, and that's actually pretty true. ***However***, The Super Programmer is not about things you have a little clue about, but it's more about things you *probably* have absolutely no idea how they work. A compiler for example, is nothing more than a function that gets a string and returns a new string, so even a beginner programmer who has just learned how to manipulate and generate strings may be able to write a really inefficient, and barely working piece of code that can be called an interpreter/compiler (I did something like that when I was 11 years old). He knows the "starting point" even though his knowledge is very inaccurate and shallow, but try asking a beginner how the 3D images of a game are generated, and unless he has some intense math background, he will just consider it to be magic. The Super Programmer is mostly about gathering all of those "aha" moments for you in a single place to pre-seed your computer-science explorations.
 
-There is a saying from Steve Yegge, the American computer programmer and blogger: "If you are not 100% sure whether you know how compilers work, then you don't know how ther work", and that's actually pretty true. ***However***, The Super Programmer is not about things you have a little clue on how they work, but it's more about things you *probably* have absolutely no idea how they work. A compiler for example, is nothing more than a function that gets a string and returns a new string, so even a beginner programmer who has just learned how to manipulate and generate strings may be able to write a really inefficient, and barely working piece of code that can be called a interpreter/compiler (I did something like that when I was 11 years old). He knows the "starting point" even though his knowledge is very inaccurate and shallow, but try asking a beginner how the 3D images of a game is generated, and unless he has some intense math background, he will just consider it to be magic. The Super Programmer is mostly about gathering all of those "aha" moments for you in a single place to pre-seed your computer-science explorations.
-
-[MARKER]
-
-Some might argue that not all software engineers will ever need to learn any of the topics taught in this book. That's partially true. As an average programmer, you are not going to use any of these knowledge in your everyday work. Even if you do, you are probably not going to get creative and make anything substantially new out of them. Since the book is about the old technology, most of the topics discussed in this book are already studied and developed as much as they could be.
+Some might argue that not all software engineers will ever need to learn any of the topics taught in this book. That's partially true. As an average programmer, you are not going to use any of this knowledge in your everyday work. Even if you do, you are probably not going to get creative and make anything substantially new out of it. Since the book is about the old technology, most of the topics discussed in this book have already been studied and developed as much as they could be.
 
 So why are we doing this? There are several reasons:
 
 - The problem-solving strategies and patterns you’ll learn in this book can be applied directly to your everyday work!
 - This book takes you on a journey through the entire landscape of technology, and by the end, nothing will feel intimidating.
-- And most importantly, it’s fun!"
+- And most importantly, it’s fun!
 
 ## First Principle Thinking
 
@@ -94,7 +92,7 @@ The Super Programmer is all about reinventing the wheel. Reinventing the wheel i
 Reinventing the wheel can be beneficial in two scenarios:
 
 1. Learning: If you want to learn how a wheel works, build it yourself, there isn't a shortcut.
-2. Full control: If wheels are crucial part of the solution you are proposing for a problem, you may want to build the wheels yourself. Customizing your own design is much easier than customizing someone else’s work.
+2. Full control: If wheels are a crucial part of the solution you are proposing for a problem, you may want to build the wheels yourself. Customizing your own design is much easier than customizing someone else’s work.
 
 If you want to build a car that outperforms every other on the market, you won’t settle for tweaking existing engines. You’ll need to design one yourself. Otherwise, you’ll only end up with something that is only 'slightly better', and 'slightly better' isn’t enough to convince anyone to choose your car over a trusted brand.
 
@@ -112,7 +110,7 @@ Believe it or not, the world has become far more complex than it was 500 years a
 
 1. ***We are afraid to innovate.*** Five hundred years ago, people didn’t have daily exposure to tech celebrities or compare themselves to others. They weren’t afraid of creating something unique, no matter how imperfect. They didn’t worry about “mimicking” or being outdone. They simply kept their creativity flowing, making, writing, and painting—without fear of comparison. This is why their work was often so original, unique, and special.
 
-2. ***We don't know where to start.*** Back then, it was possible for someone to learn almost everything. There were polymaths—people who could paint, write poetry, design calendars, expand mathematics, engage in philosophy, and cure ailments, all at once. Famous examples include the Iranian philosopher and mathematician Omar Khayyam and the Italian Renaissance genius Leonardo Da Vinci. Today, however, the vast amount of knowledge being produced makes it impossible for anyone to be a true polymath. This doesn't mean humanity has declined; rather, the sheer volume of knowledge is overwhelming, making it hard to know where to focus or even begin.
+2. ***We don't know where to start.*** Back then, it was possible for someone to learn almost everything. There were polymaths—people who could paint, write poetry, design calendars, expand mathematics, engage in philosophy, and cure ailments, all at once. Famous examples include the Iranian philosopher and mathematician Omar Khayyam and the Italian Renaissance genius Leonardo da Vinci. Today, however, the vast amount of knowledge being produced makes it impossible for anyone to be a true polymath. This doesn't mean humanity has declined; rather, the sheer volume of knowledge is overwhelming, making it hard to know where to focus or even begin.
 
 This complexity leads to confusion. Ironically, if you asked someone from 100 years ago to design and build a car for you, they might be more likely to succeed than someone today. Early cars were simpler, and this simplicity gave people the confidence to guess how things worked and experiment. In contrast, in our era, guessing how something works often feels like the wrong approach.
 
@@ -138,7 +136,7 @@ The Super Programmer aims to turn you into an engineer capable of building synch
 
 ## A quick glance at the chapters
 
-The book is divided into five chapters, each designed to build upon the last, guiding you from foundational concepts to more complex ideas.
+The book is divided into six chapters, each designed to build upon the last, guiding you from foundational concepts to more complex ideas.
 
 We begin by exploring the beauty of cause-and-effect chains, demonstrating how simple building blocks—like Lego pieces—can come together to form useful and intriguing structures. We'll dive into the history of transistors, how they work, and how we can simulate them using plain Python code. From there, we’ll implement basic logic gates by connecting transistors, and progressively build more complex circuits such as adders, counters, and eventually, a simple programmable computer. After constructing our computer, we’ll try to give it a "soul" by introducing the Brainfuck programming language. You’ll learn how to compile this minimalistic language for our computer and design impressively complex programs using it.
 
@@ -166,17 +164,19 @@ As someone who had never written a book before, I found the process quite unclea
 
 That’s when I decided on Markdown. It’s simple to use, and there’s plenty of software that can easily convert `.md` files to `.html`, `.pdf`, `.tex`, and more. Plus, if I ever needed to automate custom transformations of my text, Markdown is one of the easiest formats to parse and manipulate.
 
-I wrote each chapter in separate `.md` files, and then created a Makefile to combine them into a single PDF. To do this, I used a Linux tool called `pandoc`, which made the conversion process seamless.
+I wrote each chapter in a separate `.md` file, and then created a Makefile to combine them into a single PDF. To do this, I used a tool called `pandoc` on Linux, which made the conversion process seamless.
 
-Here is how my `Makefile` script looked like:
+Here is what my `Makefile` script looked like:
 
 ```Makefile
 pdf:
 	pandoc --toc --output=out.pdf *.md # Convert MD files to a PDF file
 	pdfunite cover.pdf out.pdf tsp.pdf # Add the book cover
-	pdftotext tsp.pdf - | wc -w # Show me the word-cound
+	pdftotext tsp.pdf - | wc -w # Show me the word-count
 ```
 
-The `--toc` flag generated the Table of Contents section for me automatically (Based on Markdown headers: `#`, `##`, ...), and I also had another `.pdf` file containing the cover of my book, which I concatenated with the pandoc's output. I was tracking my process by word-count.
+The `--toc` flag generated the Table of Contents section for me automatically (Based on Markdown headers: `#`, `##`, ...), and I also had another `.pdf` file containing the cover of my book, which I concatenated with pandoc's output. I was tracking my progress by word-count.
 
-Although the books is completely human-written, I have extensively used language models to fix grammar mistakes of the content. The prompt used to edit the manuscript was a simple `fix grammar` plus the text I wanted to edit.
+I have extensively used language models to fix grammatical mistakes in this book. The prompt I used was a simple `fix grammar` plus the text I wanted to edit.
+
+By the time I gave up, I had written around two thirds of the book. I asked AI to write the parts I hadn't written, fix and test the code examples and help me prepare the book for print. The prompt I used for this one was a bit longer!

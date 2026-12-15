@@ -1,12 +1,12 @@
 # Manuscript inventory
 
-**First decision for the author — `src/0-preface.md:182`.** The claim “completely human-written” will no longer describe the book after assisted drafting. Agree on disclosure before drafting. Leave wording to the author; flag again at handoff if unresolved.
+**Author decisions received.** See [For Keyvan](for-author.md) for the agreed direction, including the authorship disclosure, and the remaining personal passages.
 
 Phase 1 reading notes, keyed to `e038148`. Line numbers within each section refer to the named file. Proposed repairs, not applied changes. Items to verify are leads, not sourced corrections. Keep the dated material and the author's opinions distinct from checkable claims. [Code map](code-map.md) · [Style guide](style-guide.md)
 
 ## Author review before drafting
 
-The complete text, from the first diary entry through the appendix, has been read in order. **Decisions are open.** The fallback column records the brief's instructions, not approvals.
+The complete text, from the first diary entry through the appendix, has been read in order. The original questions and fallbacks below are retained for reference; the author's answers take precedence.
 
 | Question | Fallback if unavailable |
 |---|---|
