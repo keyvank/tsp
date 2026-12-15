@@ -468,13 +468,37 @@ In case of scalar values, the gradient check is something like this:
 
 ## Language
 
-Large Language Models are perhaps the most important invention of our decade (2020s). LLMs are impressive but they are still using a technology we have known and using for decades, so how we didn't have them before? There are 2 important
+Large Language Models are perhaps the most important invention of our decade (2020s). LLMs are impressive but they are still using a technology we have known and used for decades, so how come we didn't have them before? There are two important things to consider:
 
-1. We didn't know a perfect encoding/decoding strategy for text data
-2. We didn't put enough hardware for training language models
+1. How do we encode a piece of text, and what do we ask the network to do with it?
+2. How much data and hardware can we afford to use for training the network?
+
+Let's forget about the second problem for now. We haven't even been able to teach our tunable gate to do all the things the gates of the first chapter could do!
 
 
 ## Gate layers
+
+### The non-trivial gate, XOR
+
+Remember how we were able to switch the behavior of our gate from AND to OR by simply changing a number? Go ahead and try to find a number that makes it an XOR gate!
+
+We would like the gate to turn on when we give it a 1 and a 0, but interestingly, giving it another 1 should turn it off! Even if we give the inputs different weights, we are still in trouble. In order for the output to change from 0 to 1 when we change the first input from 0 to 1, the weight of the first input should be positive (Assuming that the second input is 0). Now put a 1 on the second input and do the same experiment. This time the weight of the very same input should be negative!
+
+Well, how did we solve this problem in the first chapter? We didn't insist on building an XOR gate out of a single transistor! We can have a gate which tells us if ***at least one*** of the inputs is 1, and another gate which tells us if ***both*** of them are 1. Subtract the output of the second one from the first one and see what you get!
+
+```python=
+def gate(x, y, w1, w2, b):
+    return int(w1 * x + w2 * y + b > 0)
+
+
+for x in [0, 1]:
+    for y in [0, 1]:
+        a = gate(x, y, 1, 1, -0.5)
+        b = gate(x, y, 1, 1, -1.5)
+        print(x, y, gate(a, b, 1, -1, -0.5))
+```
+
+The two gates calculating `a` and `b` don't need to wait for each other in order to do their calculations. We can put them beside each other in a single ***layer***. The last gate on the other hand has to wait for both of them, so we put it in the next layer. Now the interesting question is, how can we let the computer figure out all those numbers we put in the code by hand?
 
 ## Computation graphs
 
@@ -519,13 +543,91 @@ Although one-hot encoding works perfectly when the options are limited, it doesn
 
 Let's get back to our dummy solution, where we assigned a number to each word. Let's modify this method a bit: instead of mapping a word to a single number, let's map them to multiple numbers, but in a smart way! Each of the numbers assigned to the words will have a certain meaning. The 1st dimension could specify if the word is a verb or a name, the 2nd dimension could specify if it has a positive or a negative feeling, the 3rd can specify if it's about moving or staying still and so on. This is known as a word-embedding. A mapping between words to \\(k\\) dimensional numbers. Feeding a a neural networks this way saves a lot of neurons for us. We'll only have to pass \\(k\\) numbers per each word!
 
-Our language model was getting 10 words as an input and could predict the next word as an output. Imagine we train it and works very well. What will happen if we want to predict the next word of a 3 word sentence? For sure we can’t just put those 3 word on the first three input gates of our network and expect the output to be the fourth word. It is trained to only spit out the 11th word. In fact, the input/ouputs of language models are not like that. A language model of n inputs typically has also n outputs. And each output assumes the input has a certain length:
+Our language model was getting 10 words as an input and could predict the next word as an output. Imagine we train it and it works very well. What will happen if we want to predict the next word of a 3-word sentence? For sure we can’t just put those 3 words on the first three input gates of our network and expect the output to be the fourth word. It is trained to only spit out the 11th word. A GPT-style language model of n inputs has n outputs too. And each output assumes the input has a certain length:
+
+```
+Input:   we    run   fast  and   I     sing
+Output:  run   fast  and   I     sing  song
+```
+
+Isn't this cheating? We are asking the network to tell us what comes after `we`, and we have already told it that it's `run`! We will have to make sure that the gate responsible for predicting `run` can't see anything but `we`, the one predicting `fast` can only see `we` and `run`, and etc.
 
 ## All you need is attention!
 
-If you have heard of GPT style language models (The most famous one being ChatGPT) the letters GPT stand for Generatice Pretrained Transformer. Here I’m going to talk about a revolutionary neural-network architecture named Transformer, which was first introduced by X scientists in a paper titled: “All you need is attention”
+If you have heard of GPT style language models (The most famous one being ChatGPT), the letters GPT stand for Generative Pre-trained Transformer. Here I’m going to talk about a revolutionary neural-network architecture named Transformer, which was introduced in 2017 by Ashish Vaswani and seven other researchers in a paper titled “Attention Is All You Need”.
 
-Attention mechanism which has gave us humans the hope that someday we might have AGI, is nothing but a combination of neural-network layers, which happens to be very effective in learning and generating language data.
+The attention mechanism which has given us humans the hope that someday we might have AGI, is nothing but a combination of neural-network layers, which happens to be very effective in learning and generating language data.
+
+In order to make things simpler, let's just assume that our model accepts a fixed number of tokens as input and gives out the next predicted token as output. Just like how we built an XOR gate, we can take the most naive approach and build a multi-layer perceptron. But there is something really very inconvenient about this approach when trying to build something like a chatbot. Let me explain it to you with an example. Imagine the sentence you are going to process and predict its next word is something like this:
+
+***"I'm called Keyvan, so my name is"***
+
+The word "Keyvan" is a great example of a word that we most probably have not reserved an independent token for. If you take a large piece of English text and sort the words appearing in it by number of occurrences, "Keyvan" is probably not in the first 1000. Let's assume our tokenizer decomposes the word Keyvan into "Key", "v" and "an".
+
+Now, based on this, it's obvious that the next token that should appear after ***"I'm called Keyvan, so my name is"*** should be "Key". But, think about it, is a multi-layer perceptron really able to efficiently learn to predict something like that? This is what the neural network has to do:
+
+1. Ignore the fact that the word "Key" has a meaning on its own.
+2. Find the token/tokens that are related to the name of the person.
+3. Copy those tokens one by one, and keep track of tokens it has already copied.
+
+Now put a simple "Hello!" at the beginning of the sentence. See the problem? The gate which was receiving "Key" isn't even receiving "Key" anymore!
+
+The solution? Well, you can again try to get inspiration from how your own brain really works. When you try to recall the name of someone, your brain will start looking for very specific parts of your memory, your brain will stop caring about every other piece of your memory and will try to replicate the only parts of your knowledge that matter. In terms of a neural network that predicts the next word of a sentence, sometimes all you need is a look-up in the sentence and in that case, the neural network should be able to **dynamically** figure out the words that matter the most when predicting the next word.
+
+Imagine you are in a room, full of people talking, and you want to ask a question from a friend. Remember the party we were at in the second chapter? This time, unfortunately, you don't know which one of those people is your friend! Let's say you have never seen him in person and all you know is that his name is Keyvan.
+
+You shout "Keyvan!" and someone says "Yes?" Now here is a silly question. Which one of these two things did you want to hear? "Keyvan" or "Yes?" You already knew the first one, you generated that sound yourself! You used it to select the person whose voice you wanted to hear.
+
+### A non-trivial way to search
+
+The Transformer model tries to emulate some kind of database within a neural network, but before trying to play with neurons, let's discuss the non-neural-network version of it:
+
+```python=
+import math
+
+database = [
+    ([0.52, 0.78, 0.69], [0.29, 0.51, 0.17]),
+    ([0.45, 0.54, 0.12], [0.63, 0.49, 0.91]),
+    ([0.14, 0.59, 0.53], [0.52, 0.46, 0.25]),
+    ([0.79, 0.96, 0.91], [0.32, 0.32, 0.17]),
+    ([0.01, 0.73, 0.69], [0.68, 0.73, 0.75]),
+]
+
+keys = [k for k, _ in database]
+values = [v for _, v in database]
+
+
+def closeness(a, b):
+    eps = 1e-5
+    ret = 0
+    for x, y in zip(a, b):
+        ret += (x - y) ** 2
+    return 1 / math.sqrt(ret + eps)
+
+
+def softmax(inp):
+    max_x = max(inp)
+    e_x = [math.exp(x - max_x) for x in inp]
+    sum_e_x = sum(e_x)
+    return [x / sum_e_x for x in e_x]
+
+
+to_find = [0.79, 0.96, 0.91]
+dists = softmax([closeness(k, to_find) for k in keys])
+
+res = [0, 0, 0]
+for k, v in zip(dists, values):
+    for i in range(3):
+        res[i] += k * v[i]
+
+print(res)
+```
+
+The result is `[0.32, 0.32, 0.17]`. Nothing extraordinary, right? Now change `to_find` to `[0.7, 0.8, 0.8]`. What would a regular Python dictionary do if you used tuples as keys and asked it for `database[(0.7, 0.8, 0.8)]`? It would nag that there is no such key in the dictionary! Our database on the other hand will give you a little bit of ***every*** value it has, mostly the ones whose keys resemble what you asked for. Try printing `dists` too.
+
+The difference between this creative way of searching and a regular search is very similar to the difference between a neuron and a logic gate. One of them is differentiable, and the other is not!
+
+In the terminology of the Transformer paper, `to_find` is the ***query***, and the keys and values are called, well, ***keys*** and ***values***! The interesting thing about self-attention is that all three of them are calculated from the very same sentence. Instead of the `closeness` function I made up here, we'll use a dot-product to see how much a key resembles a query.
 
 ## GPT
 
@@ -540,9 +642,9 @@ Assuming the models accepts a sentence of maximum N tokens:
         1. Each head accepts a `[num_tokens, embedding_degree]` tensor.
         2. The head is normalized with a LayerNorm function and the result is another `[num_tokens, embedding_degree]` tensor.
         3. The k, q and v vectors are calculated by multiplying the input tensor with three different `[embedding_degree, head_size]` for that layer. The results are three `[num_tokens, head_size]` tensors.
-        4. k (`[num_tokens, head_size]`) is multiplied with q^-1 (`[head_size, num_tokens]`) giving out a `[num_tokens, num_tokens]` tensor, telling us how related each word is with other words.
-        5. The upper-triangle of the matrix is zeroed out, so that the tokens cannot cheat.
-        6. A softmax layer is applied to convert the importance-matrix into a probability distribution. Now we have a `[num_tokens, num_tokens]` vector where sum of each row is 0.
+        4. Each query is dotted with all of the keys. We can do the whole thing by multiplying q (`[num_tokens, head_size]`) with the transpose of k (`[head_size, num_tokens]`) and dividing the result by the square root of `head_size`. We get a `[num_tokens, num_tokens]` tensor, telling us how related each word is to the other words.
+        5. We put minus infinity in all the entries above the diagonal, so that the tokens cannot cheat.
+        6. A softmax layer is applied to convert each row of the importance-matrix into a probability distribution. Now we have a `[num_tokens, num_tokens]` matrix where the sum of each row is 1.
         7. The result is then multiplied with the v vector, allowing the most important tokens to send their "message" to the next attention layers. The output is a `[num_tokens, head_size]` tensor.
     2. Multiple attention-heads with different parameters are applied giving us `num_heads` number of `[num_tokens, head_size]` tensors. By putting them besides each other, we'll get a `[num_tokens, embedding_degree]` tensor.
     3. The `[num_tokens, embedding_degree]` tensor is projected into another `[num_tokens, embedding_degree]` tensor through a linear layer.
@@ -589,6 +691,8 @@ In a softmax layer, each output element depends on the output of all neurons in 
 
 **Mask**
 
+Remember our cheating language model? How come we put minus infinity in part of a matrix in order to prevent it from cheating? Why not simply put zeros there? Well, try substituting a zero for \\(X_i\\) in the numerator of our softmax formula. \\(e^0=1\\)! We want the probability of paying attention to a future word to be ***zero***, so we need a number whose exponential is zero. That's why we used minus infinity.
+
 **CrossEntropy**
 
 CrossEntropy is a strategy for calculating the error of a neural network, where. A CrossEntropy layer accepts a probability distribution as its input, therefore a cross-entropy layer comes after a Softmax layer. In a cross-entropy layer, error is minimized when the output probability of the desired output is 1 and all other outputs are zero. In this scheme, we expect the error of the network to be maximized when the output of the desired neuron is 0, and to be minimized when the output of that neuron is 1. Such behavior can be obtained with a function like \\(\frac{1}{x}\\) or \\(-log(x)\\)!
@@ -603,13 +707,6 @@ Such a strategy for calculating the error of the network forces the network to l
 
 - Given a 2D array of pixels, decide if there is a cat, dog, or a human in the picture (An image classifier)
 - Given an array of words, decide what word is the next word (A language-model)
-
-## Language
-
-## Vision
-
-
------
 
 ## Our path towards Artificial General Intelligence
 
