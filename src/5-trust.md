@@ -395,8 +395,6 @@ I’ve implemented this kind of system many times out of personal interest, and 
 
 Bitcoin is safe because the collective computational power of miners working on the bitcoin blocks is so big that people can't revert or edit transactions happening in them.
 
-[MARKER]
-
 ## Coins with custom locks
 
 Although Bitcoin is the first truly widespread decentralized cryptocurrency, its way of accounting is weird and not so obvious. As a software engineer, You would expect a financial system like bitcoin to have some kind of database that maps addresses to balances, but that’s not the case for Bitcoin. Bitcoin keeps track of its user’s coins through a concept known as UTXOs. Instead of assuming a balance for each bitcoin public key, we keep track of unspent coins with specific Bitcoin value that are tagged with a public key as their owner. These coins can be splitted and merged together, creating new coins with new owners. Remember how Bitcoin considered a reward for those who mine blocks? The miners are those who create the root UTXOs, UTXOs that do not have a parent. There are good reasons why Satoshi decided to do Bitcoin’s accounting this way:
@@ -997,8 +995,6 @@ Now imagine you are the bad guy. What can you do to prevent people from connecti
 In other words, it becomes **much more costly** for the bad guy to block your internet access. Mission accomplished.
 
 You get the point! Again, I’m not going to explore the implementation details, since this book focuses on general ideas rather than low-level specifics. But from here, you should be able to understand how these protocols work—and maybe even design your own if your internet provider decides to restrict your access.
-
-[MARKER]
 
 Cryptography is the main reason why it has got difficult for the governments to prevent people from getting whatever information they want out of the internet. Encrypted information is impossible to analyze, and there is no way a man-in-the-middle can distinguish between someone actually opening a legit (In the government's opinion!) website and someone who is trying to break the rules.
 
