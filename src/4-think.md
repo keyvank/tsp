@@ -710,66 +710,100 @@ Such a strategy for calculating the error of the network forces the network to l
 
 ## Our path towards Artificial General Intelligence
 
-Here we are going to talk about a philosophical approach of building consciousness in computers.
+Here we are going to talk about a philosophical approach to building consciousness in computers.
 
-So we have been doing years and years of research on things so called Artificial Intelligence and Machine Learning, but what I'm talking about here is Artificial General Intelligence, something more than a multilayer regression model used for classifying and prediction.
-Perhaps the reason we have had a giant progress in development of Machine Learning models is all about money. These things are useful in the world we live in, we can build self-driving cars, smart recommender systems and ...
+So we have been doing years and years of research on things called Artificial Intelligence and Machine Learning, but what I'm talking about here is Artificial General Intelligence, something more than a multilayer regression model used for classification and prediction.
+
+Perhaps the reason we have made so much progress in the development of Machine Learning models is all about money. These things are useful in the world we live in, we can build self-driving cars, smart recommender systems and etc.
+
 We can't just build a business out of a human-level intelligent system. (Edit: When I wrote this paragraph, LLMs were not as sophisticated as they are today! Things are very different now)
 
-## Learning is not enough, genetic matters
+## Learning is not enough, genetics matters
 
-You can try teaching Kant Philosophy or General Theory of Relativity to your dog, but I bet it would be disappointing. The mere ability to learn is not enough, the way a brain is wired matters, and that only changes through what we call evolution.
+You can try teaching Kant's philosophy or the General Theory of Relativity to your dog, but I bet it would be disappointing. The mere ability to learn is not enough, the way a brain is wired matters too.
+
+Remember the amount of effort we put into designing a neural network that could predict a single word? Now, while training that network, did we ever give it the opportunity to decide how many layers it wanted to have? Or if it wanted to have an attention mechanism at all? We were the ones who decided all that stuff, and ***then*** we allowed the network to learn!
+
+Who did the first part of the job for us humans? A great deal of it was done through what we call evolution.
 
 ## Biological simulation isn't the right path
 
-Although researching on biological side of things could be helpful, but doing it excessively could 
+Although research on the biological side of things could be helpful, doing it excessively could get us busy solving a lot of problems that we ourselves don't even have!
+
+E.g. remember the amount of effort nature has put into converting the light coming from a scene into electrical impulses that can be understood by our brain? Now imagine we want to put a creature inside the 3D scene we rendered in the previous chapter. We have already calculated the RGB values of the pixels that creature is supposed to see. Do we really need to build an eye for him to look at our monitor?!
 
 ## We are so close to AGI!
 
-You can hear people saying that our computers can't even simulate the brain of a bee.
-Humans are smart, nature is dumb, the only thing that is making nature superior than us in engineering self-aware creatures is its vast ability to experiment different random things. Nature can create amazing stuff, but nature is not good at optimizing things. Think of it this way: 
+You can hear people saying that our computers can't even simulate the brain of a bee. Well, how accurately do you want to simulate the bee?
+
+Humans are smart, nature is dumb, the thing that makes nature superior to us in engineering self-aware creatures is its vast ability to experiment with different random things. Nature can create amazing stuff, but it doesn't have to optimize things for our computers. Think of it this way:
+
+How many computations did we have to do in the first chapter in order to add two 8-bit numbers together? We were going through a list of transistors, asking every single one of them if it wanted to change the voltage of some wire, and we had to do the whole thing over and over until none of them wanted to do so. Now how many additions can you perform with your computer in the time it took us to simulate a single addition?
+
+The problem is, in case of the adder, we knew what the shortcut version of that whole circuit was. In case of the bee, we are still looking for it! So, how close are we really? I'm not sure if we can even measure that distance.
 
 ## The Environment
 
-You want your lovely artificial creature to learn and do amazing things by himself? The first step is to give him the opportunity to do so! How can you expect a chatbot to magically understand the concept of self-awareness without giving it the chance to explore the world and distinguish himself with others?
-Humans are impressive and amazing, but the environment that was complex (yet not overly complicated) and creative enough that gave organisms the opportunity to evolve to the level of human mind is just brilliant. It's not about how to build a brain, but more about how to build an appropriate **environment** where a brain can evolve.
+You want your lovely artificial creature to learn and do amazing things by himself? The first step is to give him the opportunity to do so! How can you expect a chatbot to magically understand the concept of self-awareness without giving it the chance to explore the world and distinguish itself from others?
+
+Humans are impressive and amazing, but the environment that was complex (yet not overly complicated) and creative enough to give organisms the opportunity to evolve to the level of the human mind is just brilliant. It's not about how to build a brain, but more about how to build an appropriate **environment** where a brain can evolve.
 
 ## Let's act like a God
 
-The very first thing we need for creation of a self-aware creature, is a ***goal***. Simplest form of a goal is ***survival***, which simply means, to exist. In order to make existence a goal, we need to put concepts and things which harms the existence of that creature. We can make the creature dependent on some concept and intentionally take it away from him. Let's call that concept:
+The very first thing we need for the creation of our creature is a ***goal***. The simplest form of a goal is ***survival***, which simply means, to exist. In order to make existence a goal, we need to put things in our world which can harm the existence of that creature. We can make the creature dependent on something and intentionally take it away from him.
 
-*Look, but don't touch. Touch, but don't taste. Taste, but don't swallow...*
+*Look, but don't touch. Touch, but don't taste. Taste, but don't swallow...* (To paraphrase a line from the movie The Devil's Advocate)
+
+Let's say we add an integer variable named `energy` to each of our creatures, and decrement it in every iteration of our simulation. When it reaches zero, we simply remove the creature from our list. Now, let's put some extra pixels on the screen, and whenever a creature reaches one of those pixels, remove the pixel and increment the `energy` of that creature by, let's say, 100.
+
+Did you notice that we just invented ***food***? What I find interesting is that we didn't tell the creature that those pixels were food. In fact, we didn't even tell him that he should go towards them. You and I know that there is an `if` somewhere in our code that relates the position of a pixel to the lifetime of a Python object, but how on earth is that Python object going to figure it out?!
 
 ## We can't afford infinite randomness
 
-The infinite monkey theorem states that a single monkey randomly hitting the keys of a keyboard for an infinite amount of time can write any given text, even complete works of Shakespear. But our computer resources, as opposed to the atoms in our universe, is limited. So we can't build intelligence by bruteforcing simulated atoms in a simulated world!
+The infinite monkey theorem states that a single monkey randomly hitting the keys of a keyboard for an infinite amount of time will almost surely type any given finite text, even the complete works of Shakespeare. But our computer resources are limited. So we can't build intelligence by brute-forcing simulated atoms in a simulated world!
 
-## Death, gene's weapon for survival
+Well, we don't have to. Let's give our creature a couple of eyes (Even a single pixel per eye will do for now!), a couple of legs and a bunch of tunable gates connecting his eyes to his legs. We can start by randomly connecting them together. Perhaps one of our creatures will go round and round in a small circle for his entire life. Another one may just keep going forward. The second one has a good chance of accidentally finding something to eat.
 
-There is no reason for a cell, organism or creature to get old and die, as soon as in some part of its code, it is programmed to restore itself by consuming the materials around him (aka food). But most of the animals die (There are some exceptions, some kind of Marjan in Japan never dies by aging), why that happens?
-Paradoxically, the death phenomenon can be an important reason why human-level intelligence exists!
-Only the genes who die after sometime, will survive.
-The population will boom in an unexpected way and that could lead to the extinction of that specy.
+Now, as soon as the second one has enough energy for two creatures, let's make a copy of him, give half of his energy to the copy and slightly change one of the connections of the copy. See the difference? We didn't throw away all the work that had accidentally resulted in a creature capable of walking on a straight line, in order to experiment with a creature that can turn to the left!
 
-Charles Darwin was always wondering why depression exists.
+## Death, a gene's weapon for survival
+
+There is no reason for our imaginary creature to get old and die as long as it is programmed to restore itself by consuming the materials around it (aka food). In fact we haven't even defined a variable for keeping track of his age. So why bother removing the poor guy from our list at all? Why not just let him stay there, even when he runs out of energy?
+
+Try it! If we keep creating copies of the creatures and never remove any of them, after some time, most of the CPU time of our simulator may be spent on simulating creatures that have never been able to find a single piece of food in their entire life!
+
+There is also something strange about the death of our second creature. If you look at the list of creatures after his death, you may find out that almost all of them have inherited the few connections that made him walk on a straight line. The creature is gone, but that little piece of information is now more alive than ever! (I'm not claiming that this explains why we humans get old and die.)
 
 ## Consciousness is a loop
 
-There are several evidences supporting the idea, that consciousness is the result of a loop in our nervous system, created during the evolution. Simple creatures do not have it, and the loop gets stronger and stronger when we reach to homo-sapiens. A loop in the input/output gateways of our brain make the "thinking of thinking" phenomenon possible.
+Here is an idea: what if a loop in the input/output gateways of our brain makes the "thinking of thinking" phenomenon possible?
 
-People with schizophrenia cannot distinguish between feedback inputs and environmental inputs, so they may hear sounds, that do not exist in real world, driving them crazy.  Thinking is like talking without making sounds, and redirecting it back to your brain without hearing it. A healthy brain would expect to hear a sound whenever it talks. Whenever this expectation is somehow broken, the brain cannot recognize if the voice it is hearing is external or it is somebody else inside his brain. It is kind of brain's failure in removing its own voice's echo.
+When you talk, you also hear yourself talking. How come you don't get surprised by what you hear? Your ears don't have a separate input pin for your own voice! In fact, you can think of some of your thinking as talking without making sounds, and redirecting the result back to your brain without the need for hearing it.
 
-## How to experiment self-awareness?
+One of the hypotheses about why some people with schizophrenia hear voices is that the brain has difficulty recognizing some of its own internally generated signals. It's kind of like having difficulty recognizing your own voice's echo. Whether a feedback loop is enough for making a creature conscious or not is a whole different question. Remember, even our stupidly simple counter had a feedback loop!
 
-*In an experiment known as the "rouge test," mothers wiped a bit of rouge on the noses of their children and placed them in front of a mirror. Before 15 months, children look at the reflection and see a red spot on the nose in the mirror, but they don't realize that the red spot is on their own nose. When children are between 15 and 24 months, they begin to realize that the reflection they see is their own, and they either point to the red nose or try to wipe away the rouge. In other words, they understand that the reflection in the mirror is more than a familiar face–it is their own face.*
+## How to experiment with self-awareness?
+
+In an experiment known as the "rouge test", a bit of rouge is put on the nose of a child, and the child is placed in front of a mirror. Now, if you see a red spot on the nose of the guy in front of you and want to remove it, where would you put your finger? On the mirror, or on ***your own nose***? Interestingly, many children start touching their own nose in this experiment during the second year of their lives.
+
+How would you put a mirror in our simulated world? Easy! Just draw a second copy of the creature in front of him and feed the movements of the original creature to the copy. Now after some time, disconnect the two and let the copy do whatever it wants to do. How long will it take the first creature to figure out that the guy in front of him is no longer himself?
+
+And here is a more challenging question for you, how would ***you*** figure out that he has figured it out?!
 
 ## Last step, abstract thinking
 
-Your creature is now able to find food, escape from dangers, communicate with others and be self-aware. Congratulations! You just built a dog! So what's next? What makes homo-sapiens different with ordinary mammals? People say its our ability to think about things that do not exist. 
-Abstract Thinking isn't a MUST in our world to survive (That's why most animals can't write poems or do math in order to survive), but having it happened to be extremely helpful. Abstract Thinking helped us to unite under the name of 
+Let's assume your creature is now able to find food, escape from dangers, communicate with others and be self-aware. Congratulations! You just built a dog! So what's next? What makes Homo sapiens different from ordinary mammals? People say it's our ability to think about things that do not exist.
+
+Abstract thinking isn't a MUST in our world to survive (You don't have to be able to write poems or do math in order to survive), but having it happened to be extremely helpful. Abstract thinking helped us to unite under a name, even when we had never seen each other.
+
+Let's get back to our imaginary world. One of the creatures helps another one find food, and the other one promises to give him half of the food he finds tomorrow. Where in our 2D array of pixels is that ***promise*** stored? Nowhere! You and I, the gods of this world, didn't even consider such a thing when we were designing the data structures of our universe!
 
 ## Evolution is decentralized
 
-Humans have always had the dream of replicating themselves by building creatures that have the intellectualual abilities of a human (Or even beyond). You can see how much we fantasize about human-made intelligence in the books, paintings, movies and etc.
+Humans have always had the dream of replicating themselves by building creatures that have the intellectual abilities of a human (Or even beyond). You can see how much we fantasize about human-made intelligence in books, paintings, movies and etc.
 
------
+There is something about our simulation that you might have missed. Where is the piece of code that goes through all of our creatures, sorts them according to their intelligence and decides which one of them should be replicated? There is no such piece of code! Each creature is busy doing his own stuff, and by eating a single pixel, he is also changing the environment in which all the other creatures are trying to survive.
+
+Now if you ask me to write a function that gets two brains as its inputs and tells you which one is more intelligent, I have absolutely no idea where to start. But I can easily write a function that gets two points on a 2D plane and tells you if they coincide with each other. That's all we needed to let a creature eat a piece of food!
+
+I'm not sure if we will ever get to the guy who made the promise by starting with such a simple function. But let's assume we did. What if tomorrow he finds the food, eats the whole thing himself and tells his friend that he couldn't find anything?!

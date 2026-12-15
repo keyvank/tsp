@@ -5,9 +5,9 @@ These are the places that need your own words or confirmation. The line numbers 
 ## Personal passages
 
 - [ ] **Preface, “Existential Rambling”, February 10th, 2026 (0:25).** What were you going to say after “I can't believe I have ”? The parenthesis is still yours to finish. Your new “I gave up” remark is a separate, undated edit so it doesn't put those words in your mouth on February 10th.
-- [ ] **Think!, “Let's act like a God” (4:642–644).** Did you have a particular name in mind for the thing the creature depends on? Is the italic “Look, but don't touch…” line meant as a quotation from a particular source?
-- [ ] **Think!, “Death, gene's weapon for survival” (4:652–657).** Which organism did you mean by “Marjan in Japan”? Do you remember the source for the observation about Darwin and depression?
-- [ ] **Think!, “Last step, abstract thinking” (4:672).** Did you have a specific example in mind after “unite under the name of”? The essay can make the point without choosing a belief for you.
+- [ ] **Think!, “Let's act like a God” (4:642–644).** I used a variable named `energy` and pixels as food. Did you have a particular name in mind? The italic “Look, but don't touch…” line is marked as a paraphrase from *The Devil's Advocate*; please confirm.
+- [ ] **Think!, “Death, gene's weapon for survival” (4:652–657).** Which organism did you mean by “Marjan in Japan”? Do you remember the source for “Charles Darwin was always wondering why depression exists”? These two unverified notes are parked here. The section currently illustrates the idea with your simulated creatures.
+- [ ] **Think!, “Last step, abstract thinking” (4:672).** Did you have a specific example in mind after “unite under the name of”? I used a promise between the creatures as a bridge to *Trust!*.
 - [ ] **Trust!, “Vanilla KV Stores” (5:392).** You mention a model you've implemented many times. If you have a particular design or snippet you want to share, please supply it. An illustrative example shouldn't be passed off as your own implementation.
 
 ## Before print
