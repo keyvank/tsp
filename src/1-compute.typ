@@ -450,9 +450,9 @@ NOT gates are probably the simplest components you can build using the current p
 
 A NAND gate is a logic gate that outputs 0 if and only if both of its inputs are 1. It is essentially an AND gate with its output inverted. It can be proven that all the basic logic gates (AND, OR, NOT) can be built using different combinations of this single gate:
 
-- $N O T \( x \) = N A N D \( x \, x \)$
-- $A N D \( x \, y \) = N O T \( N A N D \( x \, y \) \) = N A N D \( N A N D \( x \, y \) \, N A N D \( x \, y \) \)$
-- $O R \( x \, y \) = N A N D \( N O T \( x \) \, N O T \( y \) \) = N A N D \( N A N D \( x \, x \) \, N A N D \( y \, y \) \)$
+- $"NOT" \( x \) = "NAND" \( x \, x \)$
+- $"AND" \( x \, y \) = "NOT" \( "NAND" \( x \, y \) \) = "NAND" \( "NAND" \( x \, y \) \, "NAND" \( x \, y \) \)$
+- $"OR" \( x \, y \) = "NAND" \( "NOT" \( x \) \, "NOT" \( y \) \) = "NAND" \( "NAND" \( x \, x \) \, "NAND" \( y \, y \) \)$
 
 It is the "mother gate" of all logic circuits. Although building everything with NAND gates would be very inefficient in practice, for the sake of simplicity, let's try to construct other gates by connecting them together.
 
@@ -501,7 +501,7 @@ def Nor(circuit, in_a, in_b, out):
     circuit.add_component(NTransistor(in_b, circuit.zero(), out))
 ```
 
-An XOR gate is another incredibly useful gate that comes in handy when building circuits that can perform numerical additions. The XOR gate outputs 1 only when the inputs are unequal, and outputs 0 when they are equal. XOR gates can be built from AND, OR, and NOT gates: $X o r \( x \, y \) = O r \( A n d \( x \, N o t \( y \) \) \, A n d \( N o t \( x \) \, y \) \)$. However, since XOR gates will be used frequently in our future circuits, it makes more sense to provide a transistor-level implementation for them, as this will require fewer transistors!
+An XOR gate is another incredibly useful gate that comes in handy when building circuits that can perform numerical additions. The XOR gate outputs 1 only when the inputs are unequal, and outputs 0 when they are equal. XOR gates can be built from AND, OR, and NOT gates: $"Xor" \( x \, y \) = "Or" \( "And" \( x \, "Not" \( y \) \) \, "And" \( "Not" \( x \) \, y \) \)$. However, since XOR gates will be used frequently in our future circuits, it makes more sense to provide a transistor-level implementation for them, as this will require fewer transistors!
 
 ```python
 def Xor(circuit, in_a, in_b, out):
@@ -555,7 +555,7 @@ In this way, we approach building the circuit step by step, using logic gates to
 
 The relation of the second digit with A and B is very familiar; it's essentially an AND gate! Try to figure out how the first digit can be calculated by combining primitive gates. (Hint: It outputs 1 only when A is 0 AND B is 1, or A is 1 AND B is 0.)
 
-*_Answer:_* It's an XOR gate! ($X o r \( x \, y \) = O r \( A n d \( x \, N o t \( y \) \) \, A n d \( N o t \( x \) \, y \) \)$), and here is the Python code for the entire thing:
+*_Answer:_* It's an XOR gate! ($"Xor" \( x \, y \) = "Or" \( "And" \( x \, "Not" \( y \) \) \, "And" \( "Not" \( x \) \, y \) \)$), and here is the Python code for the entire thing:
 
 ```python
 def HalfAdder(circuit, in_a, in_b, out_sum, out_carry):
@@ -662,16 +662,16 @@ Here, we are checking if the outputs are correct for all possible pairs of bytes
 
 So far, we have been able to implement the addition operation by combining N and P transistors. Our adder is limited to 8 bits, meaning that the input and output values are all in the range $\[ 0 \, 255 \]$ if we ignore the carry wire. If you try to add two numbers whose sum exceeds 255, you will still get a result in the range $\[ 0 \, 255 \]$. This happens because a number larger than 255 cannot be represented by 8 bits, and an *_overflow_* occurs. Upon closer inspection, you'll notice that what we have designed isn't the typical addition operation we are used to in elementary school mathematics; instead, it's addition modulo 256.
 
-$ a xor b = \( a + b \) mod med 256 $
+$ a +_256 b = \( a + b \) mod med 256 $
 
 It is good to know that this kind of addition has some interesting properties:
 
-+ $\( a xor b \) xor c = a xor \( b xor c \)$
-+ For every byte $x$, there is a byte $y$, where $x xor y = 0$. $y$ is known as the negative of $x$.
++ $\( a +_256 b \) +_256 c = a +_256 \( b +_256 c \)$
++ For every byte $x$, there is a byte $y$, where $x +_256 y = 0$. $y$ is known as the negative of $x$.
 
-In our 8-bit world, the negative of a non-zero number can be calculated by subtracting that number from $2^8 = 256$. For example, the negative of $10$ is $256 - 10 = 246$, so $10 xor 246 = 0$.
+In our 8-bit world, the negative of a non-zero number can be calculated by subtracting that number from $2^8 = 256$. For example, the negative of $10$ is $256 - 10 = 246$, so $10 +_256 246 = 0$.
 
-Surprisingly, the number $246$ behaves exactly like $- 10$. Try adding $246$ to $15$. You will get $246 xor 15 = 5$ which is the same as $15 + \( - 10 \)$! This has an important implication: we can perform subtraction without designing a new adder! All we need to do is negate the number. Take the XOR of that number with `11111111` (Which flips all the bits and gives $255 - a$), and then add $1$ to it. This is how you take the two's complement of a number. Try it with zero too, the result will overflow and you'll get zero again!
+Surprisingly, the number $246$ behaves exactly like $- 10$. Try adding $246$ to $15$. You will get $246 +_256 15 = 5$ which is the same as $15 + \( - 10 \)$! This has an important implication: we can perform subtraction without designing a new adder! All we need to do is negate the number. Take the XOR of that number with `11111111` (Which flips all the bits and gives $255 - a$), and then add $1$ to it. This is how you take the two's complement of a number. Try it with zero too, the result will overflow and you'll get zero again!
 
 By the way, where do you think we can get that extra 1 from? Remember the `in_carry` wire of the very first full-adder which we connected to the ground? Connect it to `circuit.one()` instead!
 
@@ -1392,7 +1392,7 @@ Unlike the `InstructionPointer`, which is automatically incremented unless we ju
 
 To describe this behavior using multiplexers, we can introduce two input signals, `is_fwd` and `is_bwd`, which are provided by the `Decoder` module and indicate whether the current instruction is FWD or BWD.
 
-From these signals, we can derive an intermediate signal `is_fwd_bwd` that indicates whether the current instruction modifies the data pointer at all. If neither instruction is active, the data pointer retains its previous value. We can also define a `data_pointer_next` signal that holds `data_pointer + 1` when `is_fwd` is high, and `data_pointer - 1` when is\_bwd is high.
+From these signals, we can derive an intermediate signal `is_fwd_bwd` that indicates whether the current instruction modifies the data pointer at all. If neither instruction is active, the data pointer retains its previous value. We can also define a `data_pointer_next` signal that holds `data_pointer + 1` when `is_fwd` is high, and `data_pointer - 1` when `is_bwd` is high.
 
 ```
 IsFwdOrBwd = IsFwd | IsBwd
@@ -1400,7 +1400,7 @@ DataPtrNext = IsFwd ? (DataPtr + 1) : (DataPtr - 1)
 DataPtr = IsFwdOrBwd ? DataPtrNext : DataPtr
 ```
 
-In the Python implementation of this logic, we first precompute the incremented and decremented versions of the data pointer by adding `0b00000001` and `0b11111111` (i.e., --1 in two's complement) to the current data pointer, respectively. We then feed either the original value, the incremented value, or the decremented value back into the data pointer register, following the logic described above using two multiplexers.
+In the Python implementation of this logic, we first precompute the incremented and decremented versions of the data pointer by adding `0b00000001` and `0b11111111` (i.e., −1 in two's complement) to the current data pointer, respectively. We then feed either the original value, the incremented value, or the decremented value back into the data pointer register, following the logic described above using two multiplexers.
 
 ```python
 def DataPointer(circuit, in_clk, in_is_fwd, in_is_bwd, data_pointer):
@@ -1542,7 +1542,7 @@ Did you notice the `assume` again? The instruction pointer needs to know the val
 Remember the `PRNT` instruction? It allows our computer to communicate with the external world! Our interface consists of two outputs from the CPU module: `out_data` and `out_ready`.
 
 - `out_data` is an 8-bit output representing the value the CPU intends to send to the outside world (for example, it could be the letter `H` in a program that prints `Hello world!`).
-- `out_ready` is a 1-bit flag indicating whether there is valid data on out\_data to be written.
+- `out_ready` is a 1-bit flag indicating whether there is valid data on `out_data` to be written.
 
 To satisfy this interface, we simply connect the `is_prnt` output from our `Decoder` to `out_ready` and forward the output of the `DataMemory` module to `out_data`. This way, `out_data` always reflects the value at the current data pointer location, but it is only recognized as an output when the CPU is executing a `PRNT` instruction, just as intended!
 
@@ -2255,7 +2255,7 @@ Remember how many transistors we needed in order to do a single 8-bit addition? 
 
 What is the probability of throwing a fair die and getting a value less than or equal to 3? Easy! There are a total of 3 such outcomes (1, 2 and 3), thus, dividing $3 / 6$ gives us 0.5. In the general case, the probability of getting an outcome less than or equal to $n$ would be $n / 6$ for $n = 1 \, 2 \, dots.h \, 6$.
 
-Now imagine we have two dice. If we throw them independently, what is the probability of getting a value less than or equal to $n_1$ for the first die and a value less than or equal to $n_2$ for the second one? Based on the rules of probability, we know that the probability would be $n_1 / 6 times n_2 / 6 = frac(n_1 n_2, 36)$. For example, in case $n_1 = 3$ and $n_2 = 2$, the probability would be $3 / 6 2 / 6 = 1 / 6$. As you can see, a multiplication is happening here.
+Now imagine we have two dice. If we throw them independently, what is the probability of getting a value less than or equal to $n_1$ for the first die and a value less than or equal to $n_2$ for the second one? Based on the rules of probability, we know that the probability would be $n_1 / 6 times n_2 / 6 = frac(n_1 n_2, 36)$. For example, in case $n_1 = 3$ and $n_2 = 2$, the probability would be $3 / 6 times 2 / 6 = 1 / 6$. As you can see, a multiplication is happening here.
 
 Now, the point is you don't have to do the calculation yourself. You can let the universe do it for you: just throw the pair of dice as many times as you can, and count the cases where the first die got at most 3 and the second die got at most 2, and then divide it by the total number of experiments. If you perform the experiment many times, the calculated value will tend to $1 / 6$.
 
@@ -2415,7 +2415,7 @@ class QuantumState:
 
 As you can see in the code, our n-qubit register is a list of $2^n$ complex numbers. Since the probabilities of all possible answers should add up to 1, our state is a *_unit vector_* (A vector of length 1). That's what the `is_unitary` method checks.
 
-The gates we'll be playing with are transformations that preserve the length of every state vector. They can be represented with square matrices called *_unitary matrices_*. The `apply` method applies a quantum gate $T$ (Which is basically a $2^n times 2^n$ matrix) to our state, resulting in a new state: $S_(n e x t) = T times S$.
+The gates we'll be playing with are transformations that preserve the length of every state vector. They can be represented with square matrices called *_unitary matrices_*. The `apply` method applies a quantum gate $T$ (Which is basically a $2^n times 2^n$ matrix) to our state, resulting in a new state: $S_("next") = T times S$.
 
 Lastly, we have added an `observe` function which throws a die (Using Python's `random.random()` function) and decides what the result of a measurement would be. Our `sample` function repeats the experiment many times. Notice that we are cheating a bit here. We have the entire list of amplitudes in our computer's memory and we can read it as many times as we want. With a real quantum computer we would have to prepare the state all over again for each experiment!
 
@@ -2653,7 +2653,7 @@ Now, in Grover's algorithm too, we want the amplitude of one of the possible ans
 
 Now imagine somebody gives us a gate that does a very useless thing. It multiplies the amplitude of the correct answer by −1 and leaves the other ones untouched! It's called an *_oracle_*. If we try to measure the state at this point, what is the probability of seeing the correct answer? Still $1 / 8$, since $\( - a \)^2 = a^2$!
 
-Here is the trick. Calculate the average of all the amplitudes. We have seven $a$s and one $- a$, so the average is $6 a \/ 8$. Now mirror every single number around this average. I.e. if a number is 2 units below the average, put it 2 units above the average and vice versa. The formula is simply $x_(n e w) = 2 times a v e r a g e - x$.
+Here is the trick. Calculate the average of all the amplitudes. We have seven $a$s and one $- a$, so the average is $6 a \/ 8$. Now mirror every single number around this average. I.e. if a number is 2 units below the average, put it 2 units above the average and vice versa. The formula is simply $x_("new") = 2 times "average" - x$.
 
 What happens to our poor negative number? It becomes $2.5 a$, while all the others become $0.5 a$! And we didn't even have to know which one was negative to perform this operation! Look at the `diffusion` matrix below. Every row calculates twice the average, and subtracts one of the original numbers from it.
 

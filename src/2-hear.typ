@@ -125,7 +125,7 @@ $ sin \( 2 pi f t \) $
 
 $t$ is the variable of time in seconds, and $f$ is the frequency. Plot this function and you'll see that the function oscillates between -1 and 1, for exactly $f$ times during 1 second.
 
-#plate("sine.svg", 74%)[sin(2.pi.5t) does 5 full cycles in 1 second]
+#plate("sine.svg", 74%)[A 5 Hz sine wave does 5 full cycles in 1 second.]
 
 Since $t$ is a real number, there are infinitely many possible values for it (Even in a limited range like $\[ 0 \, 1 \]$). We can't send infinitely many numbers to `pacat` in a finite time. A solution is to increase $t$ by a fixed number, and take a *sample* out of the function. How fast we take samples from our function determines our *_sampling rate_*. A sampling rate of 100 means that we are taking 100 samples per second. In order to reach a sampling rate of 100, we have to increase $t$ by 0.01 every time we take a new sample. The sampling rate should be high enough so that we are able to generate a wide range of frequencies, otherwise it'll become useless.
 
@@ -1249,15 +1249,15 @@ By skipping one out of every two samples, we were able to halve the length of th
 
 Looking carefully, by skipping the samples, what we are actually doing is taking the samples like this:
 
-$ o u t \[ i \] = i n \[ 2 i \] $
+$ "out" \[ i \] = "in" \[ 2 i \] $
 
 Changing the coefficient to 3 makes our input sound 3 times faster. But what if we want to make it only 1.5 times faster?
 
-$ o u t \[ i \] = i n \[ 1.5 i \] $
+$ "out" \[ i \] = "in" \[ 1.5 i \] $
 
 Unfortunately, the digital signals we are processing in our computer are discrete, meaning that they are sequences of numbers, the result of sampling the signal at fixed intervals, and you don't directly have the signal in between two samples. Although we don't have that data, we can try to guess it! A very simple prediction model assumes that we can connect two consecutive samples with a straight line. This is called *_linear interpolation_*.
 
-In other words, you can assume that $i n p \[ 5.5 \] tilde.eq frac(i n p \[ 5 \] + i n p \[ 6 \], 2)$
+In other words, you can assume that $"inp" \[ 5.5 \] tilde.eq frac("inp" \[ 5 \] + "inp" \[ 6 \], 2)$
 
 Let's substitute the `while` loop in `filter.py` with the following code. It's very inefficient, it will read the whole recording into memory before giving us a single sample!
 

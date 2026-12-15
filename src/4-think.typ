@@ -93,7 +93,7 @@ There are many ways you can encode a location into numbers:
 The area/age could also be fed:
 
 + Directly as a number in $m^2$ or years
-+ Scaled to a number between 0 and 1 (E.g. by calculating $frac(a r e a, a r e a_(m a x))$)
++ Scaled to a number between 0 and 1 (E.g. by calculating $frac("area", "area"_("max"))$)
 
 And just like the way we design an encoding for the inputs, we may also design a decoding algorithm for our output. After that, the neural network itself will try to find a mapping between input/output data based on the way we encode/decode our data.
 
@@ -1096,7 +1096,7 @@ def normalize(row):
 
 Now imagine the average and the standard deviation were constants. To propagate the gradients backwards, all we had to do was to divide them by `s`. Unfortunately, by changing a single element we are also changing those two guys! Let's call the normalized row $y$ and the gradients we received from the next layer $g$. For a row of length $n$, the derivatives of the average and `s` with respect to the $i$th input are $1 \/ n$ and $y_i \/ n$, respectively. Applying the chain rule, we get:
 
-$ frac(partial E, partial x_i) = frac(g_i - upright(m e a n) \( g \) - y_i upright(m e a n) \( g ⊙ y \), s) $
+$ frac(partial E, partial x_i) = frac(g_i - upright("mean") \( g \) - y_i upright("mean") \( g ⊙ y \), s) $
 
 The multiplication inside the last `mean` is element-wise. If you don't believe me, remember that we have written a piece of software for checking my calculations!
 

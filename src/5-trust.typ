@@ -42,11 +42,11 @@ But there is a problem: in order to encrypt and decrypt using an arbitrary $n$-c
 
 Let's analyze the problem by using more primitive pieces of data as our source texts. Imagine we are working with binary strings. In a binary string, the smallest piece of information is stored inside a bit, which can be either 0 or 1. Our alphabet has 2 characters in a binary string so $alpha = 2$. Now let's say we want to use a monoalphabetic cipher for encrypting/decrypting the string. So we should create a 1-bit to 1-bit mapping for our encryption algorithm. There are only two ways we can build such a mapping!
 
-$ e n c_1 \( 0 \) = 0 quad quad e n c_1 \( 1 \) = 1 $
+$ "enc"_1 \( 0 \) = 0 quad quad "enc"_1 \( 1 \) = 1 $
 
 And:
 
-$ e n c_2 \( 0 \) = 1 quad quad e n c_2 \( 1 \) = 0 $
+$ "enc"_2 \( 0 \) = 1 quad quad "enc"_2 \( 1 \) = 0 $
 
 So, either the ciphertext itself is the original message, or you just have to swap the bits (I.e. change zeros to ones and vice versa). Hopefully both versions won't make sense at the same time!
 
@@ -171,11 +171,11 @@ Let's assume that these points are "things" that can be added together, just lik
 
 Here is the trick: if you pick two different points $P_1$ and $P_2$, and connect them through a straight line, the line will hit the curve again in an extra point $P_3$ (Unless the line is completely vertical, and sometimes that extra point coincides with one of the first two). Notice that this happens because there is an $x^3$ component within our equation! Substitute $y = m x + c$ in the equation. You have a cubic equation and already know two of its roots. Remember how we found the missing roots in the third chapter?
 
-Now let's make a brilliant assumption: if you add the three points that reside on a straight line together, the result will be *_some imaginary point_* that behaves like a zero. So: $P_1 + P_2 + P_3 = P_(z e r o)$
+Now let's make a brilliant assumption: if you add the three points that reside on a straight line together, the result will be *_some imaginary point_* that behaves like a zero. So: $P_1 + P_2 + P_3 = P_("zero")$
 
-What do I mean by "behaves like a zero"? Just like the regular 0, when you add the zero-point to a point, it should leave it untouched, so: $P + P_(z e r o) = P$. You can't find a regular $\( x \, y \)$ pair on our curve that acts as this zero-point, so we have to make it up, and pretend it always existed! (Very similar to our approach with imaginary numbers!) It's called the point at infinity.
+What do I mean by "behaves like a zero"? Just like the regular 0, when you add the zero-point to a point, it should leave it untouched, so: $P + P_("zero") = P$. You can't find a regular $\( x \, y \)$ pair on our curve that acts as this zero-point, so we have to make it up, and pretend it always existed! (Very similar to our approach with imaginary numbers!) It's called the point at infinity.
 
-When the line you draw is parallel to the vertical axis, we take the third point to be the point at infinity, which means: $P_1 + P_2 = P_(z e r o)$. By moving one of the points to the right hand side, we'll get: $P_2 = - P_1$. This means that you can get the negative of a point by simply negating its $y$ coordinate!
+When the line you draw is parallel to the vertical axis, we take the third point to be the point at infinity, which means: $P_1 + P_2 = P_("zero")$. By moving one of the points to the right hand side, we'll get: $P_2 = - P_1$. This means that you can get the negative of a point by simply negating its $y$ coordinate!
 
 Also, in the case in which the line intersects the curve in 3 points, we can move the third point to the right hand side and then we'll have: $P_1 + P_2 = - P_3$. We'll just need to draw a line between the points we are going to add, find the third intersection, and then negate it by finding the mirrored point, as illustrated below:
 
@@ -432,9 +432,9 @@ In our Hashcash example, we require the email sender to "work" approximately as 
 
 Satoshi Nakamoto took advantage of an interesting fact about proof-of-work puzzles. After solving a proof-of-work puzzle, you can append some more data to the hash of the whole thing and try to solve the proof-of-work puzzle again for the new data.
 
-Suppose we first find $n o n c e_0$ such that: $H \( d a t a_0 \| n o n c e_0 \) < theta$. We then append $d a t a_1$ to the hash of old data and find $n o n c e_1$ such that $H \( H \( d a t a_0 \| n o n c e_0 \) \| d a t a_1 \| n o n c e_1 \) < theta$
+Suppose we first find $"nonce"_0$ such that: $H \( "data"_0 \| "nonce"_0 \) < theta$. We then append $"data"_1$ to the hash of old data and find $"nonce"_1$ such that $H \( H \( "data"_0 \| "nonce"_0 \) \| "data"_1 \| "nonce"_1 \) < theta$
 
-Here `|` means concatenation. Notice that although we were busy solving a puzzle for $d a t a_1$, we have also done some extra work committing to $d a t a_0$! Altering $d a t a_0$ will almost certainly invalidate the first proof-of-work, and changing its hash in the second puzzle will almost certainly invalidate the second one too. Assuming that it takes 1 minute on average to find an appropriate nonce for a piece of data, altering $d a t a_0$ requires us to solve 2 proof-of-work puzzles, spending on average two minutes of CPU time. The longer the chain is, the harder it becomes to alter older data.
+Here `|` means concatenation. Notice that although we were busy solving a puzzle for $"data"_1$, we have also done some extra work committing to $"data"_0$! Altering $"data"_0$ will almost certainly invalidate the first proof-of-work, and changing its hash in the second puzzle will almost certainly invalidate the second one too. Assuming that it takes 1 minute on average to find an appropriate nonce for a piece of data, altering $"data"_0$ requires us to solve 2 proof-of-work puzzles, spending on average two minutes of CPU time. The longer the chain is, the harder it becomes to alter older data.
 
 == Proof-of-Work on financial transactions <proof-of-work-on-financial-transactions>
 
@@ -658,7 +658,7 @@ There is a little bug in the date of the experiment though! The Bitcoin network 
 
 Bitcoin had an intellectual community back then (It still has!). There were a lot of people talking about ways they could improve Bitcoin in public forums and chat-rooms. In July 2011 someone named QuantumMechanic started a topic on Bitcointalk titled "Proof of stake instead of proof of work". What if instead of caring about how much computational power someone has, we care about how much money he has at stake?
 
-Let's try to invent such a system ourselves. If you remember, our Proof-of-Work puzzle expected you to try, on average, $2^256 / theta$ different nonces in order to find the appropriate nonce. Here we are going to make the puzzle easier for people with more coins. So we somehow have to *_increase_* $theta$ in case of a higher stake and reduce it for lower stakes. One way we can handle this is by multiplying $theta$ by $S_(u s e r) / S_(t o t a l)$ (Where $S_(u s e r)$ is this user's stake and $S_(t o t a l)$ is the sum of the stakes of all users). This way, someone with twice as much money at stake will on average need half as many trials.
+Let's try to invent such a system ourselves. If you remember, our Proof-of-Work puzzle expected you to try, on average, $2^256 / theta$ different nonces in order to find the appropriate nonce. Here we are going to make the puzzle easier for people with more coins. So we somehow have to *_increase_* $theta$ in case of a higher stake and reduce it for lower stakes. One way we can handle this is by multiplying $theta$ by $S_("user") / S_("total")$ (Where $S_("user")$ is this user's stake and $S_("total")$ is the sum of the stakes of all users). This way, someone with twice as much money at stake will on average need half as many trials.
 
 This really brings in some kind of PoS at first look but, unfortunately, people with hardware advantages can still take advantage of them. The discussed algorithm is a step towards PoS, but it is not a pure PoS, as it inherits a lot of the weaknesses of a PoW algorithm.
 
@@ -836,7 +836,7 @@ The math we are used to is all about different operations you can perform on num
     [Banana], [Banana], [Banana],
 )
 
-Unfortunately, the math we have just invented on fruits does not obey some of the properties we are used to when adding numbers. For example, you might expect that $O r a n g e + B a n a n a$ is equal to $B a n a n a + O r a n g e$, but in our new, randomly invented math, that's not the case. There are other missing features too, for example: $\( A p p l e + O r a n g e \) + B a n a n a$ is not equal to $A p p l e + \( O r a n g e + B a n a n a \)$! Try to redesign the $+$ operation, so that we have the mentioned properties in our fruit-math too.
+Unfortunately, the math we have just invented on fruits does not obey some of the properties we are used to when adding numbers. For example, you might expect that $"Orange" + "Banana"$ is equal to $"Banana" + "Orange"$, but in our new, randomly invented math, that's not the case. There are other missing features too, for example: $\( "Apple" + "Orange" \) + "Banana"$ is not equal to $"Apple" + \( "Orange" + "Banana" \)$! Try to redesign the $+$ operation, so that it obeys the mentioned properties in our fruit-math too.
 
 Here is an example of a fruit-math that perfectly obeys the mentioned laws:
 
@@ -1133,12 +1133,12 @@ Assuming the original value is in the variable $a$, given these constraints, the
 
 == Checking zeroness <checking-zeroness>
 
-Given two variables $a$ and $z$ (And an auxiliary variable $t m p$), we would like to check if the value of $a$ is zero, by enforcing the value of $z$ to be 1 in case $a = 0$ and making it $0$ otherwise.
+Given two variables $a$ and $z$ (And an auxiliary variable $"tmp"$), we would like to check if the value of $a$ is zero, by enforcing the value of $z$ to be 1 in case $a = 0$ and making it $0$ otherwise.
 
-- $t m p times a = 1 - z$
+- $"tmp" times a = 1 - z$
 - $z times a = 0$
 
-Now, if $a$ is not zero, $z$ has no choice but to be zero in order to satisfy the second constraint. If $z$ is 0, then $t m p$ should be set to the inverse of $a$ in order to satisfy the first constraint. The inverse of $a$ exists, since $a$ is not zero. If $a$ is zero, then the first constraint is reduced to $z = 1$. In this case what should we put in `tmp`? Whatever the hell we want!
+Now, if $a$ is not zero, $z$ has no choice but to be zero in order to satisfy the second constraint. If $z$ is 0, then $"tmp"$ should be set to the inverse of $a$ in order to satisfy the first constraint. The inverse of $a$ exists, since $a$ is not zero. If $a$ is zero, then the first constraint is reduced to $z = 1$. In this case what should we put in `tmp`? Whatever the hell we want!
 
 == Computer programs inside polynomials <computer-programs-inside-polynomials>
 

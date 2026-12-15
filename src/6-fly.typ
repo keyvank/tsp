@@ -182,7 +182,7 @@ Look at the code again. Where did we tell the satellite to move on a circle? We 
 
 == Fly me to the Moon! <fly-me-to-the-moon>
 
-Remember I mentioned we are aiming to land a man on the Moon? I wasn't kidding. Our solar system simulator could be a nice environment for experimenting with a rocket that wants to reach and land on the Moon.
+Remember those guys who took a computer with them to the Moon? Let's see if we can get there too! Our solar system simulator could be a nice environment for experimenting with a rocket that wants to reach and land on the Moon.
 
 There will be many challenges:
 
@@ -717,11 +717,11 @@ print(v.value)
 
 *_Capacitor_*
 
-Unlike the components discussed so far, a capacitor is a component that has memory (Its current behavior is dependent on voltages previously applied to it). A charged capacitor has a different behavior compared to a discharged one. We somehow need to bring this memory-behavior to the table. We do this by introducing an `old_value` field for our variables, and using it in our equations. Note that the old values of variables act as constant numbers when taking derivatives with respect to the new values. I.e. $frac(d \( V - V_(o l d) \), d V) = 1$.
+Unlike the components discussed so far, a capacitor is a component that has memory (Its current behavior is dependent on voltages previously applied to it). A charged capacitor has a different behavior compared to a discharged one. We somehow need to bring this memory-behavior to the table. We do this by introducing an `old_value` field for our variables, and using it in our equations. Note that the old values of variables act as constant numbers when taking derivatives with respect to the new values. I.e. $frac(d \( V - V_("old") \), d V) = 1$.
 
 Let's approximate the derivative of the voltage difference by subtracting the old difference from the new one and dividing by our time step:
 
-$ i = C frac(\( V_a - V_b \) - \( V_(a \, o l d) - V_(b \, o l d) \), d t) $
+$ i = C frac(\( V_a - V_b \) - \( V_(a \, "old") - V_(b \, "old") \), d t) $
 
 ```python
 class Capacitor(Component):
@@ -770,7 +770,7 @@ Our program gives us `3.16` volts after one second. Interestingly, $1000 times 0
 
 An inductor can be as simple as a coil of wire. Here is a very funny thing about the coil. By changing the current through it, you are changing the magnetic field it generates, and by changing the magnetic field passing through a coil you are generating a voltage! In which direction? In the direction that opposes the change of current. Does this remind you of inertia?
 
-In case of a capacitor we had to remember the previous voltage. In case of an inductor we have to remember the previous *_current_*. Let's introduce an extra variable like we did with the voltage source. The extra equation is $L \( i - i_(o l d) \) \/ d t - \( V_a - V_b \) = 0$, where $L$ is the inductance of the coil in henries.
+In case of a capacitor we had to remember the previous voltage. In case of an inductor we have to remember the previous *_current_*. Let's introduce an extra variable like we did with the voltage source. The extra equation is $L \( i - i_("old") \) \/ d t - \( V_a - V_b \) = 0$, where $L$ is the inductance of the coil in henries.
 
 ```python
 class Inductor(Component):
@@ -1109,7 +1109,7 @@ for signal in [right, wrong]:
 
 #plate("tuning.svg", 91%)[The noisy voltage and the currents in our two receivers. The guy who is listening to the wrong station is having a very boring time!]
 
-How come the first current looks so much like a sine wave when we never used the sine function in our code?! Remember how we got rid of the high frequencies of an image using the Fourier Transform? We have somehow built a piece of hardware which is interested in a very small neighborhood of a single frequency. Try tuning it to 3 times the original frequency instead of twice!
+How come the first current looks so much like a sine wave when we never used the sine function in our blinker or our receiver?! Remember how we got rid of the high frequencies of an image using the Fourier Transform? We have somehow built a piece of hardware which is interested in a very small neighborhood of a single frequency. Try tuning it to 3 times the original frequency instead of twice!
 
 == Controlling the world <controlling-the-world>
 
@@ -1205,7 +1205,7 @@ class RenderingLibrary:
 
 Our library has 3 simple functions, one for clearing the screen, one for drawing a cube and one for drawing a sphere. We can now write a function that converts each box to 12 triangles using `Mesh.cube`, puts all the triangles together and gives them to `rasterize`. I've put this boring part in `tools/render_boxes.py` in the git repo of the book. It'll even get rid of the faces you can't see because there's another box glued to them!
 
-I unfortunately didn't find any article explaining how G codes are generated from CAD files, but here are some guesses and intuitions of how it really works. Never be scared of designing challenging stuff all by your own, that's where true creativity resides!
+I unfortunately didn't find any article explaining how G-code is generated from CAD files, but here are some guesses and intuitions of how it really works. Never be scared of designing challenging stuff all on your own, that's where true creativity resides!
 
 A popular language for communicating with both kinds of machines is a computer language named G-code. There are different dialects of this language, some of them even let you have loops, conditions and etc. For our purpose, the interesting part is that we can ask a machine to go to an arbitrary location! (How would you make the motor of each axis stop at the right position? Remember our elevator?)
 

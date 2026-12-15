@@ -182,7 +182,7 @@ rows = render(color_of)
 save_ppm(rows)
 ```
 
-In order to make our future image generations easier, instead of calculating the color of the pixel directly in the loop, I made a function called `color_of` which returns the color of the $\( x \, y \)$th pixel in an image of size $\( w i d t h \, h e i g h t \)$. Currently, this function only returns red, so you may not see anything special in the output, but try this function instead:
+In order to make our future image generations easier, instead of calculating the color of the pixel directly in the loop, I made a function called `color_of` which returns the color of the $\( x \, y \)$th pixel in an image of size $\( "width" \, "height" \)$. Currently, this function only returns red, so you may not see anything special in the output, but try this function instead:
 
 ```python
 import math
@@ -649,9 +649,9 @@ Besides addition/subtraction, there are two very special and interesting operati
 
 + Cross-product: Calculates how perpendicular two vectors are. The length of the cross-product of two vectors of fixed lengths is at its maximum when the vectors are perpendicular to each other. The result of a cross-product is a vector perpendicular to both vectors, and its length is equal to the product of the lengths of the vectors multiplied by the sine of their angle. Assuming the cross-product of $arrow(A)$ and $arrow(B)$ is $arrow(C)$, the elements of $arrow(C)$ can be calculated with the following formula:
 
-  - $C_x = A_y . B_z - A_z . B_y$
-  - $C_y = A_z . B_x - A_x . B_z$
-  - $C_z = A_x . B_y - A_y . B_x$
+  - $C_x = A_y dot.op B_z - A_z dot.op B_y$
+  - $C_y = A_z dot.op B_x - A_x dot.op B_z$
+  - $C_z = A_x dot.op B_y - A_y dot.op B_x$
 
   Alternatively, you can calculate the length of a cross-product using this formula:
 
@@ -680,7 +680,7 @@ $ \| arrow(A) \| = sqrt(A_x^2 + A_y^2 + A_z^2) $
 
 Alternatively, we can calculate the length of a vector by taking the square root of the vector, dotted with itself:
 
-$ \| arrow(A) \| = sqrt(arrow(A) . arrow(A)) $
+$ \| arrow(A) \| = sqrt(arrow(A) dot.op arrow(A)) $
 
 ```python
 class Vec3D:
@@ -706,7 +706,7 @@ class Vec3D:
 
 The normalized version of a non-zero vector $arrow(A)$ is defined as a vector with length $1$ that has the same direction as vector $arrow(A)$. Based on the definition, we can calculate the normalized vector by dividing the elements of the vector by the length of the vector:
 
-$ n o r m \( arrow(A) \) = frac(arrow(A), \| arrow(A) \|) $
+$ "norm" \( arrow(A) \) = frac(arrow(A), \| arrow(A) \|) $
 
 ```python
 class Vec3D:
@@ -766,7 +766,7 @@ def color_of(x, y, width, height):
 
 We just saw that we can calculate the initial rays coming out of an imaginary eye if we have the vectors $accent(L D, ⃗)$, $arrow(U)$ and $arrow(R)$, but how can we calculate the vectors themselves?
 
-Assuming our imaginary eye is located at $arrow(E)$ and the target object it is looking at is located at $arrow(T)$, the direction of the eye would be $n o r m \( arrow(T) - arrow(E) \)$. Adding this vector to $arrow(E)$, we'll have a new point that is 1 unit away from the eye: $arrow(C) = arrow(E) + n o r m \( arrow(T) - arrow(E) \)$.
+Assuming our imaginary eye is located at $arrow(E)$ and the target object it is looking at is located at $arrow(T)$, the direction of the eye would be $"norm" \( arrow(T) - arrow(E) \)$. Adding this vector to $arrow(E)$, we'll have a new point that is 1 unit away from the eye: $arrow(C) = arrow(E) + "norm" \( arrow(T) - arrow(E) \)$.
 
 The point $arrow(C)$ can be considered as the center of the square plane that we are going to pass our rays through.
 
@@ -1317,9 +1317,9 @@ $ M = mat(delim: "[", 1, 0, 0, - P_x; 0, 1, 0, - P_y; 0, 0, 1, - P_z; 0, 0, 0, 1
 
 Now calculate the very same vectors we used for generating rays in our ray tracer:
 
-$ F = n o r m a l i z e \( T - P \) $
+$ F = "normalize" \( T - P \) $
 
-$ R = n o r m a l i z e \( F times U \) $
+$ R = "normalize" \( F times U \) $
 
 $ U' = R times F $
 
@@ -1349,9 +1349,9 @@ def look_at(pos, target, up):
 
 Move a piece of paper twice as far away from your eye, and it will look half as wide. There is a magical transformation matrix, called the *_perspective_* transformation matrix, which helps us apply this effect:
 
-$ mat(delim: "[", frac(1, a tan \( F O V \/ 2 \)), 0, 0, 0; 0, frac(1, tan \( F O V \/ 2 \)), 0, 0; 0, 0, frac(- \( Z_(f a r) + Z_(n e a r) \), Z_(f a r) - Z_(n e a r)), frac(- 2 Z_(f a r) Z_(n e a r), Z_(f a r) - Z_(n e a r)); 0, 0, - 1, 0) $
+$ mat(delim: "[", frac(1, a tan \( "FOV" \/ 2 \)), 0, 0, 0; 0, frac(1, tan \( "FOV" \/ 2 \)), 0, 0; 0, 0, frac(- \( Z_("far") + Z_("near") \), Z_("far") - Z_("near")), frac(- 2 Z_("far") Z_("near"), Z_("far") - Z_("near")); 0, 0, - 1, 0) $
 
-Where $F O V$ is the vertical field of view in radians, $a$ is the aspect ratio (Your screen width divided by height), and $Z_(n e a r)$ and $Z_(f a r)$ are the distances of the closest and farthest planes we want to see. You can actually figure out the first two rows yourself. Our camera plane is one unit away from our eye, so half of its height is $tan \( F O V \/ 2 \)$. What should we multiply that number by to get 1?
+Where $"FOV"$ is the vertical field of view in radians, $a$ is the aspect ratio (Your screen width divided by height), and $Z_("near")$ and $Z_("far")$ are the distances of the closest and farthest planes we want to see. You can actually figure out the first two rows yourself. Our camera plane is one unit away from our eye, so half of its height is $tan \( "FOV" \/ 2 \)$. What should we multiply that number by to get 1?
 
 Assuming the output of this multiplication is $\( x \, y \, z \, w \)$, look what ended up in $w$. It's the distance along the viewing direction! Now divide the first three components by $w$. For a visible point we'll get three numbers between $- 1$ and $1$. We can map the first two to a point on a screen with resolution $W times H$:
 
