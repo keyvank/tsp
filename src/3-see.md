@@ -617,7 +617,7 @@ Assuming our imaginary eye is located at \\(vec{E}\\) and the target object it i
 
 The vector \\(vec{C}\\) can be considered as the center of the square plane that we are going to pass our rays through.
 
-Now, remember the definition of cross product: it's a vector that is prependicular to both input vectors. Let's calculate the cross-product of \\(vec{EC}\\) and a vector that if pointing up \\((0,1,0)\\) to see what happens. The result will be a vector that is prependicular to both \\(vec{EC}\\) and the up vector. It'll be pointing to the right of the camera plane (Read about the right-hand rule). The result is \\(\vec{R}\\). Now calculate the cross-product of \\(vec{R}\\) with \\(vec{EC}\\), and you will get another vector that is pointing to the top of the camera plane, it's \\(vec{U\\})!
+Now, remember the definition of cross product: it's a vector that is perpendicular to both input vectors. Let's calculate the cross-product of \\(\vec{EC}\\) and a vector that is pointing up \\((0,1,0)\\) to see what happens. The result will be a vector that is perpendicular to both \\(\vec{EC}\\) and the up vector. It'll be pointing to the right of the camera plane (Read about the right-hand rule). Let's normalize the result and call it \\(\vec{R}\\). Now calculate the cross-product of \\(\vec{R}\\) with \\(\vec{EC}\\), and you will get another vector that is pointing to the top of the camera plane, it's \\(\vec{U}\\)!
 
 Both of the \\(vec{R}\\) and \\(vec{U}\\) vectors will be of size 1. In case we want the size of the camera plane's edges to be 1, we can calculate the buttom-left vector as \\(vec{LD} = \vec(C) - \frac{\vec{U}}{2} - \frac{\vec{R}}{2}\\).
 
@@ -769,7 +769,7 @@ Point-lights are light-sources that emit light to all directions from a fixed po
 
 ![The more aligned the normal vector and the vector towards the light-source are, the shinier the point gets](assets/lambertian.png)
 
-So how do we find \\(Since dot-products have the cosine factor in them, we can use them in order to calculate the cosine of the angle between two vectors.
+So how do we find \\(\cos(\theta)\\)? Since dot-products have the cosine factor in them, we can use the dot-product of the two normalized vectors!
 
 ```python=
 class PointLight:
@@ -1046,4 +1046,3 @@ class Mesh:
 In the previous section, we saw how to draw a boring 3D cube with each side filled with a single color. Sometimes you'll want to use an image instead of a plain color on the sides of your object.
 
 Putting image textures on a triangle is a straightforward process: when drawing the 2D triangle, for each of the pixels you are putting on the screen, you must somehow calculate the respective location on an image that the color should be fetched from.
-

@@ -531,12 +531,13 @@ class Resistor(Component):
 ```
 
 ***Capacitor***
-Unlike the components discussed so-far, a capacitor is a component that has memory (Its current behavior is dependent on voltages previously applied to it). A charged capacitor has a different behavior compared to a discharged one. A charged capacitor will resist against current and a discharged one acts like a wire. We somehow need to bring this memory-behavior on the table. We do this by introducing a `old_value` field for our variables, and use them as equations. Note that the old values of variables act as constant numbers (When taking derivatives). I.e: \\(\frac{d(V-V_{old}}{dt} = \frac{dV}{dt}\\)
+
+Unlike the components discussed so far, a capacitor is a component that has memory (Its current behavior is dependent on voltages previously applied to it). A charged capacitor has a different behavior compared to a discharged one. We somehow need to bring this memory-behavior to the table. We do this by introducing an `old_value` field for our variables, and using it in our equations. Note that the old values of variables act as constant numbers when taking derivatives with respect to the new values. I.e. \\(\frac{d(V-V_{old})}{dV} = 1\\).
 
 A capacitor can be modeled using 2 equations:
 
-- \\(I_a - \frac{(V_a + V_b)-(V_{a_{old}} + V_{b_{old}})}{dt} \times C = 0\\)
-- \\(\frac{(V_a + V_b)-(V_{a_{old}} + V_{b_{old}})}{dt} \times C - I_b = 0\\)
+- \\(I_a - \frac{(V_a - V_b)-(V_{a_{old}} - V_{b_{old}})}{dt} \times C = 0\\)
+- \\(\frac{(V_a - V_b)-(V_{a_{old}} - V_{b_{old}})}{dt} \times C - I_b = 0\\)
 
 ```python=
 class Capacitor(Component):

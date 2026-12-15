@@ -4,5 +4,8 @@ language = "en"
 src = "src"
 title = "The Super Programmer"
 
+[preprocessor.manuscript]
+command = "python3 mdbook_conv.py"
+
 [output.html]
 mathjax-support = true

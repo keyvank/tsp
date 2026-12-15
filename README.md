@@ -9,7 +9,7 @@ There is an online version here: [https://keyvan.me/tsp](https://keyvan.me/tsp)
 
 If you prefer the PDF version, consider supporting me by buying it from [LeanPub](https://leanpub.com/tsp)! (WARN: The book is incomplete!)
 
-Otherwise, you can compile it yourself (Make sure you have the `pandoc` package installed on your system):
+Otherwise, you can compile it yourself. The PDF build uses Python 3, Pandoc, XeLaTeX and `pdfunite`:
 
 ```
 git clone https://github.com/keyvank/tsp
@@ -19,15 +19,14 @@ make pdf
 
 #### Ubuntu
 ```
- sudo apt install pandoc
- sudo apt install texlive-latex-base
- sudo apt install texlive-latex-recommended
- cd tsp
- make pdf
- xdg-open tsp.pdf
+sudo apt install make python3 pandoc texlive-xetex poppler-utils
+make pdf
+xdg-open tsp.pdf
 ```
 
-The output will be stored on `tsp.pdf`!
+Run `make pdf` in the `tsp` directory. The output will be stored in `tsp.pdf`!
+
+For the HTML version, install [mdBook](https://rust-lang.github.io/mdBook/) and run `make html` in the same directory.
 
 ## About
 

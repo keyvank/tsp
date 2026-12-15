@@ -2131,7 +2131,7 @@ Unlike the previous experiment in which the spin of the left detector and right 
 
 [TODO]
 
-It is obvious that in at least \\(\frac{5}{9} \approx 55%\\) of the experiments, the detectors should show opposite directions. Physicists experimented this and only in 50% of the samples the detectors appeared to show opposite directions. ***This was a strong proof that we live in The Matrix!***
+It is obvious that in at least \\(\frac{5}{9} \approx 55.6\\)% of the experiments, the detectors should show opposite directions. Physicists experimented this and only in 50% of the samples the detectors appeared to show opposite directions. ***This was a strong proof that we live in The Matrix!***
 
 ## Exploiting the indeterminism
 
@@ -2312,7 +2312,7 @@ def apply_two_bit_gate_at(gate, i, j, n):
 
 Also, notice I introduced some matrix helper functions which can be used for generation, zero and identity matrices. Also, since we want a single gate matrix returned by the `apply_two_bit_gate_at` function, we are combining all of the needed matrix operations together using a matrix-multiplication function `matmul`.
 
-In order to test our quantum circuits, we will add two helper functions. The first, `basis_state`, creates basis states from their numerical representation (e.g., `index = 6` corresponds to `|110⟩`). The second function converts a basis state into a bit string (e.g., given the column vector `[[0],[0],[1],[0],[0],[0],[0],[0]]`, it returns `"010"` for a 3-qubit system).
+In order to test our quantum circuits, we will add two helper functions. The first, `basis_state`, creates basis states from their numerical representation (e.g., `index = 6` corresponds to \\(\lvert 110\rangle\\)). The second function converts a basis state into a bit string (e.g., given the column vector `[[0],[0],[1],[0],[0],[0],[0],[0]]`, it returns `"010"` for a 3-qubit system).
 
 We will then create basis states, pass them through our quantum circuit, and convert the resulting state back into a bit string. This will allow us to examine the circuit outputs in a human-readable way.
 
