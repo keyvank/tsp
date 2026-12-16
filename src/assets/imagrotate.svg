@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="324" viewBox="0 0 500 324" xmlns:xlink="http://www.w3.org/1999/xlink" stroke-linejoin="round" stroke-linecap="round">
+<defs><path id="g0-49" d="M572 0V107H412V698H213L40 492L122 423L274 603H283V107H91V0Z"/><path id="g0-105" d="M138 598C190 598 213 625 213 662V682C213 719 190 746 138 746C85 746 63 719 63 682V662C63 625 85 598 138 598ZM74 0H202V522H74Z"/><path id="g0-8722" d="M533 254V357H67V254Z"/></defs>
+<path d="M35 162 460.8 162" stroke="#496370" stroke-width="1.6" fill="none"/>
+<path d="M468 162 456 166.8 456 157.2Z" stroke="#496370" stroke-width="1" fill="#496370"/>
+<path d="M250 300 250 28.2" stroke="#496370" stroke-width="1.6" fill="none"/>
+<path d="M250 21 254.8 33 245.2 33Z" stroke="#496370" stroke-width="1" fill="#496370"/>
+<circle cx="369" cy="162" r="6" fill="#007570" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="1" transform="translate(361.4 189.7) scale(0.022 -0.022)">
+<use x="0" xlink:href="#g0-49"/>
+</g>
+<path d="M347.0 162.0a97 97 0 0 0 -97.0 -97.0" stroke="#b54323" stroke-width="1.7" fill="none"/>
+<path d="M270 65 257.2 65" stroke="#b54323" stroke-width="2.7" fill="none"/>
+<path d="M250 65 262 60.2 262 69.8Z" stroke="#b54323" stroke-width="1" fill="#b54323"/>
+<circle cx="250" cy="43" r="6" fill="#007570" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="i" transform="translate(225.96 49.7) scale(0.022 -0.022)">
+<use x="0" xlink:href="#g0-105"/>
+</g>
+<path d="M250.0 65.0a97 97 0 0 0 -97.0 96.99999999999999" stroke="#b54323" stroke-width="1.7" fill="none"/>
+<path d="M153 142 153 154.8" stroke="#b54323" stroke-width="2.7" fill="none"/>
+<path d="M153 162 148.2 150 157.8 150Z" stroke="#b54323" stroke-width="1" fill="#b54323"/>
+<circle cx="131" cy="162" r="6" fill="#007570" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="−1" transform="translate(76.8 149.7) scale(0.022 -0.022)">
+<use x="0" xlink:href="#g0-8722"/>
+<use x="600" xlink:href="#g0-49"/>
+</g>
+<path d="M153.0 162.0a97 97 0 0 0 96.99999999999999 97.00000000000003" stroke="#b54323" stroke-width="1.7" fill="none"/>
+<path d="M230 259 242.8 259" stroke="#b54323" stroke-width="2.7" fill="none"/>
+<path d="M250 259 238 263.8 238 254.2Z" stroke="#b54323" stroke-width="1" fill="#b54323"/>
+<circle cx="250" cy="281" r="6" fill="#007570" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="−i" transform="translate(219.36 289.7) scale(0.022 -0.022)">
+<use x="0" xlink:href="#g0-8722"/>
+<use x="600" xlink:href="#g0-105"/>
+</g>
+<path d="M249.99999999999997 259.0a97 97 0 0 0 97.00000000000003 -96.99999999999997" stroke="#b54323" stroke-width="1.7" fill="none"/>
+<path d="M347 182 347 169.2" stroke="#b54323" stroke-width="2.7" fill="none"/>
+<path d="M347 162 351.8 174 342.2 174Z" stroke="#b54323" stroke-width="1" fill="#b54323"/>
+</svg>

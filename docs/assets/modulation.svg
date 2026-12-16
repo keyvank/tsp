@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="305" viewBox="0 0 780 305" xmlns:xlink="http://www.w3.org/1999/xlink" stroke-linejoin="round" stroke-linecap="round">
+<defs><path id="g0-67" d="M353 -12C478 -12 561 49 611 153L504 216C481 153 432 105 353 105C255 105 192 173 192 293V403C192 522 255 593 353 593C431 593 475 551 495 489L608 549C559 657 478 710 353 710C169 710 52 579 52 344C52 109 169 -12 353 -12Z"/><path id="g0-108" d="M271 0V102H202V740H74V126C74 46 115 0 202 0Z"/><path id="g0-111" d="M281 -12C431 -12 524 94 524 262C524 429 431 534 281 534C132 534 39 429 39 262C39 94 132 -12 281 -12ZM281 91C215 91 173 134 173 213V310C173 388 215 431 281 431C348 431 390 388 390 310V213C390 134 348 91 281 91Z"/><path id="g0-99" d="M280 -12C381 -12 454 34 488 126L390 173C371 126 341 91 280 91C209 91 173 140 173 213V308C173 381 209 431 280 431C335 431 368 399 380 355L485 402C454 484 385 534 280 534C126 534 39 429 39 262C39 94 126 -12 280 -12Z"/><path id="g0-107" d="M74 0H202V159L271 234L405 0H557L358 320L538 522H393L276 388L207 294H202V740H74Z"/><path id="g0-69" d="M542 0V117H214V295H504V412H214V581H542V698H82V0Z"/><path id="g0-110" d="M202 0V345C202 401 253 429 306 429C367 429 392 391 392 317V0H520V330C520 460 460 534 353 534C272 534 228 491 207 435H202V522H74V0Z"/><path id="g0-97" d="M203 -12C281 -12 338 23 355 90H361C369 36 403 0 458 0H529V102H477V348C477 467 402 534 261 534C156 534 95 494 57 434L133 366C158 402 192 432 252 432C320 432 349 398 349 340V302H260C118 302 37 249 37 142C37 49 97 -12 203 -12ZM246 81C196 81 167 102 167 144V161C167 202 200 225 267 225H349V156C349 107 303 81 246 81Z"/><path id="g0-98" d="M74 0H202V87H206C226 28 281 -12 350 -12C482 -12 555 87 555 262C555 436 482 534 350 534C281 534 225 496 206 436H202V740H74ZM309 94C248 94 202 125 202 179V345C202 396 248 429 309 429C375 429 421 380 421 306V216C421 142 375 94 309 94Z"/><path id="g0-101" d="M285 -12C382 -12 458 25 501 84L432 161C400 120 362 90 299 90C215 90 172 141 172 216V229H519V271C519 414 444 534 281 534C128 534 39 427 39 262C39 95 131 -12 285 -12ZM283 438C349 438 386 389 386 317V308H172V316C172 388 216 438 283 438Z"/><path id="g0-68" d="M82 0H336C518 0 637 117 637 349C637 581 518 698 336 698H82ZM214 117V581H336C434 581 497 523 497 404V294C497 175 434 117 336 117Z"/><path id="g0-116" d="M237 0H329V102H230V420H337V522H230V665H115V576C115 540 103 522 65 522H25V420H102V133C102 48 149 0 237 0Z"/><path id="g0-73" d="M370 0V106H277V592H370V698H53V592H145V106H53V0Z"/><path id="g0-100" d="M398 0H526V740H398V436H393C375 496 318 534 249 534C118 534 45 436 45 262C45 87 118 -12 249 -12C318 -12 374 28 393 87H398ZM290 94C224 94 179 142 179 216V306C179 380 224 429 290 429C351 429 398 396 398 345V179C398 125 351 94 290 94Z"/><path id="g0-49" d="M572 0V107H412V698H213L40 492L122 423L274 603H283V107H91V0Z"/><path id="g0-48" d="M300 -12C478 -12 560 121 560 349C560 577 478 710 300 710C122 710 40 577 40 349C40 121 122 -12 300 -12ZM300 99C211 99 180 171 180 286V412C180 527 211 599 300 599C389 599 420 527 420 412V286C420 171 389 99 300 99Z"/></defs>
+<path d="M122 21 122 247" stroke="#bfcfd0" stroke-width="1.3" fill="none" stroke-dasharray="4 5"/>
+<path d="M185 21 185 247" stroke="#bfcfd0" stroke-width="1.3" fill="none" stroke-dasharray="4 5"/>
+<path d="M248 21 248 247" stroke="#bfcfd0" stroke-width="1.3" fill="none" stroke-dasharray="4 5"/>
+<path d="M311 21 311 247" stroke="#bfcfd0" stroke-width="1.3" fill="none" stroke-dasharray="4 5"/>
+<path d="M374 21 374 247" stroke="#bfcfd0" stroke-width="1.3" fill="none" stroke-dasharray="4 5"/>
+<path d="M437 21 437 247" stroke="#bfcfd0" stroke-width="1.3" fill="none" stroke-dasharray="4 5"/>
+<path d="M500 21 500 247" stroke="#bfcfd0" stroke-width="1.3" fill="none" stroke-dasharray="4 5"/>
+<path d="M563 21 563 247" stroke="#bfcfd0" stroke-width="1.3" fill="none" stroke-dasharray="4 5"/>
+<path d="M626 21 626 247" stroke="#bfcfd0" stroke-width="1.3" fill="none" stroke-dasharray="4 5"/>
+<path d="M689 21 689 247" stroke="#bfcfd0" stroke-width="1.3" fill="none" stroke-dasharray="4 5"/>
+<path d="M752 21 752 247" stroke="#bfcfd0" stroke-width="1.3" fill="none" stroke-dasharray="4 5"/>
+<g fill="#496370" aria-label="Clock" transform="translate(31.97 51.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g0-67"/>
+<use x="642" xlink:href="#g0-108"/>
+<use x="936" xlink:href="#g0-111"/>
+<use x="1499" xlink:href="#g0-99"/>
+<use x="2012" xlink:href="#g0-107"/>
+</g>
+<path d="M122 68 185 68 185 20 248 20 248 68 311 68 311 20 374 20 374 68 437 68 437 20 500 20 500 68 563 68 563 20 626 20 626 68 689 68 689 20 752 20" stroke="#496370" stroke-width="3" fill="none"/>
+<g fill="#007570" aria-label="Enable" transform="translate(25.41 140.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g0-69"/>
+<use x="600" xlink:href="#g0-110"/>
+<use x="1188" xlink:href="#g0-97"/>
+<use x="1747" xlink:href="#g0-98"/>
+<use x="2347" xlink:href="#g0-108"/>
+<use x="2641" xlink:href="#g0-101"/>
+</g>
+<path d="M122 157 185 157 185 157 248 157 248 109 311 109 311 109 374 109 374 109 437 109 437 109 500 109 500 157 563 157 563 157 626 157 626 109 689 109 689 109 752 109" stroke="#007570" stroke-width="3" fill="none"/>
+<g fill="#b54323" aria-label="Data" transform="translate(36.1 229.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g0-68"/>
+<use x="689" xlink:href="#g0-97"/>
+<use x="1248" xlink:href="#g0-116"/>
+<use x="1622" xlink:href="#g0-97"/>
+</g>
+<path d="M122 246 185 246 185 246 248 246 248 198 311 198 311 198 374 198 374 246 437 246 437 246 500 246 500 246 563 246 563 246 626 246 626 246 689 246 689 246 752 246" stroke="#b54323" stroke-width="3" fill="none"/>
+<g fill="#142e3c" aria-label="Idle" transform="translate(164.38 287.7) scale(0.022 -0.022)">
+<use x="0" xlink:href="#g0-73"/>
+<use x="423" xlink:href="#g0-100"/>
+<use x="1023" xlink:href="#g0-108"/>
+<use x="1317" xlink:href="#g0-101"/>
+</g>
+<g fill="#142e3c" aria-label="1" transform="translate(304.4 287.7) scale(0.022 -0.022)">
+<use x="0" xlink:href="#g0-49"/>
+</g>
+<g fill="#142e3c" aria-label="0" transform="translate(430.4 287.7) scale(0.022 -0.022)">
+<use x="0" xlink:href="#g0-48"/>
+</g>
+<g fill="#142e3c" aria-label="Idle" transform="translate(542.38 287.7) scale(0.022 -0.022)">
+<use x="0" xlink:href="#g0-73"/>
+<use x="423" xlink:href="#g0-100"/>
+<use x="1023" xlink:href="#g0-108"/>
+<use x="1317" xlink:href="#g0-101"/>
+</g>
+<g fill="#142e3c" aria-label="0" transform="translate(682.4 287.7) scale(0.022 -0.022)">
+<use x="0" xlink:href="#g0-48"/>
+</g>
+</svg>

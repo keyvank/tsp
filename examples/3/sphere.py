@@ -1,0 +1,223 @@
+class Color:
+    def __init__(self, r, g, b):
+        self.r = max(min(r, 1), 0)
+        self.g = max(min(g, 1), 0)
+        self.b = max(min(b, 1), 0)
+
+    def __add__(self, other):
+        return Color(self.r + other.r, self.g + other.g,
+                     self.b + other.b)
+
+    def __mul__(self, other):
+        if type(other) is Color:
+            return Color(self.r * other.r, self.g * other.g,
+                         self.b * other.b)
+        else:
+            return Color(self.r * other, self.g * other, self.b * other)
+
+import io
+
+def save_ppm(rows, name="output.ppm"):
+    with io.open(name, "wb") as f:
+        f.write(f"P6 {len(rows[0])} {len(rows)} 255\n".encode("ascii"))
+        for row in rows:
+            for col in row:
+                rgb = [col.r, col.g, col.b]
+                f.write(bytes(int(v * 255) for v in rgb))
+
+def color_of(x, y, width, height):
+    return Color(1, 0, 0)  # Always return red
+
+
+WIDTH = 800
+HEIGHT = 600
+def render(color_of, width=WIDTH, height=HEIGHT):
+    rows = []
+    for y in range(height):
+        row = []
+        for x in range(width):
+            row.append(color_of(x, y, width, height))
+        rows.append(row)
+    return rows
+
+import math
+
+class Vec2D:
+    def __init__(self, x: float, y: float):
+        self.x = x
+        self.y = y
+
+class Line:
+    def __init__(self, slope: float, offset: float):
+        self.slope = slope
+        self.offset = offset
+
+    def get_y(self, x: float):
+        return self.slope * x + self.offset
+
+    @staticmethod
+    def from_points(a: Vec2D, b: Vec2D) -> "Line":
+        slope = (b.y - a.y) / (b.x - a.x)
+        offset = -slope * b.x + b.y
+        return Line(slope, offset)
+
+black = Color(0, 0, 0)
+white = Color(1, 1, 1)
+
+def paper(w, h):
+    return [[white for x in range(w)] for y in range(h)]
+
+def draw_line(rows, a, b):
+    steep = abs(b.y - a.y) > abs(b.x - a.x)
+    if steep:
+        a = Vec2D(a.y, a.x)
+        b = Vec2D(b.y, b.x)
+    if a.x > b.x:
+        a, b = b, a
+    if a.x != b.x:
+        line = Line.from_points(a, b)
+    for x in range(round(a.x), round(b.x) + 1):
+        y = round(line.get_y(x)) if a.x != b.x else round(a.y)
+        i, j = (y, x) if steep else (x, y)
+        if 0 <= j < len(rows) and 0 <= i < len(rows[0]):
+            rows[j][i] = black
+
+class Vec3D:
+    def __init__(self, x, y, z):
+        self.x = x
+        self.y = y
+        self.z = z
+
+
+    def __add__(self, other):
+        return Vec3D(self.x + other.x, self.y + other.y,
+                     self.z + other.z)
+
+    def __neg__(self):
+        return Vec3D(-self.x, -self.y, -self.z)
+
+    def __sub__(self, other):
+        return self + (-other)
+
+
+    def dot(self, other):
+        return self.x * other.x + self.y * other.y + self.z * other.z
+
+    def cross(self, other):
+        return Vec3D(
+            self.y * other.z - self.z * other.y,
+            self.z * other.x - self.x * other.z,
+            self.x * other.y - self.y * other.x,
+        )
+
+
+    def length(self):
+        return math.sqrt(self.dot(self))
+
+
+    def __mul__(self, other):
+        return Vec3D(
+            self.x * other,
+            self.y * other,
+            self.z * other,
+        )
+
+
+    def norm(self):
+        length = self.length()
+        if length == 0:
+            raise ValueError("Which direction?!")
+        len_inv = 1 / length
+        return self * len_inv
+
+class Ray:
+    def __init__(self, pos, dir):
+        self.pos = pos
+        self.dir = dir
+
+class Environment:
+    def __init__(self, objs, lights):
+        self.objs = objs
+        self.lights = lights
+
+    def trace_ray(self, ray: Ray):
+        return black
+
+
+    def nearest_hit(self, ray):
+        nearest = None
+        nearest_dist = float("inf")
+        for obj in self.objs:
+            dist = obj.intersects(ray)
+            if dist is not None and 0 < dist < nearest_dist:
+                nearest = obj
+                nearest_dist = dist
+        return nearest, nearest_dist
+
+    def trace_ray(self, ray):
+        obj, dist = self.nearest_hit(ray)
+        if obj is None:
+            return black
+        return obj.color_of(ray.pos + ray.dir * dist)
+
+env = Environment([], [])
+
+def color_of(x, y, width, height):
+    p = ld + r * ((x + 0.5) / width)
+    p = p + u * (1 - (y + 0.5) / height)
+    direction = (p - e).norm()
+    ray = Ray(e, direction)
+    return env.trace_ray(ray)
+
+e = Vec3D(0, 50, 0)  # Eye/Camera
+t = Vec3D(0, 0, 100)  # Target
+
+ec = (t - e).norm()
+
+c = e + ec  # Center of camera plane
+r = ec.cross(Vec3D(0, 1, 0)).norm()
+u = r.cross(ec).norm()
+ld = c - r * 0.5 - u * 0.5 # Left-bottom of the plane
+
+class Shape:
+    def intersects(self, ray: Ray):
+        raise NotImplementedError()
+
+    def color_of(self, pos: Vec3D):
+        raise NotImplementedError()
+
+    def norm_at(self, pos: Vec3D):
+        raise NotImplementedError()
+
+class Sphere(Shape):
+    def __init__(self, pos: Vec3D, radius, color):
+        self.pos = pos
+        self.radius = radius
+        self.color = color
+
+    def color_of(self, pos):
+        return self.color
+
+    def norm_at(self, pos):
+        return (pos - self.pos).norm()
+
+    def intersects(self, ray: Ray):
+        delta = self.pos - ray.pos
+        tca = delta.dot(ray.dir)
+        d2 = delta.dot(delta) - tca * tca
+        if d2 > self.radius**2:
+            return None
+        thc = math.sqrt(self.radius**2 - d2)
+        for dist in [tca - thc, tca + thc]:
+            if dist > 0:
+                return dist
+        return None
+
+sphere = Sphere(Vec3D(0, 0, 100), 23, Color(1, 0, 0))
+env = Environment([sphere], [])
+save_ppm(render(color_of), "skewed.ppm")
+
+ASPECT_RATIO = WIDTH / HEIGHT
+r = ec.cross(Vec3D(0, 1, 0)).norm() * ASPECT_RATIO
+ld = c - r * 0.5 - u * 0.5
+save_ppm(render(color_of), "sphere.ppm")

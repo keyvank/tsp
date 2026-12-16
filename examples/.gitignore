@@ -1,0 +1,10 @@
+__pycache__/
+1/main.bf
+1/main.c
+1/a.out
+1/tmp.gbr
+2/*.raw
+2/*.wav
+3/*.ppm
+3/red.png
+3/output.mp4

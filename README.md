@@ -1,5 +1,5 @@
 # The Super Programmer
-*Building software that run our world!*
+*A colorful introduction to engineering!*
 
 (For discussions around the book, join the book's Discord server: [https://discord.gg/a3WExz7Uhc](https://discord.gg/a3WExz7Uhc))
 
@@ -7,9 +7,9 @@
 
 There is an online version here: [https://keyvan.me/tsp](https://keyvan.me/tsp)
 
-If you prefer the PDF version, consider supporting me by buying it from [LeanPub](https://leanpub.com/tsp)! (WARN: The book is incomplete!)
+If you prefer the PDF version, consider supporting me on [Leanpub](https://leanpub.com/tsp)!
 
-Otherwise, you can compile it yourself (Make sure you have the `pandoc` package installed on your system):
+You can also compile the book yourself. Install [Typst](https://github.com/typst/typst/releases) (tested with 0.15.1) and GNU Make. The fonts and illustrations are included.
 
 ```
 git clone https://github.com/keyvank/tsp
@@ -17,36 +17,65 @@ cd tsp
 make pdf
 ```
 
-#### Ubuntu
-```
- sudo apt install pandoc
- sudo apt install texlive-latex-base
- sudo apt install texlive-latex-recommended
- cd tsp
- make pdf
- xdg-open tsp.pdf
+Open `tsp.pdf` in the `tsp` directory. For the web version, install Python 3.12 and run `make html`, then open [the book](docs/index.html), [full contents](docs/toc.html) or [glossary](docs/8-glossary.html). Press `/` to search offline. Both editions use the same Typst files in `src/`, from [the preface](src/0-preface.typ) through [further reading](src/7-reading.typ), [the glossary](src/8-glossary.typ) and [the back cover](src/back-cover.typ). Edit these files rather than the generated HTML.
+
+Run `make back-cover` to export the back cover separately as `build/back-cover.pdf` and `build/back-cover.png`.
+
+### Try the experiments
+
+Open [examples/](examples/README.md) for the complete programs, run commands and expected results. Each chapter has its own folder. With Python 3.12 you can start right from a checkout:
+
+```sh
+cd examples/1
+python3 counter.py
+python3 cpu.py
 ```
 
-The output will be stored on `tsp.pdf`!
+The counter prints each number twice. The CPU prints six Fibonacci numbers, ending with 13. Keep `circuit.py` in the same folder.
+
+Want to start with music? From the repository root:
+
+```sh
+cd examples/2
+python3 twinkle.py > twinkle.raw
+python3 ears.py
+```
+
+The second program recognizes the notes in the recording. The two repeated pairs at the start are C and G. The `None` in the middle is a rest.
+
+Want a scratch copy? `make examples` writes one to `build/examples/`. Contributors can refresh the tracked files from the manuscript with `make update-examples`.
+
+### Rebuilding illustrations and checking an edition
+
+These are optional steps for contributors. `make figures` executes Python examples from the book, including ray tracing and training the tiny GPT, and can take several minutes. Only run it on a copy of the source you trust.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install -r tools/requirements.txt
+make figures
+make check
+```
+
+`make check` rebuilds both editions, compares HTML listings and `examples/` with the manuscript and checks figures, headings, links, tables, equations and PDF geometry. Separately, `make check-examples` runs a clean copy of the checked-in programs, including the slow exhaustive adder test and image renders. Only run it on a trusted checkout. See [the production notes](notes/production.md) and [review log](notes/review-passes.md).
 
 ## About
 
-I have recently started writing an unusual book discussing various topics in computer-science by implementing them from scratch! WARNING: TSP is still in a very draft stage!
+I wrote an unusual book discussing various topics in computer science by implementing them from scratch! I wrote around two thirds of it before asking AI to help finish the book, test the examples and prepare it for print. You can read the story in the preface.
 
 The book consists of 6 chapters:
 
-- ***Chapter 1*** is about cause-and-effect chains, and how we can exploit them to do computations for us. In this chapter, I teach the reader how a 8-bit computer can be built using bare transistors, and how we can build a digital circuit simulator and simulate the whole thing in a Python program
-- ***Chapter 2*** is about processing and generating waves and signals. I go through the history of telecommunication, phonographs, telephones, and how waves and sounds can be stored on computers. I teach the reader how to generate raw wave samples in Python and route them to his computer speakers. I also teach the reader how to "hear" those waves by doing FFTs and etc. I will also explain how data can be stored in waves and will teach the reader to write an audio mo/demodulator in Python
-- ***Chapter 3*** is about computer-generated visuals. I explain how colors are results of electromagnetic waves, how a human eye works, and the history of photography. I explain how images are stored on computers and how they can be generated. I also explain the ray-tracing and rasterization algorithms for rendering 3D images and provide a Python implementation of them.
-- ***Chapter 4*** is about artificial intelligence. Like all other chapters, I start with some history, explain a bit about neurons and how they differ from static logic-gates (Like AND/OR/NOT/...), I'll explain how a mathematical model for a neuron can help us to invent the backpropagation learning algorithm, and I'll end up explaining and implementing (In Python) all different deep-learning layers needed for implementing a large-language-model, which is of the most exciting AI models one can implement.
-- ***Chapter 5*** is about cryptography and blockchains. Again some history, and then I'll explain finite-field mathematics, elliptic-curve cryptography, cryptographic hash functions, etc. I'll then explain how all these can be used for implementing an electronic cash system (Bitcoin!). I'll finish the chapter explaining how you prove correct execution of arbitrary programs through ZK proofs. (All in Python)
-- ***Chapter 6*** is about interactions between the digital and physical world. I start with explaining the missing parts of chapter-1, which is electronics. I explain how an electronic circuit simulator can be built by implementing a solver that can solve a system of differential equations, and then I will use that simulator to implement oscillators and etc. I'll also teach the reader some mechanical physics, and how we can implement physics engines. I'll use the physics engine for simulating a rocket that can take a man on the moon.
+- ***Compute!*** From transistors and an adder to a programmable computer, a pair of entangled qubits and a quantum search for the input to the Goofy hash.
+- ***Hear!*** Make Python sing, record the sound of a room as numbers, and teach an imaginary modem to correct a bit.
+- ***See!*** Render the same cube twice, using ray tracing and rasterization. Then turn it into a ball and load a 3D model from a file.
+- ***Think!*** Train a tiny visual filter, catch it making a mistake, then train and examine a two-head GPT in plain Python.
+- ***Trust!*** Sign a letter, rewind a ledger and check a calculation on hidden inputs.
+- ***Fly!*** Meet a moving Moon, simulate a blinker and an AM detector, control an elevator with a limited motor and manufacture a sphere two ways.
 
 ## Support!
 
-If you enjoy what I'm writing and would like to support my work, I would appreciate crypto donations! I attempted to distribute my work through computer programming publishers, but the consensus is that these kinds of tutorials won't sell well. Therefore, I have decided to continue TSP as an open-source hobby project!
+If you'd like to support the book, consider [Leanpub](https://leanpub.com/tsp), reporting a mistake or sending a correction.
 
 - Bitcoin: `bc1qjvcsjt57des7j4runchxalksueqlxgadx7fwll`
-- Ethereum: `0x1a34a6763f55887444ffbd8f8d4fae8197478675`
 
-Feel free to submit your shiny PRs bacause I think I will allow anyone to contribute!
+Feel free to submit your shiny PRs!
