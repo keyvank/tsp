@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 90">
+  <defs>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#ffce76"/>
+      <stop offset="1" stop-color="#f45133"/>
+    </linearGradient>
+    <clipPath id="disk"><circle cx="64" cy="45" r="39"/></clipPath>
+  </defs>
+  <g fill="none" stroke="#78f0ce" stroke-width="3">
+    <ellipse cx="64" cy="45" rx="64" ry="15" transform="rotate(-24 64 45)"/>
+    <circle cx="64" cy="45" r="39" fill="url(#sun)" stroke="none"/>
+    <g stroke="#0a1f2c" clip-path="url(#disk)">
+      <path d="M24 55H104 M24 62H104"/>
+      <path d="M24 69H104 M24 76H104" stroke-width="4"/>
+    </g>
+    <g transform="rotate(-24 64 45)">
+      <path d="M0 45A64 15 0 0 0 128 45" stroke="#0a1f2c" stroke-width="8"/>
+      <path d="M0 45A64 15 0 0 0 128 45"/>
+      <circle cx="117" cy="36.6" r="6" fill="#fff8e6" stroke="#0a1f2c"/>
+    </g>
+  </g>
+</svg>

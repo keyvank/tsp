@@ -1,2 +1,6 @@
 book
 build
+/tsp.pdf
+/tsp-fa.pdf
+__pycache__/
+.venv/

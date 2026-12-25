@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0">
+<dict>
+  <key>name</key><string>Workshop ink</string>
+  <key>settings</key>
+  <array>
+    <dict><key>settings</key><dict>
+      <key>foreground</key><string>#142E3C</string>
+      <key>background</key><string>#F2F7F6</string>
+    </dict></dict>
+    <dict><key>scope</key><string>comment</string>
+      <key>settings</key><dict><key>foreground</key><string>#526972</string><key>fontStyle</key><string>italic</string></dict></dict>
+    <dict><key>scope</key><string>keyword.control, keyword.other, storage.type, storage.modifier</string>
+      <key>settings</key><dict><key>foreground</key><string>#9A391F</string><key>fontStyle</key><string>bold</string></dict></dict>
+    <dict><key>scope</key><string>entity.name.function, entity.name.class, support.function</string>
+      <key>settings</key><dict><key>foreground</key><string>#005F5B</string><key>fontStyle</key><string>bold</string></dict></dict>
+    <dict><key>scope</key><string>string</string>
+      <key>settings</key><dict><key>foreground</key><string>#006961</string></dict></dict>
+    <dict><key>scope</key><string>constant.numeric, constant.language</string>
+      <key>settings</key><dict><key>foreground</key><string>#315999</string></dict></dict>
+  </array>
+</dict>
+</plist>

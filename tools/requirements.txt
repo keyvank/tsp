@@ -1,0 +1,4 @@
+fonttools==4.69.1
+Pillow>=10
+PyMuPDF>=1.25
+uharfbuzz==0.57.0

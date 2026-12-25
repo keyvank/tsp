@@ -1,0 +1,41 @@
+{
+  "palette": {
+    "ink": "#142e3c",
+    "teal": "#007570",
+    "rust": "#b54323",
+    "slate": "#435f6d",
+    "line": "#bfcfd0",
+    "grid": "#dae6e5",
+    "tint": "#ccebe4",
+    "sand": "#fae1ce",
+    "wash": "#f2f7f6",
+    "warm": "#fcf6ef",
+    "signal": "#12a28e",
+    "copper": "#e47742",
+    "blue": "#315999",
+    "paper": "#ffffff"
+  },
+  "maxPrintWidth": {
+    "stairs.png": 65, "moon.png": 68, "whole-set.png": 91,
+    "filtered.png": 28, "soft.png": 80, "filled.png": 46,
+    "cubes.png": 91, "perspective.png": 91, "balls.png": 97,
+    "pyramids.png": 64
+  },
+  "minimumWidth": {
+    "pushbutton.svg": 82, "wires.svg": 91, "notloops.svg": 88,
+    "dlatch.svg": 94, "dflipflop.svg": 89, "edgedetector.svg": 93,
+    "addressable.svg": 100, "configurablegate.svg": 96, "decoder.svg": 94,
+    "entangled.svg": 94, "bellsinequality.svg": 100, "goofy.svg": 92,
+    "speaker.svg": 94, "telephone.svg": 96, "modulation.svg": 94,
+    "morse.svg": 94, "fft.svg": 94, "leakage.svg": 98, "vowels.png": 80,
+    "rtc.svg": 79, "eye.svg": 82, "chord.svg": 86, "lambertian.svg": 84,
+    "waves.png": 86, "moon.png": 72, "stairs.png": 72, "gradient.png": 82,
+    "checker.png": 90, "reflection.png": 90, "soft.png": 90,
+    "barycentric.svg": 76, "cubes.png": 95,
+    "gpgate.svg": 78, "neuron.svg": 82, "threshold.svg": 91,
+    "merkle.svg": 90, "proxy.svg": 100, "cipheraddition.svg": 88,
+    "orbit.svg": 64, "flight.svg": 87, "blinker.svg": 99,
+    "filters.svg": 98, "receiver.svg": 100, "detector.svg": 90,
+    "pseudorange.svg": 94, "ball-tool.svg": 100, "trunnion.svg": 100
+  }
+}

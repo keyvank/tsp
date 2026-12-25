@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="840" height="209" viewBox="0 0 840 209" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <path id="g1-97" d="M565 0V96H504V339C504 463 422 528 287 528C175 528 103 483 71 426L144 364C172 404 209 432 274 432C345 432 376 398 376 333V299H285C133 299 56 247 56 143C56 46 123 -12 226 -12C306 -12 363 25 382 89H387C393 34 428 0 490 0ZM269 76C216 76 183 98 183 139V159C183 202 218 225 288 225H376V156C376 107 330 76 269 76Z" />
+    <path id="g1-98" d="M69 0H197V91H204C232 29 279 -12 358 -12C476 -12 555 76 555 258C555 440 476 528 358 528C279 528 232 487 204 425H197V740H69ZM304 90C246 90 197 118 197 177V339C197 398 246 426 304 426C378 426 421 377 421 299V217C421 139 378 90 304 90Z" />
+    <path id="fa1217" d="M709 -249Q857 -249 942.0 -201.5Q1027 -154 1062.5 -72.5Q1098 9 1098 109Q1098 219 1064.0 333.5Q1030 448 990 547L1238 641L1305 438Q1328 365 1374.5 317.0Q1421 269 1504 269Q1592 269 1621.5 308.0Q1651 347 1651 438Q1651 460 1647.5 523.0Q1644 586 1639 643L1874 672L1894 413Q1898 348 1927.0 308.5Q1956 269 2024 269Q2086 269 2112.0 312.5Q2138 356 2138 438Q2138 474 2134.5 536.5Q2131 599 2126 661L2361 690L2381 413Q2386 335 2425.0 302.0Q2464 269 2543 269H2573V0H2545Q2451 0 2380.5 33.5Q2310 67 2272 126Q2232 71 2172.0 35.5Q2112 0 2025 0Q1934 0 1873.0 37.5Q1812 75 1771 133Q1719 74 1653.5 37.0Q1588 0 1502 0Q1453 0 1413.5 14.0Q1374 28 1342 50Q1319 -207 1159.5 -360.5Q1000 -514 709 -514Q493 -514 355.5 -432.5Q218 -351 152.5 -211.0Q87 -71 87 103Q87 219 113.0 343.5Q139 468 185 591L412 503Q377 400 353.0 300.0Q329 200 329 111Q329 13 363.5 -69.0Q398 -151 481.0 -200.0Q564 -249 709 -249Z" />
+    <path id="fa1135" d="M-22 269H129Q242 269 286.0 310.0Q330 351 330 455Q330 511 327.5 564.0Q325 617 320 669L554 697L574 421Q579 342 618.5 305.5Q658 269 742 269H763V0H740Q638 0 567.5 37.0Q497 74 452 134Q393 70 308.5 35.0Q224 0 129 0H-22ZM341 -134 507 -298 341 -464 177 -298ZM5 -134 171 -298 5 -464 -159 -298Z" />
+    <path id="fa1262" d="M-20 269H57Q165 269 196.0 321.5Q227 374 227 474V1397H478V455Q478 230 378.5 115.0Q279 0 56 0H-20Z" />
+    <path id="fa676" d="M362 1545Q375 1540 385 1540Q408 1540 427.0 1554.5Q446 1569 473 1594L531 1647L643 1545L579 1484Q529 1436 488.0 1410.0Q447 1384 401 1384Q360 1384 306 1408L177 1467Q152 1479 131 1479Q105 1479 79.5 1459.5Q54 1440 15 1400L-49 1336L-162 1439L-97 1506Q-34 1571 15.5 1604.0Q65 1637 113 1637Q140 1637 169.0 1628.5Q198 1620 233 1604ZM390 1265V1H140V1265Z" />
+    <path id="fa682" d="M944 -125 1117 -298 944 -471 771 -298ZM1107 0H875Q641 0 463.0 41.0Q285 82 185.0 188.0Q85 294 85 490Q85 576 104.5 658.0Q124 740 153 810L377 726Q361 680 344.5 620.0Q328 560 328 505Q328 402 400.0 351.5Q472 301 596.0 285.0Q720 269 875 269H1109Q1226 269 1316.0 281.5Q1406 294 1457.5 331.0Q1509 368 1509 442Q1509 506 1494.0 588.5Q1479 671 1461 747L1706 809Q1748 621 1748 458Q1748 311 1698.5 220.0Q1649 129 1561.0 81.5Q1473 34 1357.0 17.0Q1241 0 1107 0Z" />
+    <path id="fa1173" d="M139 1397H390V475Q390 362 424.5 315.5Q459 269 558 269H583V0H558Q341 0 240.0 113.5Q139 227 139 456Z" />
+    <path id="fa1176" d="M160 0H-21V269H160Q241 269 270.5 318.0Q300 367 300 443Q300 511 285.0 590.5Q270 670 253 746L498 809Q517 718 528.0 628.5Q539 539 539 458Q539 327 504.0 223.5Q469 120 386.0 60.0Q303 0 160 0ZM185 -125 358 -298 185 -471 12 -298Z" />
+  </defs>
+  <g>
+    <rect x="0" y="0" width="840" height="209" rx="7" fill="#f2f7f6" stroke="none" stroke-width="2.5" />
+    <path d="M14 14h.1M14 38h.1M14 62h.1M14 86h.1M14 110h.1M14 134h.1M14 158h.1M14 182h.1M38 14h.1M38 38h.1M38 62h.1M38 86h.1M38 110h.1M38 134h.1M38 158h.1M38 182h.1M62 14h.1M62 38h.1M62 62h.1M62 86h.1M62 110h.1M62 134h.1M62 158h.1M62 182h.1M86 14h.1M86 38h.1M86 62h.1M86 86h.1M86 110h.1M86 134h.1M86 158h.1M86 182h.1M110 14h.1M110 38h.1M110 62h.1M110 86h.1M110 110h.1M110 134h.1M110 158h.1M110 182h.1M134 14h.1M134 38h.1M134 62h.1M134 86h.1M134 110h.1M134 134h.1M134 158h.1M134 182h.1M158 14h.1M158 38h.1M158 62h.1M158 86h.1M158 110h.1M158 134h.1M158 158h.1M158 182h.1M182 14h.1M182 38h.1M182 62h.1M182 86h.1M182 110h.1M182 134h.1M182 158h.1M182 182h.1M206 14h.1M206 38h.1M206 62h.1M206 86h.1M206 110h.1M206 134h.1M206 158h.1M206 182h.1M230 14h.1M230 38h.1M230 62h.1M230 86h.1M230 110h.1M230 134h.1M230 158h.1M230 182h.1M254 14h.1M254 38h.1M254 62h.1M254 86h.1M254 110h.1M254 134h.1M254 158h.1M254 182h.1M278 14h.1M278 38h.1M278 62h.1M278 86h.1M278 110h.1M278 134h.1M278 158h.1M278 182h.1M302 14h.1M302 38h.1M302 62h.1M302 86h.1M302 110h.1M302 134h.1M302 158h.1M302 182h.1M326 14h.1M326 38h.1M326 62h.1M326 86h.1M326 110h.1M326 134h.1M326 158h.1M326 182h.1M350 14h.1M350 38h.1M350 62h.1M350 86h.1M350 110h.1M350 134h.1M350 158h.1M350 182h.1M374 14h.1M374 38h.1M374 62h.1M374 86h.1M374 110h.1M374 134h.1M374 158h.1M374 182h.1M398 14h.1M398 38h.1M398 62h.1M398 86h.1M398 110h.1M398 134h.1M398 158h.1M398 182h.1M422 14h.1M422 38h.1M422 62h.1M422 86h.1M422 110h.1M422 134h.1M422 158h.1M422 182h.1M446 14h.1M446 38h.1M446 62h.1M446 86h.1M446 110h.1M446 134h.1M446 158h.1M446 182h.1M470 14h.1M470 38h.1M470 62h.1M470 86h.1M470 110h.1M470 134h.1M470 158h.1M470 182h.1M494 14h.1M494 38h.1M494 62h.1M494 86h.1M494 110h.1M494 134h.1M494 158h.1M494 182h.1M518 14h.1M518 38h.1M518 62h.1M518 86h.1M518 110h.1M518 134h.1M518 158h.1M518 182h.1M542 14h.1M542 38h.1M542 62h.1M542 86h.1M542 110h.1M542 134h.1M542 158h.1M542 182h.1M566 14h.1M566 38h.1M566 62h.1M566 86h.1M566 110h.1M566 134h.1M566 158h.1M566 182h.1M590 14h.1M590 38h.1M590 62h.1M590 86h.1M590 110h.1M590 134h.1M590 158h.1M590 182h.1M614 14h.1M614 38h.1M614 62h.1M614 86h.1M614 110h.1M614 134h.1M614 158h.1M614 182h.1M638 14h.1M638 38h.1M638 62h.1M638 86h.1M638 110h.1M638 134h.1M638 158h.1M638 182h.1M662 14h.1M662 38h.1M662 62h.1M662 86h.1M662 110h.1M662 134h.1M662 158h.1M662 182h.1M686 14h.1M686 38h.1M686 62h.1M686 86h.1M686 110h.1M686 134h.1M686 158h.1M686 182h.1M710 14h.1M710 38h.1M710 62h.1M710 86h.1M710 110h.1M710 134h.1M710 158h.1M710 182h.1M734 14h.1M734 38h.1M734 62h.1M734 86h.1M734 110h.1M734 134h.1M734 158h.1M734 182h.1M758 14h.1M758 38h.1M758 62h.1M758 86h.1M758 110h.1M758 134h.1M758 158h.1M758 182h.1M782 14h.1M782 38h.1M782 62h.1M782 86h.1M782 110h.1M782 134h.1M782 158h.1M782 182h.1M806 14h.1M806 38h.1M806 62h.1M806 86h.1M806 110h.1M806 134h.1M806 158h.1M806 182h.1M830 14h.1M830 38h.1M830 62h.1M830 86h.1M830 110h.1M830 134h.1M830 158h.1M830 182h.1" stroke="#bfcfd0" stroke-width="2" fill="none" />
+  </g>
+  <g fill="#142e3c" aria-label="آلیس" transform="translate(59.106 38.460) scale(0.0108691 -0.0108691)">
+    <use xlink:href="#fa1217" x="0" y="0" />
+    <use xlink:href="#fa1135" x="2553" y="0" />
+    <use xlink:href="#fa1262" x="3296" y="0" />
+    <use xlink:href="#fa676" x="4050" y="0" />
+  </g>
+  <rect x="25" y="85" width="118" height="97" rx="4" fill="#ffffff" stroke="#142e3c" stroke-width="2.5" />
+  <rect x="36" y="96" width="96" height="75" rx="2" fill="#f6cf54" stroke="#142e3c" stroke-width="1.5" />
+  <path d="M45 114 45 105 54 105" stroke="#ffffff" stroke-width="3" fill="none" />
+  <rect x="171" y="10" width="162" height="189" rx="6" fill="#ffffff" stroke="#bfcfd0" stroke-width="1.5" />
+  <g fill="#142e3c" aria-label="آلیس" transform="translate(184.851 37.420) scale(0.0087988 -0.0087988)">
+    <use xlink:href="#fa1217" x="0" y="0" />
+    <use xlink:href="#fa1135" x="2553" y="0" />
+    <use xlink:href="#fa1262" x="3296" y="0" />
+    <use xlink:href="#fa676" x="4050" y="0" />
+  </g>
+  <g fill="#142e3c" aria-label="باب" transform="translate(287.719 37.420) scale(0.0087988 -0.0087988)">
+    <use xlink:href="#fa682" x="0" y="0" />
+    <use xlink:href="#fa1173" x="1832" y="0" />
+    <use xlink:href="#fa1176" x="2395" y="0" />
+  </g>
+  <path d="M236 33 268 33" stroke="#007570" stroke-width="3" fill="none" />
+  <path d="M274 33 264 37 264 29Z" stroke="#007570" stroke-width="1" fill="#007570" />
+  <rect x="209" y="54" width="36" height="41" rx="5" fill="#1775b0" stroke="#142e3c" stroke-width="2" />
+  <g fill="#ffffff" aria-label="a" transform="translate(220.7 76.35) scale(0.021 -0.021)">
+    <use x="0" xlink:href="#g1-97" />
+  </g>
+  <rect x="193" y="85" width="118" height="97" rx="4" fill="#ffffff" stroke="#142e3c" stroke-width="2.5" />
+  <rect x="204" y="96" width="96" height="75" rx="2" fill="#187456" stroke="#142e3c" stroke-width="1.5" />
+  <path d="M213 114 213 105 222 105" stroke="#ffffff" stroke-width="3" fill="none" />
+  <rect x="339" y="10" width="162" height="189" rx="6" fill="#ffffff" stroke="#bfcfd0" stroke-width="1.5" />
+  <g fill="#142e3c" aria-label="آلیس" transform="translate(352.851 37.420) scale(0.0087988 -0.0087988)">
+    <use xlink:href="#fa1217" x="0" y="0" />
+    <use xlink:href="#fa1135" x="2553" y="0" />
+    <use xlink:href="#fa1262" x="3296" y="0" />
+    <use xlink:href="#fa676" x="4050" y="0" />
+  </g>
+  <g fill="#142e3c" aria-label="باب" transform="translate(455.719 37.420) scale(0.0087988 -0.0087988)">
+    <use xlink:href="#fa682" x="0" y="0" />
+    <use xlink:href="#fa1173" x="1832" y="0" />
+    <use xlink:href="#fa1176" x="2395" y="0" />
+  </g>
+  <path d="M442 33 410 33" stroke="#007570" stroke-width="3" fill="none" />
+  <path d="M404 33 414 29 414 37Z" stroke="#007570" stroke-width="1" fill="#007570" />
+  <rect x="377" y="54" width="36" height="41" rx="5" fill="#1775b0" stroke="#142e3c" stroke-width="2" />
+  <g fill="#ffffff" aria-label="a" transform="translate(388.7 76.35) scale(0.021 -0.021)">
+    <use x="0" xlink:href="#g1-97" />
+  </g>
+  <rect x="427" y="54" width="36" height="41" rx="5" fill="#b72856" stroke="#142e3c" stroke-width="2" />
+  <g fill="#ffffff" aria-label="b" transform="translate(438.7 76.35) scale(0.021 -0.021)">
+    <use x="0" xlink:href="#g1-98" />
+  </g>
+  <rect x="361" y="85" width="118" height="97" rx="4" fill="#ffffff" stroke="#142e3c" stroke-width="2.5" />
+  <rect x="372" y="96" width="96" height="75" rx="2" fill="#624333" stroke="#142e3c" stroke-width="1.5" />
+  <path d="M381 114 381 105 390 105" stroke="#ffffff" stroke-width="3" fill="none" />
+  <rect x="507" y="10" width="162" height="189" rx="6" fill="#ffffff" stroke="#bfcfd0" stroke-width="1.5" />
+  <g fill="#142e3c" aria-label="آلیس" transform="translate(520.851 37.420) scale(0.0087988 -0.0087988)">
+    <use xlink:href="#fa1217" x="0" y="0" />
+    <use xlink:href="#fa1135" x="2553" y="0" />
+    <use xlink:href="#fa1262" x="3296" y="0" />
+    <use xlink:href="#fa676" x="4050" y="0" />
+  </g>
+  <g fill="#142e3c" aria-label="باب" transform="translate(623.719 37.420) scale(0.0087988 -0.0087988)">
+    <use xlink:href="#fa682" x="0" y="0" />
+    <use xlink:href="#fa1173" x="1832" y="0" />
+    <use xlink:href="#fa1176" x="2395" y="0" />
+  </g>
+  <path d="M572 33 604 33" stroke="#007570" stroke-width="3" fill="none" />
+  <path d="M610 33 600 37 600 29Z" stroke="#007570" stroke-width="1" fill="#007570" />
+  <rect x="595" y="54" width="36" height="41" rx="5" fill="#b72856" stroke="#142e3c" stroke-width="2" />
+  <g fill="#ffffff" aria-label="b" transform="translate(606.7 76.35) scale(0.021 -0.021)">
+    <use x="0" xlink:href="#g1-98" />
+  </g>
+  <rect x="529" y="85" width="118" height="97" rx="4" fill="#ffffff" stroke="#142e3c" stroke-width="2.5" />
+  <rect x="540" y="96" width="96" height="75" rx="2" fill="#dc6429" stroke="#142e3c" stroke-width="1.5" />
+  <path d="M549 114 549 105 558 105" stroke="#ffffff" stroke-width="3" fill="none" />
+  <g fill="#142e3c" aria-label="باب" transform="translate(739.596 38.460) scale(0.0108691 -0.0108691)">
+    <use xlink:href="#fa682" x="0" y="0" />
+    <use xlink:href="#fa1173" x="1832" y="0" />
+    <use xlink:href="#fa1176" x="2395" y="0" />
+  </g>
+  <rect x="697" y="85" width="118" height="97" rx="4" fill="#ffffff" stroke="#142e3c" stroke-width="2.5" />
+  <rect x="708" y="96" width="96" height="75" rx="2" fill="#f6cf54" stroke="#142e3c" stroke-width="1.5" />
+  <path d="M717 114 717 105 726 105" stroke="#ffffff" stroke-width="3" fill="none" />
+</svg>

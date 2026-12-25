@@ -1,0 +1,68 @@
+@font-face{font-family:Vazir;src:url(../fonts/Vazirmatn-Regular.ttf);font-display:swap}
+@font-face{font-family:Vazir;src:url(../fonts/Vazirmatn-Bold.ttf);font-weight:700;font-display:swap}
+@font-face{font-family:Vazir;src:url(../fonts/Vazirmatn-Black.ttf);font-weight:900;font-display:swap}
+body{font:1.16rem/2 Vazir,Tahoma,sans-serif}
+.skip:not(:focus){left:auto;right:-200vw}
+button,input,header a,.brand,nav p,.quick,details,.end-link,summary span,.end-link span,
+.source,h1,h2,h3,h4,h5,.track,.eyebrow,.track strong,figcaption,figcaption b,table,footer,
+#results a,#results small,.copy,.jacket b{
+  font-family:Vazir,Tahoma,sans-serif;letter-spacing:normal;font-style:normal
+}
+em{font-style:normal;font-weight:700}
+header{margin:0 var(--rail) 0 0}
+nav{left:auto;right:0}
+.brand{font-weight:900;line-height:1.3}
+nav p{margin:.6rem 0 1.3rem}
+.quick{align-items:baseline}
+details,details>a,summary,.end-link,#results a,#results small,figcaption,table,footer{line-height:1.75}
+summary::after{float:left}
+summary span,.end-link span{margin:0 0 0 .85rem}
+details>a{padding:.32rem 1.8rem .32rem 0;font-size:.95rem}
+details>a.level3{padding: .28rem 2.8rem .28rem 0;font-size:.9rem}
+@media(min-width:951px){
+  main{margin:0 calc(var(--rail) + (100% - var(--rail) - min(44rem,100% - var(--rail) - 6rem))/2) 0 auto}
+}
+h1,h2,h3,h4,h5,.jacket h1{font-weight:900;line-height:1.5}
+h1{font-size:clamp(2.35rem,6.1vw,4.7rem);margin-block-start:0}
+h2{font-size:1.9rem}
+.jacket{container-type:inline-size;text-align:center}
+.jacket h1{font-size:min(12cqi,4.55rem);letter-spacing:normal;margin:0 0 .3em}
+.front-cover h1{font-size:12.45cqi;margin-inline:8%}
+.jacket i{display:block;font-style:normal}
+.jacket b{text-align:right}
+.back-cover{line-height:1.94;text-align:right}
+.back-cover h1{font-size:10.5cqi;line-height:1.3;margin-inline:8%}
+.back-cover p strong{font-family:inherit}
+.back-cover em{line-height:1.8;font-size:1.07em;font-weight:400}
+.eyebrow,.track strong,figcaption b{font-size:.93rem}
+figcaption b,.code-tools,.lightbox .legend,.lightbox .controls strong{font-family:Vazir,Tahoma,sans-serif;letter-spacing:normal}
+.lightbox .legend{line-height:1.8}
+.track strong,figcaption b{margin:0 0 0 1rem}
+figcaption{font-size:1rem}
+pre,code,math,.code-tools,blockquote,.back-cover b a{direction:ltr;unicode-bidi:isolate}
+p:not(.track) bdi{white-space:nowrap}
+pre,.code-tools,blockquote{text-align:left}
+blockquote{font:1rem/1.6 Source,serif;margin:1.4em}
+pre{font-size:.91rem}
+.copy{font-size:.9rem;line-height:1.35}
+ol{list-style-type:persian}
+footer{gap:1em;font-size:1.04rem}
+footer a:last-child{text-align:end}
+@media(max-width:950px){
+  body{font-size:1.09rem}
+  nav{box-shadow:-10px 24px 24px #1028372a}
+  h2{font-size:1.58rem}
+  .jacket i{font-size:1rem}
+  .jacket b{font-size:1.05rem}
+  .back-cover{line-height:1.8}
+  .track{line-height:1.85}
+  .scroll,pre,math{max-width:100%}
+  .code-tools,pre{font-size:.83rem}
+}
+@media print{
+  body{font-size:10.5pt;line-height:1.8}
+  main{margin:0;padding:0}
+  .jacket{break-inside:avoid;print-color-adjust:exact}
+  .jacket h1{break-before:auto}
+  .back-cover{font-size:10pt;line-height:1.55}
+}

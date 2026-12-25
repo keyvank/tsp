@@ -1,0 +1,275 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="922" height="210" viewBox="0 0 922 210" xmlns:xlink="http://www.w3.org/1999/xlink" stroke-linejoin="round" stroke-linecap="round">
+<defs><path id="g0-65" d="M651 0 419 698H255L21 0H155L210 178H458L514 0ZM426 291H242L331 578H336Z"/><path id="g1-48" d="M300 -12C482 -12 564 121 564 349C564 577 482 710 300 710C118 710 36 577 36 349C36 121 118 -12 300 -12ZM300 93C204 93 169 167 169 287V411C169 531 204 605 300 605C396 605 431 531 431 411V287C431 167 396 93 300 93ZM300 290C346 290 362 311 362 338V360C362 387 346 408 300 408C254 408 238 387 238 360V338C238 311 254 290 300 290Z"/><path id="g1-49" d="M572 0V107H414V698H213L40 492L122 423L274 603H283V107H91V0Z"/><path id="g0-54" d="M303 -12C457 -12 556 88 556 229C556 361 468 445 352 445C264 445 220 396 194 342L186 344C217 486 313 580 477 698H299C182 619 49 462 49 262C49 95 143 -12 303 -12ZM303 92C229 92 185 134 185 210V225C185 301 229 343 303 343C376 343 421 301 421 225V210C421 134 376 92 303 92Z"/><path id="g0-47" d="M112 -151 399 740H292L5 -151Z"/><path id="g0-50" d="M546 111H205L352 232C449 312 528 386 528 502C528 622 444 710 297 710C155 710 80 629 50 536L164 492C180 549 214 596 286 596C343 596 389 562 389 501V488C389 427 355 379 281 314L62 122V0H546Z"/><path id="g0-48" d="M300 -12C478 -12 560 121 560 349C560 577 478 710 300 710C122 710 40 577 40 349C40 121 122 -12 300 -12ZM300 99C211 99 180 171 180 286V412C180 527 211 599 300 599C389 599 420 527 420 412V286C420 171 389 99 300 99Z"/><path id="g0-66" d="M82 0H436C539 0 616 88 616 200C616 319 526 362 465 363V369C529 373 590 413 590 519C590 627 520 698 405 698H82ZM214 299H398C448 299 478 271 478 222V188C478 139 448 112 398 112H214ZM214 586H377C425 586 453 559 453 512V481C453 435 425 407 377 407H214Z"/><path id="g0-49" d="M572 0V107H412V698H213L40 492L122 423L274 603H283V107H91V0Z"/><path id="g0-78" d="M492 0H637V698H512V195H509L437 340L227 698H82V0H207V503H210L282 358Z"/><path id="g0-68" d="M82 0H336C518 0 637 117 637 349C637 581 518 698 336 698H82ZM214 117V581H336C434 581 497 523 497 404V294C497 175 434 117 336 117Z"/></defs>
+<g fill="#142e3c" aria-label="A" transform="translate(94.56 49) scale(0.02 -0.02)">
+<use x="0" xlink:href="#g0-65"/>
+</g>
+<rect x="127" y="21" width="32" height="42" rx="3" fill="#f2f7f6" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="0" transform="translate(136.7 49.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-48"/>
+</g>
+<rect x="161" y="21" width="32" height="42" rx="3" fill="#f2f7f6" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="0" transform="translate(170.7 49.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-48"/>
+</g>
+<rect x="195" y="21" width="32" height="42" rx="3" fill="#007570" stroke="none" stroke-width="2.5"/>
+<g fill="#ffffff" aria-label="1" transform="translate(204.7 49.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-49"/>
+</g>
+<rect x="229" y="21" width="32" height="42" rx="3" fill="#f2f7f6" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="0" transform="translate(238.7 49.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-48"/>
+</g>
+<rect x="263" y="21" width="32" height="42" rx="3" fill="#007570" stroke="none" stroke-width="2.5"/>
+<g fill="#ffffff" aria-label="1" transform="translate(272.7 49.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-49"/>
+</g>
+<rect x="297" y="21" width="32" height="42" rx="3" fill="#f2f7f6" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="0" transform="translate(306.7 49.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-48"/>
+</g>
+<rect x="331" y="21" width="32" height="42" rx="3" fill="#f2f7f6" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="0" transform="translate(340.7 49.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-48"/>
+</g>
+<rect x="365" y="21" width="32" height="42" rx="3" fill="#f2f7f6" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="0" transform="translate(374.7 49.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-48"/>
+</g>
+<rect x="399" y="21" width="32" height="42" rx="3" fill="#f2f7f6" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="0" transform="translate(408.7 49.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-48"/>
+</g>
+<rect x="433" y="21" width="32" height="42" rx="3" fill="#007570" stroke="none" stroke-width="2.5"/>
+<g fill="#ffffff" aria-label="1" transform="translate(442.7 49.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-49"/>
+</g>
+<rect x="467" y="21" width="32" height="42" rx="3" fill="#007570" stroke="none" stroke-width="2.5"/>
+<g fill="#ffffff" aria-label="1" transform="translate(476.7 49.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-49"/>
+</g>
+<rect x="501" y="21" width="32" height="42" rx="3" fill="#f2f7f6" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="0" transform="translate(510.7 49.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-48"/>
+</g>
+<rect x="535" y="21" width="32" height="42" rx="3" fill="#f2f7f6" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="0" transform="translate(544.7 49.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-48"/>
+</g>
+<rect x="569" y="21" width="32" height="42" rx="3" fill="#007570" stroke="none" stroke-width="2.5"/>
+<g fill="#ffffff" aria-label="1" transform="translate(578.7 49.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-49"/>
+</g>
+<rect x="603" y="21" width="32" height="42" rx="3" fill="#007570" stroke="none" stroke-width="2.5"/>
+<g fill="#ffffff" aria-label="1" transform="translate(612.7 49.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-49"/>
+</g>
+<rect x="637" y="21" width="32" height="42" rx="3" fill="#f2f7f6" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="0" transform="translate(646.7 49.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-48"/>
+</g>
+<rect x="671" y="21" width="32" height="42" rx="3" fill="#f2f7f6" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="0" transform="translate(680.7 49.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-48"/>
+</g>
+<rect x="705" y="21" width="32" height="42" rx="3" fill="#f2f7f6" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="0" transform="translate(714.7 49.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-48"/>
+</g>
+<rect x="739" y="21" width="32" height="42" rx="3" fill="#f2f7f6" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="0" transform="translate(748.7 49.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-48"/>
+</g>
+<rect x="773" y="21" width="32" height="42" rx="3" fill="#f2f7f6" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="0" transform="translate(782.7 49.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-48"/>
+</g>
+<g fill="#142e3c" aria-label="6 / 20" transform="translate(835.91 49) scale(0.02 -0.02)">
+<use x="0" xlink:href="#g0-54"/>
+<use x="836" xlink:href="#g0-47"/>
+<use x="1509" xlink:href="#g0-50"/>
+<use x="2109" xlink:href="#g0-48"/>
+</g>
+<g fill="#142e3c" aria-label="B" transform="translate(94.74 111) scale(0.02 -0.02)">
+<use x="0" xlink:href="#g0-66"/>
+</g>
+<rect x="127" y="83" width="32" height="42" rx="3" fill="#007570" stroke="none" stroke-width="2.5"/>
+<g fill="#ffffff" aria-label="1" transform="translate(136.7 111.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-49"/>
+</g>
+<rect x="161" y="83" width="32" height="42" rx="3" fill="#f2f7f6" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="0" transform="translate(170.7 111.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-48"/>
+</g>
+<rect x="195" y="83" width="32" height="42" rx="3" fill="#007570" stroke="none" stroke-width="2.5"/>
+<g fill="#ffffff" aria-label="1" transform="translate(204.7 111.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-49"/>
+</g>
+<rect x="229" y="83" width="32" height="42" rx="3" fill="#007570" stroke="none" stroke-width="2.5"/>
+<g fill="#ffffff" aria-label="1" transform="translate(238.7 111.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-49"/>
+</g>
+<rect x="263" y="83" width="32" height="42" rx="3" fill="#f2f7f6" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="0" transform="translate(272.7 111.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-48"/>
+</g>
+<rect x="297" y="83" width="32" height="42" rx="3" fill="#f2f7f6" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="0" transform="translate(306.7 111.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-48"/>
+</g>
+<rect x="331" y="83" width="32" height="42" rx="3" fill="#f2f7f6" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="0" transform="translate(340.7 111.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-48"/>
+</g>
+<rect x="365" y="83" width="32" height="42" rx="3" fill="#007570" stroke="none" stroke-width="2.5"/>
+<g fill="#ffffff" aria-label="1" transform="translate(374.7 111.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-49"/>
+</g>
+<rect x="399" y="83" width="32" height="42" rx="3" fill="#007570" stroke="none" stroke-width="2.5"/>
+<g fill="#ffffff" aria-label="1" transform="translate(408.7 111.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-49"/>
+</g>
+<rect x="433" y="83" width="32" height="42" rx="3" fill="#007570" stroke="none" stroke-width="2.5"/>
+<g fill="#ffffff" aria-label="1" transform="translate(442.7 111.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-49"/>
+</g>
+<rect x="467" y="83" width="32" height="42" rx="3" fill="#f2f7f6" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="0" transform="translate(476.7 111.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-48"/>
+</g>
+<rect x="501" y="83" width="32" height="42" rx="3" fill="#007570" stroke="none" stroke-width="2.5"/>
+<g fill="#ffffff" aria-label="1" transform="translate(510.7 111.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-49"/>
+</g>
+<rect x="535" y="83" width="32" height="42" rx="3" fill="#f2f7f6" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="0" transform="translate(544.7 111.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-48"/>
+</g>
+<rect x="569" y="83" width="32" height="42" rx="3" fill="#f2f7f6" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="0" transform="translate(578.7 111.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-48"/>
+</g>
+<rect x="603" y="83" width="32" height="42" rx="3" fill="#f2f7f6" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="0" transform="translate(612.7 111.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-48"/>
+</g>
+<rect x="637" y="83" width="32" height="42" rx="3" fill="#007570" stroke="none" stroke-width="2.5"/>
+<g fill="#ffffff" aria-label="1" transform="translate(646.7 111.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-49"/>
+</g>
+<rect x="671" y="83" width="32" height="42" rx="3" fill="#007570" stroke="none" stroke-width="2.5"/>
+<g fill="#ffffff" aria-label="1" transform="translate(680.7 111.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-49"/>
+</g>
+<rect x="705" y="83" width="32" height="42" rx="3" fill="#f2f7f6" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="0" transform="translate(714.7 111.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-48"/>
+</g>
+<rect x="739" y="83" width="32" height="42" rx="3" fill="#f2f7f6" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="0" transform="translate(748.7 111.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-48"/>
+</g>
+<rect x="773" y="83" width="32" height="42" rx="3" fill="#007570" stroke="none" stroke-width="2.5"/>
+<g fill="#ffffff" aria-label="1" transform="translate(782.7 111.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-49"/>
+</g>
+<g fill="#142e3c" aria-label="10 / 20" transform="translate(829.91 111) scale(0.02 -0.02)">
+<use x="0" xlink:href="#g0-49"/>
+<use x="600" xlink:href="#g0-48"/>
+<use x="1436" xlink:href="#g0-47"/>
+<use x="2109" xlink:href="#g0-50"/>
+<use x="2709" xlink:href="#g0-48"/>
+</g>
+<g fill="#142e3c" aria-label="A AND B" transform="translate(30.26 173) scale(0.02 -0.02)">
+<use x="0" xlink:href="#g0-65"/>
+<use x="908" xlink:href="#g0-65"/>
+<use x="1580" xlink:href="#g0-78"/>
+<use x="2299" xlink:href="#g0-68"/>
+<use x="3224" xlink:href="#g0-66"/>
+</g>
+<rect x="127" y="145" width="32" height="42" rx="3" fill="#f2f7f6" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="0" transform="translate(136.7 173.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-48"/>
+</g>
+<rect x="161" y="145" width="32" height="42" rx="3" fill="#f2f7f6" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="0" transform="translate(170.7 173.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-48"/>
+</g>
+<rect x="195" y="145" width="32" height="42" rx="3" fill="#b54323" stroke="none" stroke-width="2.5"/>
+<g fill="#ffffff" aria-label="1" transform="translate(204.7 173.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-49"/>
+</g>
+<rect x="229" y="145" width="32" height="42" rx="3" fill="#f2f7f6" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="0" transform="translate(238.7 173.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-48"/>
+</g>
+<rect x="263" y="145" width="32" height="42" rx="3" fill="#f2f7f6" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="0" transform="translate(272.7 173.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-48"/>
+</g>
+<rect x="297" y="145" width="32" height="42" rx="3" fill="#f2f7f6" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="0" transform="translate(306.7 173.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-48"/>
+</g>
+<rect x="331" y="145" width="32" height="42" rx="3" fill="#f2f7f6" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="0" transform="translate(340.7 173.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-48"/>
+</g>
+<rect x="365" y="145" width="32" height="42" rx="3" fill="#f2f7f6" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="0" transform="translate(374.7 173.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-48"/>
+</g>
+<rect x="399" y="145" width="32" height="42" rx="3" fill="#f2f7f6" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="0" transform="translate(408.7 173.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-48"/>
+</g>
+<rect x="433" y="145" width="32" height="42" rx="3" fill="#b54323" stroke="none" stroke-width="2.5"/>
+<g fill="#ffffff" aria-label="1" transform="translate(442.7 173.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-49"/>
+</g>
+<rect x="467" y="145" width="32" height="42" rx="3" fill="#f2f7f6" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="0" transform="translate(476.7 173.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-48"/>
+</g>
+<rect x="501" y="145" width="32" height="42" rx="3" fill="#f2f7f6" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="0" transform="translate(510.7 173.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-48"/>
+</g>
+<rect x="535" y="145" width="32" height="42" rx="3" fill="#f2f7f6" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="0" transform="translate(544.7 173.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-48"/>
+</g>
+<rect x="569" y="145" width="32" height="42" rx="3" fill="#f2f7f6" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="0" transform="translate(578.7 173.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-48"/>
+</g>
+<rect x="603" y="145" width="32" height="42" rx="3" fill="#f2f7f6" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="0" transform="translate(612.7 173.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-48"/>
+</g>
+<rect x="637" y="145" width="32" height="42" rx="3" fill="#f2f7f6" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="0" transform="translate(646.7 173.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-48"/>
+</g>
+<rect x="671" y="145" width="32" height="42" rx="3" fill="#f2f7f6" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="0" transform="translate(680.7 173.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-48"/>
+</g>
+<rect x="705" y="145" width="32" height="42" rx="3" fill="#f2f7f6" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="0" transform="translate(714.7 173.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-48"/>
+</g>
+<rect x="739" y="145" width="32" height="42" rx="3" fill="#f2f7f6" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="0" transform="translate(748.7 173.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-48"/>
+</g>
+<rect x="773" y="145" width="32" height="42" rx="3" fill="#f2f7f6" stroke="none" stroke-width="2.5"/>
+<g fill="#142e3c" aria-label="0" transform="translate(782.7 173.35) scale(0.021 -0.021)">
+<use x="0" xlink:href="#g1-48"/>
+</g>
+<g fill="#142e3c" aria-label="2 / 20" transform="translate(835.91 173) scale(0.02 -0.02)">
+<use x="0" xlink:href="#g0-50"/>
+<use x="836" xlink:href="#g0-47"/>
+<use x="1509" xlink:href="#g0-50"/>
+<use x="2109" xlink:href="#g0-48"/>
+</g>
+</svg>
